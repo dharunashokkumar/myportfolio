@@ -13,6 +13,14 @@
   </author>
 
   <entry>
+    <title>homelab: redrew the home server video as hand-drawn sketches. same voice, same story.</title>
+    <link href="https://dharun.dev/reflections/home-server" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-01-30</id>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <summary>redrew the home server video as hand-drawn sketches. same voice, same story.</summary>
+    <category term="homelab"/>
+  </entry>
+  <entry>
     <title>projects: wrote up india api: free apis for indian data, from one go service.</title>
     <link href="https://dharun.dev/projects/india-api" rel="alternate" type="text/html"/>
     <id>https://dharun.dev/changelog#2026-12-01-29</id>

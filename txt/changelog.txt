@@ -1,6 +1,8 @@
 changelog · dharun.dev
 ======================
 
+2026-12-01  homelab     redrew the home server video as hand-drawn
+                         sketches. same voice, same story.
 2026-12-01  projects    wrote up india api: free apis for indian data,
                          from one go service.
 2026-11-17  site        replaced cloudflare web analytics with
