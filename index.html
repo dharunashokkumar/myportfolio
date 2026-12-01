@@ -170,7 +170,7 @@
       "name": "dharun ashokkumar: systems software and d's labs",
       "description": "i build systems software in rust, go and c, and run d's labs: browser lab environments served from a server at home.",
       "inLanguage": "en-GB",
-      "dateModified": "2026-11-11",
+      "dateModified": "2026-12-01",
       "mainEntity": {
         "@id": "https://dharun.dev/#person"
       },
@@ -243,7 +243,7 @@
             <section class="home-intro" aria-labelledby="intro-title">
               <p class="eyebrow">hello, i'm dharun ashokkumar · india</p>
               <h2 id="intro-title">i build systems to understand how they work.</h2>
-              <p>mostly systems software in rust, go and c. and i run <a href="projects/ds-labs">d's labs</a>: browser lab environments, served from <a href="homelab">a server at home</a>.</p>
+              <p>mostly systems software in rust, go and c. and i run <a href="projects/ds-labs">d's labs</a>: browser lab environments, served from <a href="homelab">a server at home</a>. the same box runs <a href="projects/india-api">india api</a>: free apis for indian data.</p>
               <p>i'm studying computer science at <a href="https://www.lpu.in/">lovely professional university</a>, and sharing the code and the lessons along the way.</p>
               <div class="intro-actions">
                 <a class="primary-link" href="#selected-work">see the work →</a>
@@ -255,7 +255,7 @@
 
             <section class="home-section" id="selected-work" aria-labelledby="selected-title">
               <div class="home-section-head">
-                <h2 id="selected-title">three things i've built</h2>
+                <h2 id="selected-title">four things i've built</h2>
                 <p class="small-note">different problems. the same need to see what's happening underneath.</p>
               </div>
               <div class="home-section-body">
@@ -270,7 +270,17 @@
                   <p class="project-links"><a href="https://labs.dharun.dev">open d's labs ↗</a><a href="projects/ds-labs#decisions">decisions i'd defend →</a></p>
                 </article>
                 <article class="work-item">
-                  <p class="work-meta"><span class="layer-num">02</span>rust · research project</p>
+                  <p class="work-meta"><span class="layer-num">02</span>go + sqlite + mcp · live</p>
+                  <h3><a href="projects/india-api">india api</a></h3>
+                  <p>pincodes, bank branches, holidays, panchang, gst invoices, ocr. 81 free apis for indian data behind one shape of answer, and an mcp server so assistants can use them too. most need no key.</p>
+                  <a class="work-figure" href="projects/india-api#refresh" aria-label="see how a dataset refreshes itself on the server">
+                    <strong>due → fetched → built → checked → swapped</strong>
+                    <span class="figcaption">how a dataset refreshes itself, without a restart. see how →</span>
+                  </a>
+                  <p class="project-links"><a href="https://api.dharun.dev">open india api ↗</a><a href="https://github.com/dharunashokkumar/api.dharun.dev">read the source ↗</a></p>
+                </article>
+                <article class="work-item">
+                  <p class="work-meta"><span class="layer-num">03</span>rust · research project</p>
                   <h3><a href="projects/open-clearing-engine">open clearing engine</a></h3>
                   <p>what happens after a trade? a rust implementation of novation, netting, and settlement, with an event log that can be replayed.</p>
                   <a class="work-figure" href="projects/open-clearing-engine#clearing-demo" aria-label="try the walkthrough: 210 units of obligations become 60 units payable after netting">
@@ -280,7 +290,7 @@
                   <p class="project-links"><a href="projects/open-clearing-engine#field-notes">engineering notes →</a><a href="reflections/clearing-engine">why i built it →</a></p>
                 </article>
                 <article class="work-item">
-                  <p class="work-meta"><span class="layer-num">03</span>c + gtk4 · source available</p>
+                  <p class="work-meta"><span class="layer-num">04</span>c + gtk4 · source available</p>
                   <h3><a href="projects/vmmanager">vmmanager</a></h3>
                   <p>virtual machines and containers in one native desktop app. written in c to work directly with the libraries and sockets underneath.</p>
                   <a class="work-figure" href="projects/vmmanager#vm-states" aria-label="try it: the states of a virtual machine and the libvirt calls that move it">
@@ -296,12 +306,13 @@
             <section class="home-section" aria-labelledby="now-title">
               <div class="home-section-head">
                 <h2 id="now-title">right now</h2>
-                <p class="small-note">from <a href="now">/now</a> · updated <time datetime="2026-11-11">11 november 2026</time></p>
+                <p class="small-note">from <a href="now">/now</a> · updated <time datetime="2026-12-01">1 december 2026</time></p>
               </div>
               <div class="home-section-body">
                 <dl class="label-rows">
                   <div><dt>building</dt><dd><a href="projects/ds-labs">d's labs</a>, for real users: limits, cleanup, and what happens when a worker dies mid-start.</dd></div>
                   <div><dt>running</dt><dd><a href="homelab">the home server</a>, from two thousand kilometres away.</dd></div>
+                  <div><dt>also running</dt><dd><a href="projects/india-api">india api</a>. its model endpoints need a free key from 15 december.</dd></div>
                   <div><dt>writing</dt><dd>one <a href="explainers">explainer</a> a month. the first: <a href="explainers/home-server-public-service">running a public service from a home server</a>.</dd></div>
                 </dl>
                 <p class="section-more"><a href="now">the rest of /now →</a></p>
@@ -313,7 +324,7 @@
                 <h2 id="homelab-title">the server at home</h2>
               </div>
               <div class="home-section-body">
-                <p>d's labs and about thirty other services run on one proxmox box at my family's home. it has no ups, so every power cut is a hard power-off. it comes back by itself: twenty-two guests in fifty-three seconds.</p>
+                <p>d's labs, india api and about thirty other services run on one proxmox box at my family's home. it has no ups, so every power cut is a hard power-off. it comes back by itself: twenty-two guests in fifty-three seconds.</p>
                 <p class="section-more"><a href="homelab">see the machine →</a></p>
               </div>
             </section>
@@ -338,9 +349,9 @@
               </div>
               <div class="home-section-body">
                 <ul class="changelog">
+                  <li><time datetime="2026-12-01">2026-12-01</time><span class="area">projects</span><span class="what"><a href="projects/india-api">wrote up india api: free apis for indian data, from one go service.</a></span></li>
                   <li><time datetime="2026-11-17">2026-11-17</time><span class="area">site</span><span class="what"><a href="colophon">replaced cloudflare web analytics with self-hosted umami. still no cookies.</a></span></li>
                   <li><time datetime="2026-11-13">2026-11-13</time><span class="area">site</span><span class="what"><a href="homelab#diagram">redrew the text diagrams as hand-drawn sketches, with their labels kept as text underneath.</a></span></li>
-                  <li><time datetime="2026-11-13">2026-11-13</time><span class="area">site</span><span class="what"><a href="colophon">added hand-drawn sketches to fifteen pages and icons to the home page index.</a></span></li>
                 </ul>
                 <p class="section-more"><a href="changelog">the whole changelog →</a></p>
               </div>
@@ -363,8 +374,8 @@
               </div>
               <div class="home-section-body">
                 <dl class="label-rows">
-                  <div><dt>ten minutes</dt><dd>if you're hiring: <a href="projects/ds-labs">d's labs</a>, then <a href="opensource">merged pull requests</a>, then <a href="resume">the resume</a>.</dd></div>
-                  <div><dt>an hour</dt><dd>if you're an engineer: <a href="projects/open-clearing-engine">the clearing engine</a> and <a href="reflections/clearing-engine">why i built it</a>, <a href="explainers/home-server-public-service">the home-server explainer</a>, then <a href="reflections/vmmanager-in-c">a vm manager in c, on purpose</a>.</dd></div>
+                  <div><dt>ten minutes</dt><dd>if you're hiring: <a href="projects/ds-labs">d's labs</a> and <a href="projects/india-api">india api</a>, then <a href="opensource">merged pull requests</a>, then <a href="resume">the resume</a>.</dd></div>
+                  <div><dt>an hour</dt><dd>if you're an engineer: <a href="projects/open-clearing-engine">the clearing engine</a> and <a href="reflections/clearing-engine">why i built it</a>, <a href="projects/india-api#refresh">how india api keeps its data fresh</a>, <a href="explainers/home-server-public-service">the home-server explainer</a>, then <a href="reflections/vmmanager-in-c">a vm manager in c, on purpose</a>.</dd></div>
                   <div><dt>no hurry</dt><dd>if you're curious: <a href="reflections/home-server">the server that runs without me</a>, <a href="homelab">what broke on it</a>, <a href="colophon">how this site is made</a>, and the lock in the corner.</dd></div>
                 </dl>
               </div>

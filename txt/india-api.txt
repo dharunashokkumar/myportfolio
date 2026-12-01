@@ -1,0 +1,56 @@
+india api
+=========
+
+free, open source apis for indian data, all in one shape. i build it and
+i run it. use it at https://api.dharun.dev
+
+81 apis and 225 endpoints on 1 december 2026. most need no key.
+
+what you can ask it
+-------------------
+
+places        pincodes and post offices, villages, constituencies,
+              stations, airports, rto codes, hospitals, census 2011.
+money         bank branches by ifsc, mutual funds, rbi rates, gold, hsn,
+              upi qr codes, calculators, gst invoices as pdf.
+days          holidays, working days, settlement dates, festivals,
+              panchang.
+language      ocr, translation, speech, transliteration, numbers in
+              lakh and crore.
+logos         nse and bse companies, brands, global stocks, crypto.
+network       dns, tls, whois, ipv6, traceroute from india.
+mcp           129 tools at https://api.dharun.dev/mcp
+
+you're already in a terminal, so
+--------------------------------
+
+  curl https://api.dharun.dev/v1/pincode/637001
+  curl https://api.dharun.dev/v1/ifsc/SBIN0000001
+  curl 'https://api.dharun.dev/v1/words/1,25,000?lang=ta'
+
+how a dataset stays fresh
+-------------------------
+
+  1  due?       once an hour, each dataset decides
+  2  fetched    into a temporary directory
+  3  built      by the same code that builds the seed
+  4  checked    against the copy in use. a collapse is refused
+  5  swapped    a pointer moves. no restart
+
+decisions i'd defend
+--------------------
+
+catalogue     each endpoint is described once. docs, openapi and the
+              agent skill are generated, and every example is tested.
+mcp           a tool has no logic of its own. it runs the rest path.
+privacy       ip addresses are never logged. personal input isn't
+              either.
+models        ocr, speech, translation and the llm run on my server.
+deploys       pulled, checksummed, health-checked, rolled back.
+
+go, sqlite, agpl-3.0.
+https://github.com/dharunashokkumar/api.dharun.dev
+
+--
+html version: https://dharun.dev/projects/india-api
+all text pages: https://dharun.dev/txt/   ·   `curl -L dharun.dev`

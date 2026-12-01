@@ -12,6 +12,7 @@ server        i9-14900k, 32 gb ddr4, 1 tb nvme, 2 tb nas disk, proxmox
 self-hosted   immich, nextcloud, vaultwarden, paperless-ngx, freshrss,
               karakeep, n8n, forgejo, prometheus, grafana, loki, uptime
               kuma, restic
+my own        d's labs and india api
 access        tailscale for admin, cloudflare tunnels for public apps
 
 --

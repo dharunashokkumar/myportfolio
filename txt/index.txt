@@ -7,12 +7,15 @@
 dharun ashokkumar builds systems software in rust, go and c, and runs
 d's labs: browser lab environments served from a server at home.
 
-three things i've built
------------------------
+four things i've built
+----------------------
 
 d's labs      browser lab environments, isolated per user. 40 one-click
               labs, guided skills, ctf events and attack ranges. live at
               https://labs.dharun.dev
+india api     81 free apis for indian data in one go service: pincodes,
+              ifsc, holidays, panchang, ocr. most need no key. live at
+              https://api.dharun.dev
 clearing      open clearing engine: novation, netting and settlement in
               rust, with a replayable event log. 210 units owed become
               60 payable.
@@ -22,14 +25,16 @@ vmmanager     virtual machines and containers in one native gtk4 app,
 right now
 ---------
 
-building d's labs for real users. running the home server from two
-thousand kilometres away. writing one explainer a month.
+building d's labs for real users. running the home server, and india
+api on it, from two thousand kilometres away. writing one explainer a
+month.
 
 pages
 -----
 
 projects      curl -L dharun.dev/projects
 d's labs      curl -L dharun.dev/projects/ds-labs
+india api     curl -L dharun.dev/projects/india-api
 homelab       curl -L dharun.dev/homelab
 science       curl -L dharun.dev/science
 explainers    curl -L dharun.dev/explainers

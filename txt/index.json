@@ -99,6 +99,17 @@
    ]
   },
   {
+   "name": "india-api",
+   "title": "free apis for indian data",
+   "path": "/projects/india-api",
+   "txt": "/txt/india-api.txt",
+   "section": "projects",
+   "aliases": [
+    "projects/india-api",
+    "api"
+   ]
+  },
+  {
    "name": "open-clearing-engine",
    "title": "clearing and settlement in rust",
    "path": "/projects/open-clearing-engine",

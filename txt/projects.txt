@@ -5,6 +5,8 @@ what i've built. most link to the source.
 
 d's labs      browser lab environments from a server at home. fastapi,
               react, docker. /projects/ds-labs
+india api     free apis for indian data, from one go service. go,
+              sqlite, mcp. /projects/india-api
 termcall      terminal chat rooms and video calls drawn in characters.
               go, webrtc. /projects/termcall
 dropbin       upload a file, get a four-digit pin. one worker, one

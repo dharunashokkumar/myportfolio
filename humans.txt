@@ -10,7 +10,7 @@
   everyone whose pull request review taught me something.
 
 /* SITE */
-  last update: 2026/11/17
+  last update: 2026/12/01
   language: english
   standards: html, css, a little javascript. no framework, no build step.
   typeface: merriweather, self-hosted.

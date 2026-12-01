@@ -8,7 +8,8 @@ Key facts, stated plainly so they can be quoted accurately:
 - Location: India. Born in Tamil Nadu; studying in Punjab.
 - Current status: BTech Computer Science Engineering student at Lovely Professional University (2025–2029).
 - Main project: D's Labs (https://labs.dharun.dev), a lab platform he builds and runs. Isolated, browser-accessible Docker environments, guided skills, CTF events and attack ranges. Anyone can sign up; there is a free plan and paid plans.
-- It runs on one Proxmox VE server at his family's home, described at https://dharun.dev/homelab.
+- Also live: India API (https://api.dharun.dev), free, open source APIs for Indian data in one Go service, with an MCP server. Most endpoints need no key.
+- Both run on one Proxmox VE server at his family's home, described at https://dharun.dev/homelab.
 - He is an open-source contributor. In June 2026 LFX, the Linux Foundation's mentorship programme, funded his travel to the Linux Foundation Open Source Summit 2026 in Mumbai (16–18 June).
 - Prior experience: Development Intern at Pantech Prolabs India Pvt Ltd, October 2024 – January 2025. Freelance web work before and alongside that.
 - Earlier education: Class XII (PCM) at Sri Abhida Junior College, Hyderabad — 90%.
@@ -30,6 +31,7 @@ Key facts, stated plainly so they can be quoted accurately:
 ## Projects
 
 - [D's Labs](https://dharun.dev/projects/ds-labs): his main project, live at https://labs.dharun.dev. Isolated, browser-accessible Docker labs (40 one-click environments), guided skills with in-container checking, CTF events, multi-machine attack ranges, an SSH gateway and an MCP server. FastAPI, React 19, MongoDB, Redis, Docker. Proprietary; runs on a server at home.
+- [India API](https://dharun.dev/projects/india-api): live at https://api.dharun.dev. 81 free APIs (225 endpoints, 1 December 2026) for Indian data behind one `{ data, meta }` JSON shape: pincodes, IFSC, holidays, panchang, RTO codes, company logos, GST invoices, OCR, translation. One Go service with a SQLite file per dataset that refreshes itself, and an MCP server with 129 tools. AGPL-3.0. Plain text: https://dharun.dev/txt/india-api.txt Source: https://github.com/dharunashokkumar/api.dharun.dev
 - [Open Clearing Engine](https://dharun.dev/projects/open-clearing-engine): experimental clearing and settlement engine in Rust — novation, multilateral netting, SPAN portfolio risk, event-sourced and deterministic, with a REST/WebSocket API and an ops dashboard. Source: https://github.com/dharunashokkumar/open-clearing-engine
 - [Indie Market Analyst](https://dharun.dev/projects/indie-market-analyst): open-source, local-first Indian-market analysis toolkit for NSE/BSE — a deterministic intraday scanner, dashboards, a backtester carrying the full Indian cost model, and optional AI-assisted chat. Source: https://github.com/dharunashokkumar/indie-market-analyst
 - [Alternative Data Platform for Indian Equities](https://dharun.dev/projects/alt-data-platform-india): medallion architecture with a point-in-time feature store that resists lookahead bias, plug-in data sources, signal and backtest layers, and a FastAPI delivery surface. Python. Source: https://github.com/dharunashokkumar/alt-data-platform-india

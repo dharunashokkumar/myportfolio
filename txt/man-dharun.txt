@@ -19,10 +19,11 @@ DESCRIPTION
 
 OPTIONS
        --rust     clearing engine, rler
-       --go       termcall
+       --go       india api, termcall
        --c        vmmanager
        --self-host
-                  d's labs and about thirty services on one home server
+                  d's labs, india api and about thirty services on one
+                  home server
 
 FILES
        /homelab   the machine
@@ -37,4 +38,4 @@ BUGS
 SEE ALSO
        https://github.com/dharunashokkumar, me@dharun.dev
 
-dharun.dev                     november 2026                   DHARUN(1)
+dharun.dev                     december 2026                   DHARUN(1)

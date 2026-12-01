@@ -1,11 +1,14 @@
 now
 ===
 
-updated 11 november 2026. updated on the first of each month.
+updated 1 december 2026. updated on the first of each month.
 
 building      d's labs, for real users: limits, cleanup, and what
               happens when a worker dies halfway through starting a lab.
 running       the home server, from two thousand kilometres away.
+also running  india api, free apis for indian data, on the same server.
+              its model endpoints need a free key from 15 december;
+              everything else stays open.
 learning      linux isolation: where a container's network, storage and
               resource boundaries meet, and where they leak.
 still on      open clearing engine: a trade, all the way to a replayable
