@@ -1,6 +1,9 @@
 /* marker charts (js/marker-chart.js): /stats and /science. linked after editorial.css.
    the pastels here live inside the drawings only, like img/sketch: text stays greyscale. */
-.mc-figure { margin: 1.6rem 0 2.2rem; }
+.mc-figure { margin: 1.6rem auto 2.2rem; }
+/* keep to the reading column on pages whose container is wider than their text */
+.editorial #content .mc-figure, .editorial #content .mc-tiles, .editorial #content .mc-off { max-width: 36rem; box-sizing: border-box; text-align: left; }
+.editorial #content .mc-tiles { margin-left: auto; margin-right: auto; }
 .editorial #content .mc-figure figcaption { font-size: .85rem; line-height: 1.6; color: #666; margin: 0 0 .6rem; }
 .editorial #content .mc-figure figcaption strong { color: #555; font-weight: 900; }
 .mc { min-height: 2rem; }
@@ -12,7 +15,7 @@
 .editorial #content .mc-off { border-left: 3px solid #555; padding-left: .8rem; }
 
 /* number tiles: a figure on a swipe of marker, in a hand-drawn frame */
-.mc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 1.4rem 0 2rem; padding: 0; list-style: none; }
+.mc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 1.4rem auto 2rem; padding: 0; list-style: none; }
 .editorial #container #content .mc-tiles li { margin: 0; padding: 1rem 1.2rem 1rem; border: 0; list-style: none; }
 .mc-tile { position: relative; min-height: 6.4rem; padding: 1rem 1.1rem .9rem; box-sizing: border-box; }
 .mc-tile > :not(.mc-frame) { position: relative; z-index: 1; }

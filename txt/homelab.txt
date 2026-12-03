@@ -5,8 +5,12 @@ one proxmox ve machine at my family's home, two thousand kilometres from
 where i study. it runs d's labs, india api and about thirty other
 guests.
 
-live status isn't wired up yet. the incidents below are the honest
-record.
+live numbers (uptime, guests running, cpu, memory and network for the
+last 7 days) are drawn on the html page, from the server's own grafana:
+
+  curl -sL dharun.dev/api/stats      (json, refreshed every 15 minutes)
+
+the incidents below are the honest record either way.
 
 the machine
 -----------

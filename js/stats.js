@@ -31,6 +31,11 @@
     if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(draw); }).observe(e);
   }
   function chart(name) { return document.querySelector('[data-mc="' + name + '"]'); }
+  // each page holds only some of the charts (/stats has them all); draw what's there
+  var D = {};
+  ['line', 'bars', 'hbars', 'calendar', 'timeline'].forEach(function (k) {
+    D[k] = function (box) { if (box && MC) MC[k].apply(null, arguments); };
+  });
   function off(section, why) {
     var e = document.querySelector('[data-off="' + section + '"]');
     if (e) { e.hidden = false; e.textContent = why; }
@@ -50,8 +55,12 @@
     }
     if (status && h.uptime_s != null) {
       status.textContent = 'up for ' + days(h.uptime_s) + (h.guests_total ? ', with ' + h.guests_up + ' of ' + h.guests_total + ' containers and vms running' : '') + '. ';
-      var a = document.createElement('a'); a.href = '/stats'; a.textContent = 'the charts are on the stats page.';
-      status.appendChild(a);
+      if (chart('cpu')) {
+        status.appendChild(document.createTextNode('the last 7 days are drawn below.'));
+      } else {
+        var a = document.createElement('a'); a.href = '/homelab#live'; a.textContent = 'the last 7 days, drawn.';
+        status.appendChild(a);
+      }
     }
     if (!MC) return;
     if (h.uptime_s != null) tile('uptime', days(h.uptime_s), 'blue');
@@ -59,9 +68,9 @@
     if (h.targets_total) tile('targets', h.targets_up + ' / ' + h.targets_total, 'yellow');
     if (h.cores) tile('size', h.cores + ' threads · ' + h.mem_gb + ' gb', 'grey');
     var wk = ['7 days ago', 'now'];
-    if (chart('cpu')) MC.line(chart('cpu'), [{ data: h.cpu, colour: 'blue' }], { unit: '%', floor: 10, ago: wk, seed: 'cpu', label: 'cpu busy over the last 7 days' });
-    if (chart('mem')) MC.line(chart('mem'), [{ data: h.mem, colour: 'green' }], { unit: '%', max: 100, ago: wk, seed: 'mem', label: 'memory in use over the last 7 days' });
-    if (chart('net')) MC.line(chart('net'), [{ data: h.net_in, colour: 'purple' }, { data: h.net_out, colour: 'peach', patch: true }],
+    D.line(chart('cpu'), [{ data: h.cpu, colour: 'blue' }], { unit: '%', floor: 10, ago: wk, seed: 'cpu', label: 'cpu busy over the last 7 days' });
+    D.line(chart('mem'), [{ data: h.mem, colour: 'green' }], { unit: '%', max: 100, ago: wk, seed: 'mem', label: 'memory in use over the last 7 days' });
+    D.line(chart('net'), [{ data: h.net_in, colour: 'purple' }, { data: h.net_out, colour: 'peach', patch: true }],
       { fmt: function (v) { return (v < 10 ? Math.round(v * 10) / 10 : Math.round(v)) + ' mb/s'; }, ago: wk, seed: 'net', clip: true, label: 'network traffic in and out over the last 7 days' });
   }
 
@@ -72,14 +81,14 @@
     tile('api-states', String(a.states_count), 'green');
     tile('api-attacks', short(a.attacks_30d), 'grey');
     var month = a.per_day.filter(function (d) { return d[1] != null; });
-    MC.bars(chart('api-days'), month, { colour: 'peach', seed: 'apidays', ago: [month.length ? day(month[0][0]) : '', 'today'],
+    D.bars(chart('api-days'), month, { colour: 'peach', seed: 'apidays', ago: [month.length ? day(month[0][0]) : '', 'today'],
       tip: function (t, v) { return day(t) + ': ' + num(v) + ' requests'; }, label: 'requests per day over the last 30 days' });
-    MC.hbars(chart('api-kinds'), a.kinds, { colour: 'yellow', seed: 'kinds', label: 'who asked, last 30 days', fmt: short,
+    D.hbars(chart('api-kinds'), a.kinds, { colour: 'yellow', seed: 'kinds', label: 'who asked, last 30 days', fmt: short,
       name: function (k) { return KIND[k] || k; } });
-    MC.hbars(chart('api-countries'), a.countries, { colour: 'blue', seed: 'countries', fmt: short, label: 'where requests came from, last 30 days',
+    D.hbars(chart('api-countries'), a.countries, { colour: 'blue', seed: 'countries', fmt: short, label: 'where requests came from, last 30 days',
       name: function (k) { return COUNTRY[k] || k.toLowerCase(); } });
-    MC.hbars(chart('api-routes'), a.routes, { colour: 'peach', seed: 'routes', fmt: short, label: 'the busiest endpoints, last 30 days' });
-    MC.line(chart('api-speed'), [{ data: a.p95_ms, colour: 'grey' }, { data: a.p50_ms, colour: 'green', patch: true }],
+    D.hbars(chart('api-routes'), a.routes, { colour: 'peach', seed: 'routes', fmt: short, label: 'the busiest endpoints, last 30 days' });
+    D.line(chart('api-speed'), [{ data: a.p95_ms, colour: 'grey' }, { data: a.p50_ms, colour: 'green', patch: true }],
       { fmt: function (v) { return (v < 10 ? Math.round(v * 10) / 10 : Math.round(v)) + ' ms'; }, ago: ['7 days ago', 'now'], seed: 'speed', clip: true, label: 'response time over the last 7 days' });
   }
 
@@ -89,10 +98,10 @@
     if (c) {
       tile('gh-total', num(c.total), 'green');
       set('[data-gh-span]', c.kind === 'contributions' ? 'contributions in the last year' : 'public events, last ' + c.span);
-      MC.calendar(chart('gh-cal'), c.days, { colour: 'green', seed: 'cal', word: c.kind === 'contributions' ? 'contributions' : 'events',
+      D.calendar(chart('gh-cal'), c.days, { colour: 'green', seed: 'cal', word: c.kind === 'contributions' ? 'contributions' : 'events',
         label: 'a calendar of my github activity' });
       if (c.commits != null) {
-        MC.hbars(chart('gh-kinds'), [
+        D.hbars(chart('gh-kinds'), [
           { k: 'commits', v: c.commits }, { k: 'pull requests', v: c.prs }, { k: 'issues', v: c.issues }, { k: 'reviews', v: c.reviews },
         ].filter(function (r) { return r.v > 0; }), { colour: 'green', seed: 'ghkinds', label: 'contributions by kind, last year' });
       } else {
@@ -102,9 +111,9 @@
     tile('gh-repos', String(g.public_repos), 'purple');
     tile('gh-stars', String(g.stars), 'yellow');
     tile('gh-followers', String(g.followers), 'blue');
-    MC.hbars(chart('gh-langs'), g.languages, { colour: 'purple', seed: 'langs', label: 'main language of my public repositories',
+    D.hbars(chart('gh-langs'), g.languages, { colour: 'purple', seed: 'langs', label: 'main language of my public repositories',
       fmt: function (v) { return v + (v === 1 ? ' repo' : ' repos'); } });
-    MC.timeline(chart('gh-recent'), g.recent.map(function (r) { return { k: r.name, t: Date.parse(r.pushed) / 1000 }; }),
+    D.timeline(chart('gh-recent'), g.recent.map(function (r) { return { k: r.name, t: Date.parse(r.pushed) / 1000 }; }),
       { colour: 'grey', seed: 'recent', span: 30, label: 'when my repositories were last pushed' });
   }
 

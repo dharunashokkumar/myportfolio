@@ -67,7 +67,7 @@
       "name": "Open Source Contributions — Dharun Ashokkumar",
       "description": "Dharun Ashokkumar is an open source contributor and infrastructure enthusiast who loves servers and self-hosting. His public GitHub repositories, community projects, and GitHub activity — auto-updated.",
       "url": "https://dharun.dev/opensource",
-      "dateModified": "2026-11-11",
+      "dateModified": "2026-12-03",
       "inLanguage": "en-GB",
       "mainEntity": { "@id": "https://dharun.dev/#person" },
       "breadcrumb": {
@@ -116,6 +116,7 @@
 
     <link rel="stylesheet" type="text/css" href="css/opensource.css">
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/marker-chart.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -147,14 +148,29 @@
 
 <h1>by the numbers</h1>
 
-<div id="github-stats" class="github-stats">
-  <div class="skeleton skeleton-stat"></div>
-  <div class="skeleton skeleton-stat"></div>
-  <div class="skeleton skeleton-stat"></div>
-</div>
-
-<div id="lang-bar" class="lang-bar" aria-hidden="true"></div>
-<div id="lang-legend" class="lang-legend"></div>
+<p class="mc-off" data-off="github" hidden></p>
+<ul class="mc-tiles">
+  <li class="mc-tile" data-tile="gh-total"><span class="mc-v">…</span><span class="mc-l" data-gh-span>contributions in the last year</span></li>
+  <li class="mc-tile" data-tile="gh-merged"><span class="mc-v">…</span><span class="mc-l">pull requests merged into other people's projects and mine</span></li>
+  <li class="mc-tile" data-tile="gh-repos"><span class="mc-v">…</span><span class="mc-l">public repositories of my own</span></li>
+  <li class="mc-tile" data-tile="gh-stars"><span class="mc-v">…</span><span class="mc-l">stars on them</span></li>
+</ul>
+<figure class="mc-figure">
+  <figcaption><strong>the calendar</strong>: one square a day, darker for busier.</figcaption>
+  <div class="mc" data-mc="gh-cal"></div>
+</figure>
+<figure class="mc-figure">
+  <figcaption><strong>what kind</strong>, last year.</figcaption>
+  <div class="mc" data-mc="gh-kinds"></div>
+</figure>
+<figure class="mc-figure">
+  <figcaption><strong>languages</strong>: the main language of each public repository of my own.</figcaption>
+  <div class="mc" data-mc="gh-langs"></div>
+</figure>
+<figure class="mc-figure">
+  <figcaption><strong>last pushed</strong>: the six repositories i touched most recently.</figcaption>
+  <div class="mc" data-mc="gh-recent"></div>
+</figure>
 
 <div id="profile-link" class="profile-link"></div>
 
@@ -273,7 +289,19 @@
   }
 
   function renderStats(profile, mergedPrTotal, starsTotal) {
+    var merged = document.querySelector('[data-tile="gh-merged"]');
+    if (merged) {
+      var draw = function () {
+        if (window.MarkerChart) window.MarkerChart.tile(merged, String(mergedPrTotal), 'peach', 'gh-merged');
+        else merged.querySelector('.mc-v').textContent = String(mergedPrTotal);
+      };
+      draw();
+      // this script can run before the deferred marker-chart.js: draw again once it has
+      if (!window.MarkerChart) document.addEventListener('DOMContentLoaded', draw);
+      if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(draw); }).observe(merged);
+    }
     var el = document.getElementById('github-stats');
+    if (el)
 
     el.innerHTML =
       '<div class="stat-card"><span class="stat-value">' + profile.public_repos + '</span><span class="stat-label">public repos</span></div>' +
@@ -282,7 +310,7 @@
       '<div class="stat-card"><span class="stat-value">' + profile.followers + '</span><span class="stat-label">followers</span></div>';
 
     var linkEl = document.getElementById('profile-link');
-    linkEl.innerHTML = '<a href="' + profile.html_url + '" target="_blank" rel="noopener">view full profile on github &rarr;</a>';
+    if (linkEl) linkEl.innerHTML = '<a href="' + profile.html_url + '" target="_blank" rel="noopener">view full profile on github &rarr;</a>';
   }
 
   var LANG_SHADES = ['#333', '#555', '#777', '#999', '#bbb', '#d4d4d4'];
@@ -378,7 +406,7 @@
 
   function showError(msg) {
     var statsEl = document.getElementById('github-stats');
-    statsEl.replaceChildren();
+    if (statsEl) statsEl.replaceChildren();
     var barEl = document.getElementById('lang-bar');
     if (barEl) barEl.style.display = 'none';
     var legendEl = document.getElementById('lang-legend');
@@ -456,6 +484,8 @@
   loadData();
 })();
 </script>
+    <script src="js/marker-chart.js" defer></script>
+    <script src="js/stats.js" defer></script>
     <script src="js/shell.js" defer></script>
   </body>
 </html>

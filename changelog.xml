@@ -13,6 +13,14 @@
   </author>
 
   <entry>
+    <title>site: put each live chart on the page it belongs to: homelab, india api, open source.</title>
+    <link href="https://dharun.dev/homelab#live" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-03-32</id>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <summary>put each live chart on the page it belongs to: homelab, india api, open source.</summary>
+    <category term="site"/>
+  </entry>
+  <entry>
     <title>site: added live charts, drawn in marker: the home server, india api and github.</title>
     <link href="https://dharun.dev/stats" rel="alternate" type="text/html"/>
     <id>https://dharun.dev/changelog#2026-12-03-31</id>

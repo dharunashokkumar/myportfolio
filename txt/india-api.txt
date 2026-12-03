@@ -21,6 +21,14 @@ logos         nse and bse companies, brands, global stocks, crypto.
 network       dns, tls, whois, ipv6, traceroute from india.
 mcp           129 tools at https://api.dharun.dev/mcp
 
+who uses it
+-----------
+
+requests per day, kinds of client, countries, busiest endpoints and
+response time are drawn live on the html page. the numbers behind them:
+
+  curl -sL dharun.dev/api/stats      (json, the "api" part)
+
 you're already in a terminal, so
 --------------------------------
 

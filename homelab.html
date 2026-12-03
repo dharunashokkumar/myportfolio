@@ -84,6 +84,7 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/marker-chart.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -114,7 +115,29 @@
         <p>this is the inventory, not a sketch. it's the box that runs <a href="/projects/ds-labs">d's labs</a>, <a href="/projects/india-api">india api</a> and about thirty other guests. <a href="/reflections/home-server">the build story, with a video, is here</a>.</p>
 
         <h2 id="status">status</h2>
-        <p class="status-line" data-lab-status>this line fills in from the server's own grafana when javascript is on. the charts are on <a href="/stats">the stats page</a>, and the incidents below are the honest record.</p>
+        <p class="status-line" data-lab-status>this line fills in from the server's own grafana when javascript is on. the incidents below are the honest record either way.</p>
+
+        <h2 id="live">the last 7 days</h2>
+        <p>drawn live from the server's own grafana, every 15 minutes. the same numbers, with india api and github beside them, are on <a href="/stats">the stats page</a>.</p>
+        <p class="mc-off" data-off="homelab" hidden></p>
+        <ul class="mc-tiles">
+          <li class="mc-tile" data-tile="uptime"><span class="mc-v">…</span><span class="mc-l">up since the last power cut or reboot</span></li>
+          <li class="mc-tile" data-tile="guests"><span class="mc-v">…</span><span class="mc-l">containers and vms running</span></li>
+          <li class="mc-tile" data-tile="targets"><span class="mc-v">…</span><span class="mc-l">things prometheus is watching that answer</span></li>
+          <li class="mc-tile" data-tile="size"><span class="mc-v">…</span><span class="mc-l">one machine, at home</span></li>
+        </ul>
+        <figure class="mc-figure">
+          <figcaption><strong>cpu busy</strong>, averaged per hour, out of 32 threads. the bumps are mostly <a href="/projects/ds-labs">d's labs</a> sessions and <a href="/science">folding@home</a>.</figcaption>
+          <div class="mc" data-mc="cpu"></div>
+        </figure>
+        <figure class="mc-figure">
+          <figcaption><strong>memory in use</strong>.</figcaption>
+          <div class="mc" data-mc="mem"></div>
+        </figure>
+        <figure class="mc-figure">
+          <figcaption><strong>network</strong>, in megabits a second: in (the line with the purple under it) and out (peach).</figcaption>
+          <div class="mc" data-mc="net"></div>
+        </figure>
 
         <h2 id="machine">the machine</h2>
         <dl class="label-rows">
@@ -198,6 +221,7 @@
         <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
       </div>
     </div>
+    <script src="js/marker-chart.js" defer></script>
     <script src="js/stats.js" defer></script>
     <script src="js/shell.js" defer></script>
   </body>

@@ -84,7 +84,7 @@
       "name": "india api",
       "url": "https://dharun.dev/projects/india-api",
       "datePublished": "2026-12-01",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-03",
       "about": { "@id": "https://dharun.dev/projects/india-api#api" },
       "author": { "@id": "https://dharun.dev/#person" },
       "inLanguage": "en-GB"
@@ -118,6 +118,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/marker-chart.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -222,6 +223,36 @@
         <p>a format check says a gstin has the right shape and check digit. it doesn't say the number was ever issued, and the answer tells you so. it won't use data whose terms forbid it. and some data is old because the source is: the census is from 2011, and the hospital directory from may 2016.</p>
         <p>a keyless caller gets 600 units a minute and a <a href="https://api.dharun.dev/keys">free key</a> gets 3,000. a lookup costs one; heavier work costs more. the model endpoints need that key from 15 december 2026.</p>
 
+        <h2 id="usage">who uses it</h2>
+        <p>drawn live from the server's own grafana, every 15 minutes. uptime checks are left out of every number. the home server's charts are on <a href="/homelab#live">the homelab page</a>.</p>
+        <p class="mc-off" data-off="api" hidden></p>
+        <ul class="mc-tiles">
+          <li class="mc-tile" data-tile="api-life"><span class="mc-v">…</span><span class="mc-l">requests answered since it went live</span></li>
+          <li class="mc-tile" data-tile="api-countries"><span class="mc-v">…</span><span class="mc-l">countries asked in the last 30 days</span></li>
+          <li class="mc-tile" data-tile="api-states"><span class="mc-v">…</span><span class="mc-l">indian states and union territories</span></li>
+          <li class="mc-tile" data-tile="api-attacks"><span class="mc-v">…</span><span class="mc-l">attack probes turned away in 30 days</span></li>
+        </ul>
+        <figure class="mc-figure">
+          <figcaption><strong>requests per day</strong>, last 30 days. hover a bar for the day.</figcaption>
+          <div class="mc" data-mc="api-days"></div>
+        </figure>
+        <figure class="mc-figure">
+          <figcaption><strong>who's asking</strong>, last 30 days. the server sorts each request by its user agent.</figcaption>
+          <div class="mc" data-mc="api-kinds"></div>
+        </figure>
+        <figure class="mc-figure">
+          <figcaption><strong>where from</strong>, last 30 days, the top countries.</figcaption>
+          <div class="mc" data-mc="api-countries"></div>
+        </figure>
+        <figure class="mc-figure">
+          <figcaption><strong>busiest endpoints</strong>, last 30 days.</figcaption>
+          <div class="mc" data-mc="api-routes"></div>
+        </figure>
+        <figure class="mc-figure">
+          <figcaption><strong>how fast it answers</strong>, last 7 days: the typical request (green) and the slowest one in twenty (grey).</figcaption>
+          <div class="mc" data-mc="api-speed"></div>
+        </figure>
+
         <h2 id="home">it runs on a server at home</h2>
         <p>the same <a href="/homelab">machine in my family's home</a> that runs <a href="/projects/ds-labs">d's labs</a>. after a power cut it comes back on its own.</p>
 
@@ -248,6 +279,8 @@
         <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
       </div>
     </div>
+    <script src="../js/marker-chart.js" defer></script>
+    <script src="../js/stats.js" defer></script>
     <script src="../js/shell.js" defer></script>
   </body>
 </html>
