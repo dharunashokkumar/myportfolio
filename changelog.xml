@@ -5,13 +5,21 @@
   <link href="https://dharun.dev/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://dharun.dev/changelog" rel="alternate" type="text/html"/>
   <id>https://dharun.dev/changelog</id>
-  <updated>2026-12-01T00:00:00+00:00</updated>
+  <updated>2026-12-03T00:00:00+00:00</updated>
   <icon>https://dharun.dev/favicon/favicon.png</icon>
   <author>
     <name>Dharun Ashokkumar</name>
     <uri>https://dharun.dev</uri>
   </author>
 
+  <entry>
+    <title>site: added live charts, drawn in marker: the home server, india api and github.</title>
+    <link href="https://dharun.dev/stats" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-03-31</id>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+    <summary>added live charts, drawn in marker: the home server, india api and github.</summary>
+    <category term="site"/>
+  </entry>
   <entry>
     <title>homelab: redrew the home server video as hand-drawn sketches. same voice, same story.</title>
     <link href="https://dharun.dev/reflections/home-server" rel="alternate" type="text/html"/>

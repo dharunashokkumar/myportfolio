@@ -4,7 +4,7 @@
 const TEXT_CLIENT = /^(curl|wget|httpie)\//i;
 
 const PAGES = {
-  '': 'index', '/projects': 'projects', '/projects/ds-labs': 'ds-labs', '/projects/india-api': 'india-api', '/homelab': 'homelab', '/science': 'science',
+  '': 'index', '/projects': 'projects', '/projects/ds-labs': 'ds-labs', '/projects/india-api': 'india-api', '/homelab': 'homelab', '/science': 'science', '/stats': 'stats',
   '/explainers': 'explainers', '/reflections': 'reflections', '/now': 'now', '/uses': 'uses',
   '/changelog': 'changelog', '/colophon': 'colophon', '/about': 'man-dharun',
 };

@@ -53,7 +53,7 @@
       "description": "my home server gives its spare cpu to folding@home and boinc (world community grid, milkyway@home): live folding stats, how it's set up, and how it stays cool.",
       "url": "https://dharun.dev/science",
       "datePublished": "2026-11-13",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-03",
       "inLanguage": "en-GB",
       "author": {
         "@id": "https://dharun.dev/#person"
@@ -102,6 +102,7 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/marker-chart.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -126,20 +127,22 @@
 
       <main id="content" class="short-page">
         <h1>folding@home and boinc</h1>
-        <p class="page-meta">updated <time datetime="2026-11-13">13 november 2026</time> · spare cpu from <a href="/homelab">my home server</a>, given to science.</p>
+        <p class="page-meta">updated <time datetime="2026-12-03">3 december 2026</time> · spare cpu from <a href="/homelab">my home server</a>, given to science.</p>
         <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/science-flask.svg" alt="" width="480" height="360" decoding="async">
 
         <p>when my home server has cpu to spare, i give it to volunteer computing. <a href="https://foldingathome.org">folding@home</a> simulates how proteins move and fold, for research into diseases like cancer and alzheimer's. <a href="https://boinc.berkeley.edu">boinc</a> runs work for <a href="https://www.worldcommunitygrid.org">world community grid</a> and <a href="https://milkyway.cs.rpi.edu/milkyway/">milkyway@home</a>. i switch it on and off by hand, so some weeks it runs every night and some weeks it doesn't run at all.</p>
 
         <h2 id="live">live numbers</h2>
-        <dl class="label-rows" data-sci>
-          <div><dt>status</dt><dd data-sci-status>these numbers load from folding@home's public stats, which needs javascript. the rows below are what's true without it.</dd></div>
-          <div><dt>folding@home</dt><dd>donor <a href="https://stats.foldingathome.org/" data-sci-link>dharun.dak</a>, on 8 threads.</dd></div>
-          <div><dt>points</dt><dd data-sci-score>shown when folding@home has credited a work unit.</dd></div>
-          <div><dt>work units</dt><dd data-sci-wus>counted once folding@home credits the first one. folding started 12 november 2026.</dd></div>
-          <div><dt>rank</dt><dd data-sci-rank>not ranked yet.</dd></div>
-          <div><dt>boinc</dt><dd>world community grid and milkyway@home, on 8 threads, through <a href="https://scienceunited.org">science united</a>. it has no public per-person page, so boinc credit lives on the server's own dashboard for now.</dd></div>
-        </dl>
+        <div data-sci>
+        <p data-sci-status>these numbers load from folding@home's public stats, which needs javascript.</p>
+        <ul class="mc-tiles">
+          <li class="mc-tile" data-sci-tile="score"><span class="mc-v" data-sci-score>…</span><span class="mc-l">points, shown once folding@home credits a work unit</span></li>
+          <li class="mc-tile" data-sci-tile="wus"><span class="mc-v" data-sci-wus>…</span><span class="mc-l">work units returned since 12 november 2026</span></li>
+          <li class="mc-tile" data-sci-tile="rank"><span class="mc-v" data-sci-rank>not ranked</span><span class="mc-l"><span data-sci-rank-of>rank among all folding@home donors</span> · <a href="https://stats.foldingathome.org/" data-sci-link>stats</a></span></li>
+          <li class="mc-tile" data-sci-tile="threads"><span class="mc-v">8 + 8</span><span class="mc-l">threads: folding@home, then boinc</span></li>
+        </ul>
+        <p>folding@home runs as donor dharun.dak. boinc runs world community grid and milkyway@home through <a href="https://scienceunited.org">science united</a>, which has no public per-person page, so boinc credit lives on the server's own dashboard for now.</p>
+        </div>
         <p class="page-meta"><span data-sci-fetched></span> the same numbers as json: <a href="/api/science">/api/science</a>.</p>
 
         <h2 id="setup">how it's set up</h2>
@@ -171,6 +174,7 @@
           <ul>
             <li><a href="/homelab">the homelab: the machine this runs on</a></li>
             <li><a href="/reflections/home-server">a home server that runs without me</a></li>
+            <li><a href="/stats">the numbers: live charts from the same server</a></li>
             <li><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li>
           </ul>
         </nav>
@@ -189,6 +193,7 @@
         <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
       </div>
     </div>
+    <script src="js/marker-chart.js" defer></script>
     <script src="js/science.js" defer></script>
     <script src="js/shell.js" defer></script>
   </body>

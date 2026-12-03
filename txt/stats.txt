@@ -1,0 +1,51 @@
+the numbers
+===========
+
+live charts from my home server, india api and github, drawn in the
+same marker as the pictures on the site. the charts need a browser;
+the numbers behind them don't:
+
+  curl -sL dharun.dev/api/stats      (json, refreshed every 15 minutes)
+
+the home server
+---------------
+
+uptime        days since the last power cut or reboot
+guests        containers and vms running, out of all of them
+watched       things prometheus scrapes that answer
+cpu, memory   last 7 days, averaged per hour
+network       megabits a second in and out, last 7 days
+
+india api
+---------
+
+requests      answered since it went live, and per day for 30 days
+who           people, ai assistants, programs, crawlers and bots,
+              sorted by user agent
+where         countries, and states and union territories in india
+endpoints     the busiest eight, last 30 days
+speed         the typical response and the slowest one in twenty
+probes        attack probes turned away in 30 days
+
+uptime checks are left out of every number.
+
+github
+------
+
+calendar      a year of contributions, one square a day
+kinds         commits, pull requests, issues and reviews
+languages     the main language of each public repository of my own
+last pushed   the six repositories i touched most recently
+
+how it's made
+-------------
+
+a small cloudflare function asks my grafana a fixed list of queries
+with a read-only token, asks github, and keeps the answer for 15
+minutes. only totals come back: no addresses, no keys, no query strings.
+
+see also: /homelab  /projects/india-api  /science
+
+--
+html version: https://dharun.dev/stats
+all text pages: https://dharun.dev/txt/   ·   `curl -L dharun.dev`

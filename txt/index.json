@@ -43,6 +43,12 @@
    "txt": "/txt/science.txt"
   },
   {
+   "name": "stats",
+   "title": "the numbers",
+   "path": "/stats",
+   "txt": "/txt/stats.txt"
+  },
+  {
    "name": "now",
    "title": "this month",
    "path": "/now",

@@ -1,0 +1,24 @@
+/* marker charts (js/marker-chart.js): /stats and /science. linked after editorial.css.
+   the pastels here live inside the drawings only, like img/sketch: text stays greyscale. */
+.mc-figure { margin: 1.6rem 0 2.2rem; }
+.editorial #content .mc-figure figcaption { font-size: .85rem; line-height: 1.6; color: #666; margin: 0 0 .6rem; }
+.editorial #content .mc-figure figcaption strong { color: #555; font-weight: 900; }
+.mc { min-height: 2rem; }
+.mc-svg { display: block; overflow: visible; }
+.mc-t { font-family: Merriweather, Georgia, serif; font-size: 12px; fill: #666; text-transform: lowercase; }
+.mc-small { font-size: 10.5px; fill: #878787; }
+.mc-strong { font-weight: 900; fill: #555; }
+.editorial #content .mc-none, .editorial #content .mc-off { font-size: .85rem; color: #666; margin: .4rem 0; }
+.editorial #content .mc-off { border-left: 3px solid #555; padding-left: .8rem; }
+
+/* number tiles: a figure on a swipe of marker, in a hand-drawn frame */
+.mc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 1.4rem 0 2rem; padding: 0; list-style: none; }
+.editorial #container #content .mc-tiles li { margin: 0; padding: 1rem 1.2rem 1rem; border: 0; list-style: none; }
+.mc-tile { position: relative; min-height: 6.4rem; padding: 1rem 1.1rem .9rem; box-sizing: border-box; }
+.mc-tile > :not(.mc-frame) { position: relative; z-index: 1; }
+.mc-tile .mc-v { display: block; font-size: 1.45rem; font-weight: 900; line-height: 1.3; color: #555; }
+.mc-tile .mc-l { display: block; margin-top: .35rem; font-size: .8rem; line-height: 1.45; color: #666; }
+/* before the script draws it (or without javascript), a plain border stands in */
+.editorial #container #content .mc-tiles li.mc-tile:not(:has(.mc-frame)) { border: 1px solid #ddd; }
+
+@media print { .mc-frame { display: none; } .mc-tile { border: 1px solid #999; } }

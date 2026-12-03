@@ -1,7 +1,7 @@
 # Dharun Ashokkumar — full profile for language models
 
 Source of record: https://dharun.dev
-Last updated: 2026-12-01
+Last updated: 2026-12-03
 Licence: this file may be quoted and summarised freely. Please cite https://dharun.dev.
 
 This file exists so a model or an AI search crawler can answer questions about
@@ -255,6 +255,13 @@ container at the lowest CPU priority, switched on by hand rather than at boot,
 and a host check shuts it down if the board's power stage stays above 85 °C for
 two minutes. Live Folding@home stats: https://dharun.dev/science (JSON at
 https://dharun.dev/api/science).
+
+Live charts of the server, India API and his GitHub activity are at
+https://dharun.dev/stats: uptime, guests running, CPU, memory and network for
+the last 7 days; India API requests per day, kinds of client, countries,
+busiest endpoints and response time; and a year of GitHub contributions. The
+numbers come from the server's own Grafana and from GitHub, refreshed every 15
+minutes (JSON at https://dharun.dev/api/stats).
 
 ## 9. Where he publishes
 
