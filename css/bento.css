@@ -242,7 +242,8 @@ html body #container #content .tile figure.mc-figure { max-width: none; margin-l
 /* ---------- resume: each section is a tile ---------- */
 html body #container.resume-page #content .cv { max-width: none; margin: 0; padding: 0; }
 html body #container.resume-page #content .cv-section { background: var(--tile); border-radius: 10px; border: 0; margin: var(--gap) 0 0; padding: 0 var(--pad); }
-html body #container.resume-page #content .cv-section > summary { padding: 16px 0; }
+html body #container.resume-page #content .cv-section > summary { padding: 16px 0; align-items: center; }
+html body #container.resume-page #content .cv-section > summary h2.cv-label { margin: 0; padding: 0; font-size: 1.15rem; line-height: 1.3; }
 html body #container.resume-page #content .cv-section[open] > .cv-body { padding-bottom: var(--pad); }
 
 /* ---------- home ---------- */
