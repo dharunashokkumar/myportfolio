@@ -3,9 +3,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1a2e,100:e94560&height=120&section=header&text=My+Portfolio&fontSize=45&fontColor=ffffff&animation=fadeIn&fontAlignY=65" width="100%"/>
 
 [![Live Site](https://img.shields.io/badge/🌐_Live_Site-dharun.dev-e94560?style=for-the-badge)](https://dharun.dev)
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)
 
 **Personal portfolio website — showcasing my work, skills, and projects.**
 

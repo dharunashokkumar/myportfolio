@@ -5,13 +5,21 @@
   <link href="https://dharun.dev/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://dharun.dev/changelog" rel="alternate" type="text/html"/>
   <id>https://dharun.dev/changelog</id>
-  <updated>2026-12-03T00:00:00+00:00</updated>
+  <updated>2026-12-14T00:00:00+00:00</updated>
   <icon>https://dharun.dev/favicon/favicon.png</icon>
   <author>
     <name>Dharun Ashokkumar</name>
     <uri>https://dharun.dev</uri>
   </author>
 
+  <entry>
+    <title>site: rewrote the skills on the resume as backend, infra and ops.</title>
+    <link href="https://dharun.dev/resume" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-14-33</id>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <summary>rewrote the skills on the resume as backend, infra and ops.</summary>
+    <category term="site"/>
+  </entry>
   <entry>
     <title>site: put each live chart on the page it belongs to: homelab, india api, open source.</title>
     <link href="https://dharun.dev/homelab#live" rel="alternate" type="text/html"/>

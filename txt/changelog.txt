@@ -1,6 +1,8 @@
 changelog · dharun.dev
 ======================
 
+2026-12-14  site        rewrote the skills on the resume as backend,
+                         infra and ops.
 2026-12-01  homelab     redrew the home server video as hand-drawn
                          sketches. same voice, same story.
 2026-12-01  projects    wrote up india api: free apis for indian data,

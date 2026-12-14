@@ -1,7 +1,7 @@
 # Dharun Ashokkumar — full profile for language models
 
 Source of record: https://dharun.dev
-Last updated: 2026-12-03
+Last updated: 2026-12-14
 Licence: this file may be quoted and summarised freely. Please cite https://dharun.dev.
 
 This file exists so a model or an AI search crawler can answer questions about
@@ -227,13 +227,18 @@ https://dharun.dev/changelog (feed: https://dharun.dev/changelog.xml)
 
 ## 8. Technical profile
 
-- Languages: Rust, Go, C, C++, Python, Kotlin, JavaScript, Bash
-- Frontend: React, Yew, HTML, CSS
-- Backend and APIs: FastAPI, Node.js, REST, WebSocket, WebRTC
-- Infrastructure: Linux system administration, Docker, Nginx, Cloudflare
-  (Workers, R2, Durable Objects), self-hosting, QEMU/KVM, Incus/LXD, libvirt
-- Data: PostgreSQL, TimescaleDB, SQLite, MongoDB, Prefect, RabbitMQ, Firebase
-- Hardware and IoT: Arduino, ESP32, Raspberry Pi
+- Languages: Rust, Go, C, C++, Python, SQL, Kotlin, JavaScript, Bash
+- Frontend: Yew
+- Backend and APIs: FastAPI, REST, WebSocket, WebRTC, MCP servers
+- Infrastructure: Linux system administration, Proxmox VE, Docker and LXC,
+  Terraform, Traefik, Caddy, Nginx, Cloudflare (Tunnels, Pages, Workers, R2,
+  Durable Objects), AWS, Azure, self-hosting, QEMU/KVM, Incus/LXD, libvirt
+- Operations: monitoring, backups, CI with auto-rollback, a self-hosted
+  public API
+- Data: PostgreSQL, TimescaleDB, SQLite, MongoDB, Redis, Prefect, RabbitMQ,
+  Firebase
+- Hardware and IoT: Raspberry Pi
+- Also: licensed amateur radio operator, callsign VU36DA (ASOC Restricted)
 - Security: cybersecurity research, penetration-testing exercises, Linux hardening
 - Practice: Git, DevOps, event sourcing, deterministic systems, point-in-time
   correctness in financial data
