@@ -423,3 +423,12 @@ html body #container #content .c-pay form { margin: 0; }
   html body #container #content .b-hero.has-art:not(:has(.b-title > :is(p, div, ul):not(.page-meta, .inline-meta, .list-note, .kick, .meta))) .b-title { justify-content: center; }
   html body #container #content .b-hero.has-art:not(:has(.b-title > :is(p, div, ul):not(.page-meta, .inline-meta, .list-note, .kick, .meta))) .b-art img.sketch { max-width: 14rem !important; margin: .2rem auto !important; }
 }
+
+/* a wide tile can lay its rows or questions side by side, so a full-width tile doesn't
+   end up with one very long line of text */
+html body #container #content .tile .qa-cols > div > :first-child { margin-top: 0; }
+@media screen and (min-width: 900px) {
+  html body #container #content .tile.wide .label-rows.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+  html body #container #content .tile.wide .label-rows.two-col > :nth-last-child(2):nth-child(odd) { border-bottom: 0; padding-bottom: 0; }
+  html body #container #content .tile.wide .qa-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+}

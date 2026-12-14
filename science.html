@@ -104,7 +104,7 @@
     </script>
     <link rel="stylesheet" href="css/editorial.css">
     <link rel="stylesheet" href="css/marker-chart.css?v=3">
-    <link rel="stylesheet" href="css/bento.css?v=16">
+    <link rel="stylesheet" href="css/bento.css?v=17">
     <link rel="stylesheet" href="css/dark.css?v=7">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
@@ -155,9 +155,9 @@
         </div>
         <p class="page-meta"><span data-sci-fetched></span> the same numbers as json: <a href="/api/science">/api/science</a>.</p>
           </section>
-          <section class="tile t-blue">
+          <section class="tile t-blue wide">
 <h2 id="setup">how it's set up</h2>
-        <dl class="label-rows">
+        <dl class="label-rows two-col">
           <div><dt>where</dt><dd>one container on the <a href="/homelab">proxmox ve</a> host, with 16 threads and 4 gb of memory. it doesn't start at boot; i turn it on when i want it.</dd></div>
           <div><dt>priority</dt><dd>the lowest the host has: nice 19, the idle scheduler and the smallest cpu weight. <a href="/projects/ds-labs">d's labs</a> and everything else always win, and science gets what's left.</dd></div>
           <div><dt>split</dt><dd>8 threads for folding@home, 8 for boinc. boinc may use half the memory and 8 gb of disk.</dd></div>
@@ -174,15 +174,17 @@
 <h2 id="counting">what it counts</h2>
         <p>a small program on the server keeps lifetime totals that survive the container being off: energy used (the cpu package's power times the container's share of the busy cores, so the wall draw is higher), cpu core-hours, hours switched on, and every on-to-off session. it also checks folding@home's public stats every half hour. the totals go to grafana, next to the rest of the server's monitoring.</p>
           </section>
-          <section class="tile t-purple">
+          <section class="tile t-purple wide">
 <h2 id="questions">questions</h2>
-        <h3>does it slow the server down?</h3>
-        <p>not noticeably. science runs at the lowest priority on the machine, so anything else that wants the cpu gets it first. what it does cost is power and heat, which is why it's on demand.</p>
-        <h3>why both folding@home and boinc?</h3>
-        <p>folding@home is one project with one goal. boinc is a platform for many projects; science united picks them for me by topic. running both splits the cpu between biology and astronomy.</p>
-        <h3>can i do this at home?</h3>
-        <p>yes. <a href="https://foldingathome.org/start-folding/">install the folding@home client</a>, or <a href="https://scienceunited.org">sign up with science united</a> for boinc. on a desktop, set it to run only when the computer is idle.</p>
-          </section>
+        <div class="qa-cols">
+          <div><h3>does it slow the server down?</h3>
+          <p>not noticeably. science runs at the lowest priority on the machine, so anything else that wants the cpu gets it first. what it does cost is power and heat, which is why it's on demand.</p></div>
+          <div><h3>why both folding@home and boinc?</h3>
+          <p>folding@home is one project with one goal. boinc is a platform for many projects; science united picks them for me by topic. running both splits the cpu between biology and astronomy.</p></div>
+          <div><h3>can i do this at home?</h3>
+          <p>yes. <a href="https://foldingathome.org/start-folding/">install the folding@home client</a>, or <a href="https://scienceunited.org">sign up with science united</a> for boinc. on a desktop, set it to run only when the computer is idle.</p></div>
+        </div>
+</section>
         </div>
         <nav class="related" aria-label="related">
           <h2>read next</h2>
