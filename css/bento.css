@@ -264,20 +264,20 @@ html body #container.resume-page #content .cv-section[open] > .cv-body { padding
   /* uneven layout: no two rows share a pattern */
   .bento.uneven { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas:
       "hero  hero  labs  labs  labs  labs"
-      "hero  hero  labs  labs  labs  labs"
-      "api   api   home  home  home  home"
-      "api   api   log   log   log   log"
-      "ship  ship  ship  ship  now   now"
-      "expl  expl  paths paths paths paths"
-      "notes notes term  term  about about"
-      "index index index index hello hello"; }
+      "hero  hero  api   api   home  home"
+      "log   log   log   log   now   now"
+      "expl  expl  ship  ship  ship  ship"
+      "paths paths paths term  term  term"
+      "notes notes about about hello hello"
+      "index index index index index index"; }
   html body #container #content .bento.uneven > .a-hero h2 { font-size: 2.5rem; }
   .bento.uneven > .a-hero .live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bento.uneven > .tile.a-labs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 2rem; align-content: start; }
+  .bento.uneven > .tile.a-labs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; column-gap: 2rem; align-content: start; }
   .bento.uneven > .tile.a-labs > :not(img):not(.go) { grid-column: 1; }
-  html body #container #content .bento.uneven > .a-labs > img.sk { grid-column: 2; grid-row: 1 / -1; align-self: center; max-width: 100%; margin: 0; }
+  html body #container #content .bento.uneven > .a-labs > img.sk { grid-column: 2; grid-row: 1 / 4; align-self: center; max-width: 100%; margin: 0; }
   html body #container #content .bento.uneven > .a-labs h3 { font-size: 2.4rem; line-height: 1.05; }
-  .bento.uneven > .tile.a-labs > .btns { align-self: end; }
+  html body #container #content .bento.uneven > .a-labs > .labs-feats { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bento.uneven > .tile.a-labs > .btns { grid-column: 1 / -1; }
   .bento.uneven > .a-hero { grid-area: hero; } .bento.uneven > .a-labs { grid-area: labs; }
   .bento.uneven > .a-api { grid-area: api; } .bento.uneven > .a-home { grid-area: home; }
   .bento.uneven > .a-log { grid-area: log; } .bento.uneven > .a-now { grid-area: now; }
