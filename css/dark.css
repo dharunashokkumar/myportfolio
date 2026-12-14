@@ -199,3 +199,9 @@ html body #container #header .theme-toggle .tt-label { font-size: .85rem; }
   html body #container #header .theme-toggle { position: absolute; top: 4px; right: 2px; }
   html body.home #container #header .theme-toggle, html body #container.home-page #header .theme-toggle { right: 36px; }
 }
+
+/* links on the light stat-tile cards */
+@media screen {
+  html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) a { color: #333; border-bottom-color: #777; }
+  html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) a:hover { background: rgba(0, 0, 0, .08); color: #222; }
+}
