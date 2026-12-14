@@ -266,11 +266,11 @@ html body #container.resume-page #content .cv-section[open] > .cv-body { padding
   .bento.uneven { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas:
       "hero  hero  labs  labs  labs  labs"
       "hero  hero  api   api   home  home"
-      "log   log   log   now   now   now"
+      "log   log   log   notes notes notes"
       "expl  expl  ship  ship  ship  ship"
       "paths paths paths paths term  term"
-      "notes notes notes about about about"
-      "notes notes notes hello hello hello"
+      "about about about now   now   now"
+      "hello hello hello now   now   now"
       "index index index index index index"; }
   html body #container #content .bento.uneven > .a-hero h2 { font-size: 2.5rem; }
   .bento.uneven > .a-hero .live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
