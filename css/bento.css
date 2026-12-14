@@ -253,7 +253,12 @@ html body #container.resume-page #content .cv-section[open] > .cv-body { padding
 }
 @media (min-width: 1040px) {
   .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; }
-  .bento > .hero { grid-column: span 2; grid-row: span 2; }
+  .bento > .hero { grid-column: span 2; }
+  .bento > .one-wide { grid-column: span 1; }
+  .bento > .labs-wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto auto 1fr auto; column-gap: 1.4rem; align-content: start; }
+  .bento > .labs-wide > :not(img):not(.go) { grid-column: 1; }
+  html body #container #content .bento > .labs-wide > img.sk { grid-column: 2; grid-row: 1 / -1; align-self: center; width: 100%; height: auto; max-width: none; margin: 0; }
+  html body #container #content .bento > .labs-wide > .push { margin-top: auto; align-self: end; }
   .bento > .h2 { grid-row: span 2; }
   .bento > .w3 { grid-column: span 3; }
   .bento > .w4 { grid-column: 1 / -1; }
