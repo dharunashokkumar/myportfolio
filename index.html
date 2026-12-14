@@ -220,7 +220,7 @@
     </script>
 
     <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/bento.css?v=7">
+    <link rel="stylesheet" href="css/bento.css?v=8">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -260,9 +260,9 @@
         </div>
         <div id="content">
 
-          <div class="bento">
+          <div class="bento uneven">
 
-            <section class="tile hero" aria-labelledby="intro-title">
+            <section class="tile a-hero hero" aria-labelledby="intro-title">
               <div class="who">
                 <img src="img/main.webp" alt="watercolour of a figure with a cardboard box on their head" width="1024" height="1024" fetchpriority="high">
                 <p class="eyebrow">hello, i'm dharun ashokkumar · india<br>backend and infrastructure</p>
@@ -287,7 +287,7 @@
               <p class="small-note proof">open to work: internships, freelance and open-source collaboration.<br>follow the work: <a href="opensource#contributions">merged pull requests</a> · <a href="https://github.com/dharunashokkumar/open-clearing-engine">clearing-engine source</a> · <a href="changelog">the changelog</a></p>
             </section>
 
-            <article class="tile t-purple w2 labs-wide click" id="selected-work" aria-labelledby="w-labs">
+            <article class="tile a-labs t-purple w2 labs-wide click" id="selected-work" aria-labelledby="w-labs">
               <span class="kick">01 · self-hosted platform · live</span>
               <h3 id="w-labs"><a href="projects/ds-labs">d's labs</a></h3>
               <span class="go" aria-hidden="true">↗</span>
@@ -296,7 +296,7 @@
               <p><a href="https://labs.dharun.dev">labs.dharun.dev ↗</a></p>
             </article>
 
-            <article class="tile t-blue click" aria-labelledby="w-api">
+            <article class="tile a-api t-blue click" aria-labelledby="w-api">
               <span class="kick">02 · go + sqlite + mcp · live</span>
               <h3 id="w-api"><a href="projects/india-api">india api</a></h3>
               <span class="go" aria-hidden="true">↗</span>
@@ -308,7 +308,7 @@
               <p class="push"><a href="projects/india-api#refresh">how a dataset refreshes itself →</a> · <a href="https://api.dharun.dev">open ↗</a> · <a href="https://github.com/dharunashokkumar/api.dharun.dev">source ↗</a></p>
             </article>
 
-            <article class="tile t-green click" aria-labelledby="w-home">
+            <article class="tile a-home t-green click" aria-labelledby="w-home">
               <span class="kick">03 · proxmox ve · i9-14900k · running</span>
               <h3 id="w-home"><a href="homelab">the home server</a></h3>
               <span class="go" aria-hidden="true">↗</span>
@@ -317,7 +317,7 @@
               <p class="push"><a href="homelab#incidents">read the incidents →</a> · <a href="explainers/home-server-public-service">how traffic reaches it →</a></p>
             </article>
 
-            <article class="tile w2 click" aria-labelledby="w-log">
+            <article class="tile a-log w2 click" aria-labelledby="w-log">
               <span class="kick">04 · rust · loki · postgres · team of three</span>
               <h3 id="w-log"><a href="projects/logsutra">logsutra</a></h3>
               <span class="go" aria-hidden="true">↗</span>
@@ -328,7 +328,7 @@
               <p class="push"><a href="projects/logsutra#how-a-line-travels">how a line travels →</a> · <a href="https://github.com/dharunashokkumar/logsutra">read the source ↗</a></p>
             </article>
 
-            <section class="tile t-yellow" aria-labelledby="now-title">
+            <section class="tile a-now t-yellow" aria-labelledby="now-title">
               <span class="kick">from <a href="now">/now</a> · updated <time datetime="2026-12-01">1 december 2026</time></span>
               <h2 id="now-title">right now</h2>
               <ul class="rows">
@@ -340,7 +340,7 @@
               <p class="push"><a href="now">the rest of /now →</a></p>
             </section>
 
-            <article class="tile t-peach click" aria-labelledby="w-explainer">
+            <article class="tile a-expl t-peach click" aria-labelledby="w-explainer">
               <span class="kick">explainer · the first one</span>
               <h3 id="w-explainer"><a href="explainers/home-server-public-service">how to run a public service from a home server</a></h3>
               <span class="go" aria-hidden="true">→</span>
@@ -348,7 +348,7 @@
               <p class="push">tunnel out, open nothing in, and make power cuts boring.</p>
             </article>
 
-            <section class="tile w2" aria-labelledby="notes-title">
+            <section class="tile a-notes w2" aria-labelledby="notes-title">
               <h2 id="notes-title">notes from the work</h2>
               <ul class="rows">
                 <li><a href="explainers/home-server-public-service">how to run a public service from a home server</a><span class="small-note"> explainer. tunnel out, open nothing in, and make power cuts boring.</span></li>
@@ -358,7 +358,7 @@
               <p class="push"><a href="explainers">explainers →</a> · <a href="reflections">reflections →</a></p>
             </section>
 
-            <section class="tile w2" aria-labelledby="shipped-title">
+            <section class="tile a-ship w2" aria-labelledby="shipped-title">
               <span class="kick">one line per thing shipped</span>
               <h2 id="shipped-title">recently shipped</h2>
               <ul class="changelog">
@@ -369,7 +369,7 @@
               <p class="push"><a href="changelog">the whole changelog →</a></p>
             </section>
 
-            <section class="tile w2" aria-labelledby="paths-title">
+            <section class="tile a-paths w2" aria-labelledby="paths-title">
               <h2 id="paths-title">where to start</h2>
               <p class="small-note">three routes through the site, by how long you have.</p>
               <div class="routes">
@@ -379,7 +379,7 @@
               </div>
             </section>
 
-            <section class="tile t-dark" aria-labelledby="term-title">
+            <section class="tile a-term t-dark" aria-labelledby="term-title">
               <span class="kick">also</span>
               <h2 id="term-title">terminal mode</h2>
               <p>every page here is also plain text. try <code>curl -L dharun.dev</code>, or open the shell on this page and type <code>help</code>.</p>
@@ -387,7 +387,7 @@
               <p class="small-note">ham radio callsign vu36da.</p>
             </section>
 
-            <section class="tile w4" aria-labelledby="index-title">
+            <section class="tile a-index w4" aria-labelledby="index-title">
               <h2 id="index-title">around the site</h2>
               <nav class="site-index" aria-labelledby="index-title">
                 <ul class="icons">
@@ -408,13 +408,13 @@
               </nav>
             </section>
 
-            <section class="tile w2" aria-labelledby="about-title">
+            <section class="tile a-about w2" aria-labelledby="about-title">
               <h2 id="about-title">about me</h2>
               <p>i started with arduino projects. somewhere along the way, the questions grew into whole systems.</p>
               <p class="push"><a href="about">more about me →</a></p>
             </section>
 
-            <section class="tile w2 one-wide t-grey" aria-labelledby="hello-title">
+            <section class="tile a-hello w2 one-wide t-grey" aria-labelledby="hello-title">
               <h2 id="hello-title">say hello</h2>
               <p>have something interesting to build? write to <a href="mailto:me@dharun.dev">me@dharun.dev</a> or <a href="mailto:dharun.dak@gmail.com">dharun.dak@gmail.com</a>, or <a href="resume">read my resume</a>.</p>
             <div class="social-links">

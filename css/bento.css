@@ -260,6 +260,23 @@ html body #container.resume-page #content .cv-section[open] > .cv-body { padding
   .bento > .h2 { grid-row: span 2; }
   .bento > .w3 { grid-column: span 3; }
   .bento > .w4 { grid-column: 1 / -1; }
+
+  /* uneven layout: no two rows share a pattern */
+  .bento.uneven { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas:
+      "hero  hero  hero  labs"
+      "api   home  log   log"
+      "api   home  now   expl"
+      "notes ship  ship  ship"
+      "paths paths term  about"
+      "index index index hello"; }
+  .bento.uneven > .a-hero { grid-area: hero; } .bento.uneven > .a-labs { grid-area: labs; }
+  .bento.uneven > .a-api { grid-area: api; } .bento.uneven > .a-home { grid-area: home; }
+  .bento.uneven > .a-log { grid-area: log; } .bento.uneven > .a-now { grid-area: now; }
+  .bento.uneven > .a-expl { grid-area: expl; } .bento.uneven > .a-notes { grid-area: notes; }
+  .bento.uneven > .a-ship { grid-area: ship; } .bento.uneven > .a-paths { grid-area: paths; }
+  .bento.uneven > .a-term { grid-area: term; } .bento.uneven > .a-about { grid-area: about; }
+  .bento.uneven > .a-index { grid-area: index; } .bento.uneven > .a-hello { grid-area: hello; }
+  html body #container #content .bento.uneven > .a-labs > img.sk { max-width: 100%; }
 }
 .bento > .tile { display: flex; flex-direction: column; }
 .bento .hero .who { display: flex; align-items: center; gap: 14px; margin: 0 0 1rem; }
