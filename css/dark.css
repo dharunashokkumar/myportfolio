@@ -143,6 +143,14 @@ html[data-theme="dark"] :is(.mc svg, svg.mc-frame) :is([fill="#2F7CC4"], [fill="
 html[data-theme="dark"] :is(.mc svg, svg.mc-frame) .mc-t { fill: var(--muted); }
 html[data-theme="dark"] :is(.mc svg, svg.mc-frame) .mc-strong { fill: var(--head); }
 
+/* inside a stat tile the words sit on the patch, so the patch goes deeper to keep them readable */
+html[data-theme="dark"] svg.mc-frame [fill="#9CCDE8"] { fill: #34505e; }
+html[data-theme="dark"] svg.mc-frame [fill="#F6BD78"] { fill: #5e4632; }
+html[data-theme="dark"] svg.mc-frame [fill="#F7DD72"] { fill: #575030; }
+html[data-theme="dark"] svg.mc-frame [fill="#B7DFA4"] { fill: #3d5236; }
+html[data-theme="dark"] svg.mc-frame [fill="#CDB6EC"] { fill: #4a4160; }
+html[data-theme="dark"] svg.mc-frame [fill="#D1D1D1"] { fill: #3c4542; }
+
 /* stat tiles: the drawn frame stays, on the dark, with chalk words */
 html[data-theme="dark"] body #container #content .mc-tiles li.mc-tile:has(.mc-frame) { background: none; }
 html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) .mc-v { color: var(--head); }
@@ -195,4 +203,11 @@ html body #container #header .theme-toggle .tt-label { font-size: .85rem; }
   html body #container #header { position: relative; }
   html body #container #header .theme-toggle { position: absolute; top: 4px; right: 2px; }
   html body.home #container #header .theme-toggle, html body #container.home-page #header .theme-toggle { right: 36px; }
+}
+
+/* resume: the section arrows and labels on hover (the light sheet darkens them to #333) */
+@media screen {
+  html[data-theme="dark"] body #container .resume-page .cv-summary::after { color: var(--muted); }
+  html[data-theme="dark"] body #container .resume-page .cv-summary:hover :is(.cv-label, h2) { color: var(--head); }
+  html[data-theme="dark"] body #container .resume-page .cv-summary:hover::after { color: var(--head); }
 }
