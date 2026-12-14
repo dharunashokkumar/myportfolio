@@ -78,6 +78,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -87,7 +88,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -101,13 +102,22 @@
       </div>
 
       <div id="content">
-        <p class="list-note"><a href="/reflections">← reflections</a></p>
-        <h1>i wrote a vm manager in c on purpose</h1>
-        <p class="inline-meta">2026.03 · c, gtk4, systems</p>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <p class="list-note"><a href="/reflections">← reflections</a></p>
+            <h1>i wrote a vm manager in c on purpose</h1>
+            <p class="inline-meta">2026.03 · c, gtk4, systems</p>
+          </div>
+          <div class="tile b-art t-purple">
+            <img class="sketch" src="../img/sketch/vm-boxes.svg" alt="a marker sketch of stacked virtual machine boxes" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
-        <p>i could have built <a href="/projects/vmmanager">vmmanager</a> in an afternoon with electron and some shell calls. instead i wrote it in c, talking to libvirt as a library and to the incus rest api over a unix socket with libcurl. it took much longer. that was the trade i wanted.</p>
+        <div class="tile b-read">
+<p>i could have built <a href="/projects/vmmanager">vmmanager</a> in an afternoon with electron and some shell calls. instead i wrote it in c, talking to libvirt as a library and to the incus rest api over a unix socket with libcurl. it took much longer. that was the trade i wanted.</p>
         <p>high-level frameworks are wonderful at hiding complexity — which is exactly the problem when you're trying to learn where the complexity lives. doing manual memory management around gtk widgets, parsing json-glib responses, handling a socket that can just stop talking to you: that's where i actually learned how virtualization management works under the calm proxmox dashboard.</p>
         <p>not every project should be built the hard way. but some should, on purpose, while you still have the time to.</p>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -117,8 +127,10 @@
             <li><a href="/homelab">the proxmox box at home</a></li>
           </ul>
         </nav>
-        <hr class="dotted">
-        <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        </div>
+
       </div>
 
       <div id="footer">

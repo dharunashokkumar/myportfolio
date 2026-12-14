@@ -100,6 +100,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -109,7 +110,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -123,17 +124,26 @@
       </div>
 
       <div id="content">
-        <p class="list-note"><a href="/reflections">← reflections</a></p>
-        <h1>lfx and a trip to mumbai i didn't pay for</h1>
-        <p class="inline-meta">2026.06 · lfx, open source · updated <time datetime="2026-11-11">11 november 2026</time></p>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <p class="list-note"><a href="/reflections">← reflections</a></p>
+            <h1>lfx and a trip to mumbai i didn't pay for</h1>
+            <p class="inline-meta">2026.06 · lfx, open source · updated <time datetime="2026-11-11">11 november 2026</time></p>
+          </div>
+          <div class="tile b-art t-green">
+            <img class="sketch" src="../img/sketch/lfx-suitcase.svg" alt="a marker sketch of a travel suitcase with a ticket tucked in" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
-        <p>in june 2026 the <a href="https://www.linuxfoundation.org" target="_blank" rel="noopener">linux foundation</a> ran its open source summit in <strong>mumbai, june 16-18</strong>. i was there. and i didn't pay for the trip. it was covered by a travel fund from <a href="https://mentorship.lfx.linuxfoundation.org" target="_blank" rel="noopener">lfx</a>, the linux foundation's mentorship and training programme. lfx funded the travel itself, outright.</p>
+        <div class="tile b-read">
+<p>in june 2026 the <a href="https://www.linuxfoundation.org" target="_blank" rel="noopener">linux foundation</a> ran its open source summit in <strong>mumbai, june 16-18</strong>. i was there. and i didn't pay for the trip. it was covered by a travel fund from <a href="https://mentorship.lfx.linuxfoundation.org" target="_blank" rel="noopener">lfx</a>, the linux foundation's mentorship and training programme. lfx funded the travel itself, outright.</p>
 
         <p>i went as an open-source contributor. the small things i'd sent upstream, a fix here, a review there, turned into something concrete: a funded seat in a room full of people who build the infrastructure the rest of the world runs on.</p>
 
         <p>what stuck with me wasn't any one talk. it was the confirmation that open source is a relationship, not a repo. you show up, you do the boring work, and the community shows up for you. sometimes with a plane ticket.</p>
 
         <p>for three days in june, mumbai was the payoff. the merged pull requests that came before it are on <a href="/opensource">my open source page</a>.</p>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -143,8 +153,10 @@
             <li><a href="/about">about me</a></li>
           </ul>
         </nav>
-        <hr class="dotted">
-        <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        </div>
+
       </div>
 
       <div id="footer">

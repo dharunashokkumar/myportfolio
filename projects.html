@@ -244,6 +244,7 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/bento.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -252,7 +253,7 @@
   <body class="editorial">
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="projects-page"><div id="header">
-	<h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1><nav>
+	<p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p><nav>
 	<ul><li>
 				<a href="/">home</a>
 			</li><li>
@@ -268,14 +269,19 @@
 			</li></ul>
 </nav>
 </div><div id="content">
-        <p>i build <em>backend services</em> and run the <em>infrastructure</em> under them: a lab platform, a public api, a log gateway, clearing and settlement, virtualization, and data platforms. mostly in <em>rust</em>, <em>go</em>, <em>c</em> and <em>python</em>. the two i run for other people are <a href="/projects/ds-labs">d's labs</a> and <a href="/projects/india-api">india api</a>, both on <a href="/homelab">a server i built at home</a>. i lean toward systems that are deterministic, honest about their scope, and built in public.</p>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>projects</h1>
+            <p class="list-note">strongest first. most pages link straight to the source on github.</p>
+            <div class="lede"><p>i build <em>backend services</em> and run the <em>infrastructure</em> under them: a lab platform, a public api, a log gateway, clearing and settlement, virtualization, and data platforms. mostly in <em>rust</em>, <em>go</em>, <em>c</em> and <em>python</em>. the two i run for other people are <a href="/projects/ds-labs">d's labs</a> and <a href="/projects/india-api">india api</a>, both on <a href="/homelab">a server i built at home</a>. i lean toward systems that are deterministic, honest about their scope, and built in public.</p>
+<p>currently studying at <a href="https://www.lpu.in/" target="_blank">lovely professional university</a>, punjab. most of the work below is open source — <span class="highlight">the source is one click away on each page</span>. and i'm <a href="/contact">open to interesting work</a>.</p></div>
+          </div>
+          <div class="tile b-art t-green">
+            <img class="sketch" src="img/sketch/projects-toolbox.svg" alt="a marker sketch of an open toolbox with a wrench, a screwdriver and a small server" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
-<p>currently studying at <a href="https://www.lpu.in/" target="_blank">lovely professional university</a>, punjab. most of the work below is open source — <span class="highlight">the source is one click away on each page</span>. and i'm <a href="/contact">open to interesting work</a>.</p>
-
-
-<h1>projects</h1>
-<p class="list-note">strongest first. most pages link straight to the source on github.</p>
-<ul class="archive thumblist">
+        <ul class="archive thumblist">
 	<li>
 	<a href="/projects/ds-labs">
 		<div class="thumbnail">
@@ -445,6 +451,7 @@
 </li>
 
 </ul>
+
 
       </div><div id="footer">
         <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>

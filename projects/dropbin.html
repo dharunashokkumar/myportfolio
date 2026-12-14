@@ -148,6 +148,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -157,7 +158,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -171,13 +172,14 @@
       </div>
 
       <div id="content">
-        <div class="project-hero">
+        <header class="b-hero">
+          <div class="tile b-title">
+            <div class="project-hero">
           <span class="kicker">javascript · cloudflare workers · r2</span>
           <h1>dropbin</h1>
           <p class="tagline">upload a file, get a 4-digit pin. one worker, one bucket, and nothing that lists what's inside.</p>
         </div>
-
-        <div class="project-actions">
+            <div class="project-actions">
           <a class="btn-ghost" href="https://github.com/dharunashokkumar/dropbin" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             view source on github
@@ -185,8 +187,7 @@
           <a class="btn-ghost" href="https://www.npmjs.com/package/dropbin" target="_blank" rel="noopener">the package on npm ↗</a>
           <a class="btn-ghost" href="https://github.com/dharunashokkumar/dropbin/releases" target="_blank" rel="noopener">releases ↗</a>
         </div>
-
-        <div class="tag-row">
+            <div class="tag-row">
           <span class="tag">javascript</span>
           <span class="tag">cloudflare workers</span>
           <span class="tag">r2</span>
@@ -196,10 +197,11 @@
           <span class="tag">hmac share links</span>
           <span class="tag">mit</span>
         </div>
+          </div>
+        </header>
 
-        <hr class="dotted">
-
-        <h2>what it is</h2>
+        <div class="tile b-read">
+<h2>what it is</h2>
         <p>there are two things you can do — <strong>upload</strong> and <strong>download</strong> — and the whole tool is built around only those two. uploading gets you a <strong>pin</strong>; anyone with the pin <em>and</em> the password can take the thing back out, in a browser or in a terminal. nothing lists what is stored, anywhere. the only number either front end reports is how much room is left.</p>
         <p>a pin holds exactly one thing. upload a file and the pin holds that file. upload a folder and it's zipped on your machine first, so the pin holds one zip — and downloading gives you that zip straight back.</p>
 
@@ -218,10 +220,10 @@
           <div class="spec"><span class="spec-value">9000</span><span class="spec-label">4-digit pins, then 6</span></div>
           <div class="spec"><span class="spec-value">mit</span><span class="spec-label">license</span></div>
         </div>
+        </div>
 
-        <hr class="dotted">
-
-        <h2>how it fits together</h2>
+        <div class="tile b-read">
+<h2>how it fits together</h2>
         <p>one worker holds everything: the web dialogs, the api, and — as plain text with the host swapped in on the way out — the two shell clients and the two installers. r2 holds the bytes. there's no database, no queue, and no build step.</p>
 
         <figure class="arch">
@@ -275,8 +277,10 @@
           </svg>
           <figcaption>everything the tool does happens in one worker; r2 is the only state.</figcaption>
         </figure>
+        </div>
 
-        <h2>the pin flow</h2>
+        <div class="tile b-read">
+<h2>the pin flow</h2>
         <p>a pin is 4 digits by default — 9000 of them, checked for collisions before one is handed out, and widened to 6 digits if they ever all fill up. a custom pin is anything up to 64 characters that isn't a slash, a control character, or a reserved word.</p>
 
         <figure class="arch">
@@ -317,10 +321,10 @@
           </svg>
           <figcaption>two paths, and the tool deliberately has no third one.</figcaption>
         </figure>
+        </div>
 
-        <hr class="dotted">
-
-        <h2 id="setup">setup · deploy your own</h2>
+        <div class="tile b-read">
+<h2 id="setup">setup · deploy your own</h2>
         <p>four commands, about five minutes. you need node 18 or newer, and r2 enabled on the cloudflare account.</p>
 
         <ol class="setup-steps">
@@ -361,8 +365,10 @@ npx wrangler secret list                 <span class="cmt"># [] means it is stil
             <p>it's <code>changeme</code> until you set one — and that fallback lives in the code, not in <code>wrangler.toml</code>, which deliberately keeps the password out of <code>[vars]</code>. changing it invalidates every browser cookie and every outstanding share link, since those are signed with the password as the key.</p>
           </li>
         </ol>
+        </div>
 
-        <h2>setup · install the client</h2>
+        <div class="tile b-read">
+<h2>setup · install the client</h2>
         <p>anyone who uses this more than once should install the tool. one command, then <code>db</code> is on the path.</p>
 
         <div class="term">
@@ -385,8 +391,10 @@ npm i -g dropbin                         <span class="cmt"># or, anywhere npm is
             <tr><td><span class="mono">install.ps1</span></td><td><span class="mono">%LOCALAPPDATA%\dropbin\app</span></td><td><span class="mono">…\dropbin\bin</span>, added to <span class="mono">PATH</span></td></tr>
           </table>
         </div>
+        </div>
 
-        <h2>the db command</h2>
+        <div class="tile b-read">
+<h2>the db command</h2>
         <div class="term">
           <div class="term-bar"><span>sh</span></div>
 <pre>db up ./holiday.png            <span class="cmt"># a file, random pin</span>
@@ -401,8 +409,10 @@ db free                        <span class="cmt"># how much room is left</span><
         </div>
 
         <p>the password is asked for on every run and stored nowhere — there's no config file and no token cache. <code>DROP_PASS</code> skips the prompt for scripts and ci, <code>DROP_HOST</code> points <code>db</code> at another deployment. <code>db up</code> and <code>db get</code> print the one useful line on stdout and everything else on stderr, so they pipe cleanly.</p>
+        </div>
 
-        <h2>nothing to install</h2>
+        <div class="tile b-read">
+<h2>nothing to install</h2>
         <p>for a one-off, or a machine without node: the worker hands you a shell client, already pointed at your host.</p>
         <div class="term">
           <div class="term-bar"><span>sh</span></div>
@@ -418,10 +428,10 @@ curl -OJ "https://files.dharun.dev/4821?p=$PASS"              <span class="cmt">
 curl -X DELETE "https://files.dharun.dev/4821?p=$PASS"        <span class="cmt"># throw it away</span></pre>
         </div>
         <p><code>curl -T</code> only appends the local filename when the url ends in <code>/</code> and has no query string — hence the basic-auth form above. in powershell write <code>curl.exe</code>; bare <code>curl</code> is an alias for <code>Invoke-WebRequest</code>.</p>
+        </div>
 
-        <hr class="dotted">
-
-        <h2>the api</h2>
+        <div class="tile b-read">
+<h2>the api</h2>
         <div class="spec-table">
           <table>
             <tr><th>method</th><th>path</th><th>what it does</th></tr>
@@ -435,8 +445,10 @@ curl -X DELETE "https://files.dharun.dev/4821?p=$PASS"        <span class="cmt">
             <tr><td><span class="mono">GET</span></td><td><span class="mono">/cli</span> · <span class="mono">/cli.ps1</span></td><td>the clients, pre-pointed at this host</td></tr>
           </table>
         </div>
+        </div>
 
-        <h2>share links</h2>
+        <div class="tile b-read">
+<h2>share links</h2>
         <p><code>db open</code> and <code>db qr</code> hand a link to something that can't be asked for a password — a browser, or a phone pointed at a code — so they sign one instead of just linking it. <code>?k=</code> is an expiry and an hmac of the pin, keyed on the password: nothing is stored anywhere, it opens exactly that one pin, it's read-only, and it lasts a week.</p>
 
         <div class="feat-list">
@@ -451,6 +463,7 @@ curl -X DELETE "https://files.dharun.dev/4821?p=$PASS"        <span class="cmt">
         <div class="callout">the interesting constraint here was cpu, not storage. a free-plan worker gets ten milliseconds a request, so zipping a folder on the server was never going to work — the client does it, and uploads stay pure i/o with no ceiling at all.</div>
 
         <p class="callout" style="border:none;font-style:normal;opacity:0.55;">mit licensed. deploys, github releases and npm publishes are run by hand, not by a workflow. the threat model and hardening notes are in <a href="https://github.com/dharunashokkumar/dropbin/blob/main/SECURITY.md" target="_blank" rel="noopener">security.md</a>.</p>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -460,9 +473,10 @@ curl -X DELETE "https://files.dharun.dev/4821?p=$PASS"        <span class="cmt">
             <li><a href="/projects">all projects</a></li>
           </ul>
         </nav>
-        <hr>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/projects">all projects</a></p>
+        </div>
 
-        <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/projects">all projects</a></p>
       </div>
 
       <div id="footer">

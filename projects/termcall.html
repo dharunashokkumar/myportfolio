@@ -146,6 +146,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -155,7 +156,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -169,13 +170,14 @@
       </div>
 
       <div id="content">
-        <div class="project-hero">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <div class="project-hero">
           <span class="kicker">go · webrtc · cloudflare durable objects</span>
           <h1>termcall</h1>
           <p class="tagline">chat rooms and video calls that live in your terminal. the video is characters.</p>
         </div>
-
-        <div class="project-actions">
+            <div class="project-actions">
           <a class="btn-ghost" href="https://github.com/dharunashokkumar/termcall" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             view source on github
@@ -183,8 +185,7 @@
           <a class="btn-ghost" href="https://call.dharun.dev" target="_blank" rel="noopener">call.dharun.dev ↗</a>
           <a class="btn-ghost" href="https://github.com/dharunashokkumar/termcall/releases" target="_blank" rel="noopener">download a binary ↗</a>
         </div>
-
-        <div class="tag-row">
+            <div class="tag-row">
           <span class="tag">go</span>
           <span class="tag">webrtc</span>
           <span class="tag">cloudflare workers</span>
@@ -194,10 +195,14 @@
           <span class="tag">ffmpeg</span>
           <span class="tag">mit</span>
         </div>
+          </div>
+          <div class="tile b-art t-blue">
+            <img class="sketch" src="../img/sketch/termcall-phone.svg" alt="a marker sketch of a desk phone with a terminal screen" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
-        <hr class="dotted">
-
-        <h2>what it is</h2>
+        <div class="tile b-read">
+<h2>what it is</h2>
         <p>a terminal is a grid of characters, and a webcam frame is a grid of pixels. termcall is what happens when you take that correspondence seriously: a video call where every participant is drawn into your terminal, in colour, at whatever size your window happens to be.</p>
         <p>one binary. nothing to install alongside it — ffmpeg rides along inside.</p>
 
@@ -218,10 +223,10 @@
           <div class="spec"><span class="spec-value">3</span><span class="spec-label">render modes</span></div>
           <div class="spec"><span class="spec-value">mit</span><span class="spec-label">license</span></div>
         </div>
+        </div>
 
-        <hr class="dotted">
-
-        <h2>how it works</h2>
+        <div class="tile b-read">
+<h2>how it works</h2>
         <p>one cloudflare worker, one durable object per room, and a go client. no database, no build step, no framework. the whole design is one split: <strong>chat goes through the durable object; video does not.</strong></p>
 
         <figure class="arch">
@@ -271,8 +276,10 @@
           </svg>
           <figcaption>the split is a billing decision as much as an architectural one — cloudflare charges a request per incoming websocket message.</figcaption>
         </figure>
+        </div>
 
-        <h2>a mesh, not a server</h2>
+        <div class="tile b-read">
+<h2>a mesh, not a server</h2>
         <p>everyone connects to everyone. at four people that's three connections each, which is exactly why video rooms stop at four: the cost of a mesh climbs as the square, and a fifth person makes it worse for everyone already there.</p>
 
         <figure class="arch">
@@ -316,8 +323,10 @@
           </svg>
           <figcaption>the cap isn't a limitation of the code — it's the point at which the mesh stops being kind to the people already in the room.</figcaption>
         </figure>
+        </div>
 
-        <h2>what crosses the wire is a jpeg</h2>
+        <div class="tile b-read">
+<h2>what crosses the wire is a jpeg</h2>
         <p>not characters. each terminal renders locally, which is why you can change mode mid-call and why every tile fits whatever size your window happens to be. it's also <em>smaller</em>: ansi colour codes are bulky enough that a screenful compresses no better than a photograph of the same scene. a frame is about 1.5 kb, so a full four-way call sends roughly 45 kb/s upstream.</p>
 
         <figure class="arch">
@@ -348,8 +357,10 @@
           </svg>
           <figcaption>rendering at the far end is what makes the mode a local choice, and the tile size a local one too.</figcaption>
         </figure>
+        </div>
 
-        <h2>the three render modes</h2>
+        <div class="tile b-read">
+<h2>the three render modes</h2>
         <p><code>m</code> cycles them mid-call, and it applies to everyone on your screen.</p>
 
         <div class="feat-list">
@@ -359,10 +370,10 @@
         </div>
 
         <div class="callout">all three run through auto-levels first. a webcam indoors puts almost everything it sees into a narrow band — measuring one gave a picture living entirely between luminance 125 and 140 — and a ten-step ramp maps that whole range onto a single character. stretching what's actually there across the full range is the difference between a picture and a texture.</div>
+        </div>
 
-        <hr class="dotted">
-
-        <h2 id="setup">setup · install it</h2>
+        <div class="tile b-read">
+<h2 id="setup">setup · install it</h2>
         <p>one command. release binaries carry ffmpeg inside, so there's nothing to install alongside.</p>
 
         <ol class="setup-steps">
@@ -391,8 +402,10 @@
             <p>creating gives you a six-character code; anyone with the code and <code>tc</code> can join. codes avoid <code>0</code>, <code>O</code>, <code>1</code>, <code>I</code> and <code>L</code>, so one read down a phone line survives the trip. rooms aren't stored — when the last person leaves, the room is deleted and its code is free again.</p>
           </li>
         </ol>
+        </div>
 
-        <h2>keys, in a room</h2>
+        <div class="tile b-read">
+<h2>keys, in a room</h2>
         <div class="spec-table">
           <table>
             <tr><th>key</th><th>what it does</th></tr>
@@ -402,8 +415,10 @@
             <tr><td><span class="mono">esc</span></td><td>leave</td></tr>
           </table>
         </div>
+        </div>
 
-        <h2>setup · build it yourself</h2>
+        <div class="tile b-read">
+<h2>setup · build it yourself</h2>
         <div class="term">
           <div class="term-bar"><span>sh</span></div>
 <pre>go build -o tc ./cmd/tc          <span class="cmt"># needs a system ffmpeg for video</span>
@@ -429,10 +444,10 @@ GOOS=linux GOARCH=amd64 go build -tags embedffmpeg -ldflags "-s -w" ./cmd/tc</pr
             <tr><td><span class="mono">TC_FFMPEG</span></td><td>a specific ffmpeg to use instead of searching</td></tr>
           </table>
         </div>
+        </div>
 
-        <hr class="dotted">
-
-        <h2>staying inside the free tier</h2>
+        <div class="tile b-read">
+<h2>staying inside the free tier</h2>
         <p>everything runs on cloudflare's free plan, and it isn't close.</p>
 
         <div class="spec-table">
@@ -455,6 +470,7 @@ npx wrangler secret put TURN_PASS</pre>
         </div>
 
         <p class="callout" style="border:none;font-style:normal;opacity:0.55;">mit licensed. release binaries bundle a gplv3 build of ffmpeg, run as a separate program rather than linked — see <a href="https://github.com/dharunashokkumar/termcall/blob/main/NOTICE" target="_blank" rel="noopener">notice</a>.</p>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -464,9 +480,10 @@ npx wrangler secret put TURN_PASS</pre>
             <li><a href="/projects">all projects</a></li>
           </ul>
         </nav>
-        <hr>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/projects">all projects</a></p>
+        </div>
 
-        <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/projects">all projects</a></p>
       </div>
 
       <div id="footer">

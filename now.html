@@ -84,6 +84,7 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/bento.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -93,7 +94,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -107,11 +108,19 @@
       </div>
 
       <main id="content" class="short-page">
-        <h1>now</h1>
-        <p class="page-meta">updated <time datetime="2026-12-01">1 december 2026</time> · i update this on the first of each month. <a href="https://nownownow.com/about">what is a now page?</a></p>
-        <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/now-calendar.svg" alt="" width="480" height="360" decoding="async">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>now</h1>
+            <p class="page-meta">updated <time datetime="2026-12-01">1 december 2026</time> · i update this on the first of each month. <a href="https://nownownow.com/about">what is a now page?</a></p>
+          </div>
+          <div class="tile b-art t-peach">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/now-calendar.svg" alt="a marker sketch of a desk calendar" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <dl class="label-rows">
+        <div class="b-grid">
+          <section class="tile wide">
+<dl class="label-rows">
           <div><dt>building</dt><dd><a href="/projects/ds-labs">d's labs</a>, for real users now. most of my time goes into the boring parts: limits, cleanup, and what happens when a worker dies halfway through starting a lab.</dd></div>
           <div><dt>running</dt><dd><a href="/homelab">the home server</a>, from two thousand kilometres away. every change has to be safe to make from a hostel room.</dd></div>
           <div><dt>also running</dt><dd><a href="/projects/india-api">india api</a>, free apis for indian data, on the same server. its model endpoints need a free key from 15 december; everything else stays open.</dd></div>
@@ -122,6 +131,9 @@
         </dl>
 
         <p class="small-note">older months aren't archived here. what shipped is in the <a href="/changelog">changelog</a>.</p>
+          </section>
+        </div>
+
       </main>
       <div id="footer">
         <nav>

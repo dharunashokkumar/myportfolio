@@ -78,6 +78,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -87,7 +88,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -101,13 +102,22 @@
       </div>
 
       <div id="content">
-        <p class="list-note"><a href="/reflections">← reflections</a></p>
-        <h1>why i built a clearing engine i'll probably never run in production</h1>
-        <p class="inline-meta">2026.05 · rust, clearing &amp; settlement, event sourcing</p>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <p class="list-note"><a href="/reflections">← reflections</a></p>
+            <h1>why i built a clearing engine i'll probably never run in production</h1>
+            <p class="inline-meta">2026.05 · rust, clearing &amp; settlement, event sourcing</p>
+          </div>
+          <div class="tile b-art t-blue">
+            <img class="sketch" src="../img/sketch/clearing-scale.svg" alt="a marker sketch of a balance scale" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
-        <p>i kept reading the phrase "the clearing house novates the trade" and realising i didn't actually understand it. so i built one. <a href="/projects/open-clearing-engine">open clearing engine</a> takes executed trades and runs them through the same pipeline a real clearing corporation uses — novation, position keeping, multilateral netting, settlement — with a span risk engine on top.</p>
+        <div class="tile b-read">
+<p>i kept reading the phrase "the clearing house novates the trade" and realising i didn't actually understand it. so i built one. <a href="/projects/open-clearing-engine">open clearing engine</a> takes executed trades and runs them through the same pipeline a real clearing corporation uses — novation, position keeping, multilateral netting, settlement — with a span risk engine on top.</p>
         <p>the thing that surprised me wasn't the finance. it was how much the <em>correctness</em> requirements shape the code. i made it event-sourced and deterministic not because it's fashionable, but because that's the only way to replay a settlement run and prove it produces a byte-identical result. once you pin a golden output file and refuse to let the engine drift from it, you stop trusting your own assumptions and start trusting the tests.</p>
         <p>i'll never run this against real money. that was never the point. i wanted the concept to live in my hands instead of in a textbook, and now it does.</p>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -117,8 +127,10 @@
             <li><a href="/reflections/backtest-costs">a backtest that ignores costs is fiction</a></li>
           </ul>
         </nav>
-        <hr class="dotted">
-        <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        </div>
+
       </div>
 
       <div id="footer">

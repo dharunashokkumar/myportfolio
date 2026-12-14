@@ -85,6 +85,7 @@
     </script>
     <link rel="stylesheet" href="css/editorial.css">
     <link rel="stylesheet" href="css/marker-chart.css?v=2">
+    <link rel="stylesheet" href="css/bento.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -94,7 +95,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -108,16 +109,24 @@
       </div>
 
       <main id="content" class="short-page">
-        <h1>the homelab</h1>
-        <p class="page-meta">updated <time datetime="2026-12-03">3 december 2026</time> · one machine, at my family's home, two thousand kilometres from where i study.</p>
-        <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/home-server.svg" alt="" width="480" height="360" decoding="async">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>the homelab</h1>
+            <p class="page-meta">updated <time datetime="2026-12-03">3 december 2026</time> · one machine, at my family's home, two thousand kilometres from where i study.</p>
+            <p>this is the inventory, not a sketch. it's the box that runs <a href="/projects/ds-labs">d's labs</a>, <a href="/projects/india-api">india api</a> and about thirty other guests. <a href="/reflections/home-server">the build story, with a video, is here</a>.</p>
+          </div>
+          <div class="tile b-art t-peach">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/home-server.svg" alt="a marker sketch of a home server tower with a plant on top" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <p>this is the inventory, not a sketch. it's the box that runs <a href="/projects/ds-labs">d's labs</a>, <a href="/projects/india-api">india api</a> and about thirty other guests. <a href="/reflections/home-server">the build story, with a video, is here</a>.</p>
-
-        <h2 id="status">status</h2>
+        <div class="b-grid">
+          <section class="tile">
+<h2 id="status">status</h2>
         <p class="status-line" data-lab-status>this line fills in from the server's own grafana when javascript is on. the incidents below are the honest record either way.</p>
-
-        <h2 id="live">the last 7 days</h2>
+          </section>
+          <section class="tile wide">
+<h2 id="live">the last 7 days</h2>
         <p>drawn live from the server's own grafana, every 15 minutes. the same numbers, with india api and github beside them, are on <a href="/stats">the stats page</a>.</p>
         <p class="mc-off" data-off="homelab" hidden></p>
         <ul class="mc-tiles">
@@ -138,8 +147,9 @@
           <figcaption><strong>network</strong>, in megabits a second: in (the line with the purple under it) and out (peach).</figcaption>
           <div class="mc" data-mc="net"></div>
         </figure>
-
-        <h2 id="machine">the machine</h2>
+          </section>
+          <section class="tile">
+<h2 id="machine">the machine</h2>
         <dl class="label-rows">
           <div><dt>cpu</dt><dd>intel core i9-14900k, 8 performance and 16 efficiency cores. its built-in graphics mean no graphics card.</dd></div>
           <div><dt>board</dt><dd>gigabyte b760m ds3h, micro-atx. its power stage is the weak point, not the cpu.</dd></div>
@@ -152,8 +162,9 @@
           <div><dt>network</dt><dd>2.5 gbe to a home fibre line whose public address changes whenever it likes, and whose isp blocks inbound web ports.</dd></div>
           <div><dt>ups</dt><dd>none for the server, so every power cut is a hard power-off. the fibre router has a small battery of its own.</dd></div>
         </dl>
-
-        <h2 id="diagram">how traffic reaches it</h2>
+          </section>
+          <section class="tile">
+<h2 id="diagram">how traffic reaches it</h2>
         <img class="sketch" loading="lazy" style="max-width:24rem;margin:1.2rem auto 1rem" src="img/sketch/homelab-traffic.svg" alt="the home server with its containers and virtual machines on top, a backup disk beside it, and a tunnel going up to the cloud" width="480" height="360" decoding="async">
         <dl class="label-rows">
           <div><dt>cloudflare</dt><dd>between the internet and the house. tunnels go out from the house, so no inbound port is needed. a login sits in front of anything sensitive.</dd></div>
@@ -164,8 +175,9 @@
           <div><dt>admin</dt><dd>tailscale first, two independent fallbacks.</dd></div>
         </dl>
         <p class="small-note">top to bottom, the way a request travels. no addresses, on purpose.</p>
-
-        <h2 id="runs">what runs on it</h2>
+          </section>
+          <section class="tile t-purple">
+<h2 id="runs">what runs on it</h2>
         <dl class="label-rows">
           <div><dt>d's labs</dt><dd>the <a href="/projects/ds-labs">lab platform</a>. student containers run on their own virtual machine that the front door powers on and off.</dd></div>
           <div><dt>india api</dt><dd><a href="/projects/india-api">free apis for indian data</a>, at api.dharun.dev. it deploys itself from github releases and rolls back on its own if a release fails its health check.</dd></div>
@@ -173,8 +185,9 @@
           <div><dt>science</dt><dd>folding@home and boinc, switched on when i want them, at the lowest priority on the machine. <a href="/science">live folding stats and how it's set up</a>.</dd></div>
           <div><dt>monitoring</dt><dd>prometheus, grafana, loki and uptime kuma inside, and a small check from outside that pushes exactly two alerts on a power cut: down, and back.</dd></div>
         </dl>
-
-        <h2 id="rules">the rules it runs by</h2>
+          </section>
+          <section class="tile">
+<h2 id="rules">the rules it runs by</h2>
         <ul>
           <li>every change must be safe to make from two thousand kilometres away.</li>
           <li>there are always two independent ways in, and i never change both in one session.</li>
@@ -182,8 +195,9 @@
           <li>a power cut is a normal event: the bios powers on when mains returns, every disk is ext4 with safe caching, every database has fsync on.</li>
           <li>a backup only counts once a restore has worked.</li>
         </ul>
-
-        <h2 id="incidents">incidents</h2>
+          </section>
+          <section class="tile wide">
+<h2 id="incidents">incidents</h2>
         <p>every outage and what caused it, newest first. short and honest.</p>
         <table class="plain">
           <thead><tr><th scope="col">when</th><th scope="col">what happened</th><th scope="col">the fix</th></tr></thead>
@@ -196,7 +210,8 @@
             <tr><td>oct 2026</td><td>cold boots took up to thirteen minutes. multi-mount protection waited about forty-two seconds per container after an unclean stop.</td><td>turned it off and reordered the boot. twenty-two guests now come back in fifty-three seconds.</td></tr>
           </tbody>
         </table>
-
+          </section>
+        </div>
         <nav class="related" aria-label="related">
           <h2>read next</h2>
           <ul>
@@ -206,6 +221,7 @@
             <li><a href="/uses">everything i use</a></li>
           </ul>
         </nav>
+
       </main>
       <div id="footer">
         <nav>

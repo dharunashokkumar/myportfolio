@@ -91,6 +91,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -100,7 +101,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -114,20 +115,20 @@
       </div>
 
       <div id="content">
-        <div class="project-hero">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <div class="project-hero">
           <span class="kicker">rust · loki · postgres · grafana</span>
           <h1>logsutra</h1>
           <p class="tagline">a log pre-processing gateway that sits between the shippers and loki, and turns raw lines into templates and fields.</p>
         </div>
-
-        <div class="project-actions">
+            <div class="project-actions">
           <a class="btn-ghost" href="https://github.com/dharunashokkumar/logsutra" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             view source on github
           </a>
         </div>
-
-        <div class="tag-row">
+            <div class="tag-row">
           <span class="tag">rust</span>
           <span class="tag">axum</span>
           <span class="tag">drain</span>
@@ -137,10 +138,14 @@
           <span class="tag">docker compose</span>
           <span class="tag">team of three</span>
         </div>
+          </div>
+          <div class="tile b-art t-green">
+            <img class="sketch" src="../img/sketch/logsutra-funnel.svg" alt="a marker sketch of log lines falling through a funnel into a box" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
-        <hr class="dotted">
-
-        <h2>what it is</h2>
+        <div class="tile b-read">
+<h2>what it is</h2>
         <p>logsutra started as a 24-hour hackathon problem: take logs in formats you've never seen, and make them useful before they're stored. we were a team of three. i wrote the core and the infrastructure, sai sri vathsa did the ai features and most of the web app, and vijay built the rest of the web app.</p>
         <p>it sits in the path of the logs. shippers push to the gateway instead of to loki, and the gateway hands loki lines that already carry a format, a template and their fields. postgres keeps the templates and counters, and a rest and websocket api feeds the web app and grafana.</p>
 
@@ -174,8 +179,10 @@
           </svg>
           <figcaption>the gateway is the one place a line is read. everything after it gets structure.</figcaption>
         </figure>
+        </div>
 
-        <h2 id="how-a-line-travels">how a line travels</h2>
+        <div class="tile b-read">
+<h2 id="how-a-line-travels">how a line travels</h2>
         <dl class="label-rows">
           <div><dt>1 ingest</dt><dd>a push is queued whole or refused with a 503, so a retrying shipper neither loses nor duplicates lines.</dd></div>
           <div><dt>2 decide</dt><dd>one task per source. the first 20 lines, or 2 seconds, decide the format.</dd></div>
@@ -191,11 +198,14 @@
           <div class="spec"><span class="spec-value">3</span><span class="spec-label">people on the team</span></div>
         </div>
         <p class="small-note">template grouping accuracy on the loghub 2k samples, message part only, default parameters, from the repository's own test.</p>
+        </div>
 
-        <h2>where it stands</h2>
+        <div class="tile b-read">
+<h2>where it stands</h2>
         <p>template mining, header parsing for apache, openssh and hadoop, the pipeline to loki, postgres, and the rest and websocket api work. format learning and template naming are wired to an ai interface, but the live model client isn't connected to the gateway yet, so those answers are canned for now. pii cleaning and incident grouping aren't built. the readme keeps this table honest, and so does this page.</p>
 
         <div class="callout">bounds on hostile input are part of the design: 10,000 templates per format, 4 kib per template, 256 kib per parsed line. a log pipeline that its own input can grow without limit is a pipeline someone else controls.</div>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -205,9 +215,10 @@
             <li><a href="/reflections/rust-slower">rust keeps making me slower, and that's the point</a></li>
           </ul>
         </nav>
-        <hr>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a>, sai sri vathsa and vijay</p>
+        </div>
 
-        <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a>, sai sri vathsa and vijay</p>
       </div>
 
       <div id="footer">

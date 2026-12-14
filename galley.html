@@ -23,6 +23,7 @@
     <link rel="stylesheet" type="text/css" href="css/components.css">
     <link rel="stylesheet" type="text/css" href="css/responsive.css">
     <link rel="stylesheet" type="text/css" href="css/modules.css">
+    <link rel="stylesheet" href="css/bento.css">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -81,7 +82,7 @@
   </head>
   <body>
     <div id="container" class="projects-page"><div id="header">
-	<h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1><nav>
+	<p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p><nav>
 	<ul><li>
 				<a href="/">home</a>
 			</li><li>
@@ -97,14 +98,18 @@
 			</li></ul>
 </nav>
 </div><div id="content">
-        <p>a galley of small, self-contained browser experiments — one page, one idea each. ui sketches, shaders, dashboards, interaction studies.</p>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>experiments</h1>
+            <p class="list-note">most recently added first. each one is a single static file — open the link to run it.</p>
+            <div class="lede"><p>a galley of small, self-contained browser experiments — one page, one idea each. ui sketches, shaders, dashboards, interaction studies.</p></div>
+          </div>
+          <div class="tile b-art t-green">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/galley-jar.svg" alt="a marker sketch of a jar of small experiments" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-
-<h1>experiments</h1>
-<p class="list-note">most recently added first. each one is a single static file — open the link to run it.</p>
-<img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/galley-jar.svg" alt="" width="480" height="360" decoding="async">
-<!-- start: archive list -->
-<ul class="archive thumblist">
+        <ul class="archive thumblist">
 <li>
   <a href="/galley/vivarium">
     <div class="thumbnail">
@@ -418,6 +423,7 @@
 	</a>
 </li>
 </ul>
+
 <!-- end: archive list -->
 
       </div><div id="footer">

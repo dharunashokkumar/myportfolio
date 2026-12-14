@@ -34,9 +34,9 @@ html body #container #content > :first-child { margin-top: 0; }
 /* ---------- header: name on the left, the six pages as pills ---------- */
 html body #container #header { max-width: none; margin: 0 0 var(--gap); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 4px; text-align: left; }
 html body.home #container #header, html body #container.home-page #header { padding-right: 44px; }
-html body #container #header h1 { margin: 0; max-width: none; font-size: 1.05rem; line-height: 1.4; font-weight: 900; font-style: normal; }
-html body #container #header h1 a { border: 0; padding: 0; color: var(--head); background: none; }
-html body #container #header h1 + nav { margin: 0; }
+html body #container #header :is(h1, .site-name) { margin: 0; max-width: none; font-size: 1.05rem; line-height: 1.4; font-weight: 900; font-style: normal; }
+html body #container #header :is(h1, .site-name) a { border: 0; padding: 0; color: var(--head); background: none; }
+html body #container #header :is(h1, .site-name) + nav { margin: 0; }
 html body #container #header nav { margin: 0; max-width: none; font-style: normal; font-size: .88rem; }
 html body #container #header nav ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; max-width: none; }
 html body #container #header nav ul li { display: block; margin: 0; list-style: none; }
@@ -263,7 +263,7 @@ html body #container.resume-page #content .cv-section[open] > .cv-body { padding
 .bento .hero .who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
 html body #container #content .bento .hero .who p { margin: 0; font-size: .85rem; line-height: 1.45; }
 html body #container #content .bento .hero h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.04; letter-spacing: -.015em; margin: 0 0 1rem; color: var(--head); }
-html body #container #content .bento .hero .proof { margin-top: auto; padding-top: 1rem; font-size: .82rem; color: var(--muted); }
+html body #container #content .bento .hero .proof { margin-top: 0; padding-top: .9rem; font-size: .82rem; color: var(--muted); }
 .bento .push { margin-top: auto; }
 .bento .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2E8B57; margin-right: 6px; vertical-align: 1px; }
 .bento .live-dot.off { background: #999; }
@@ -286,6 +286,10 @@ html body #container #content .bento .routes p { margin: 0; font-size: .88rem; }
 .bento .social-links { gap: 18px; margin: 1rem 0 0; justify-content: flex-start; }
 .bento .social-links a { width: 24px; height: 24px; }
 .bento .live-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: .6rem 0 0; }
+html body #container #content .bento .live-strip { padding-top: 1.4rem; }
+html body #container #content .bento .live-strip .kick { margin: 0; }
+html body #container #content .bento .hero .live-grid div { background: var(--t-green); }
+@media (min-width: 560px) { .bento .hero .live-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 html body #container #content .bento .live-grid div { background: rgba(255, 255, 255, .7); border-radius: 10px; padding: 10px 12px; }
 html body #container #content .bento .live-grid b { display: block; font-size: 1.5rem; line-height: 1.1; font-weight: 900; color: var(--head); }
 html body #container #content .bento .live-grid span { font-size: .75rem; line-height: 1.35; display: block; color: var(--muted); }
@@ -305,3 +309,21 @@ html body #container #content .bento .live-grid span { font-size: .75rem; line-h
   .b-grid, .bento, .b-hero { display: block; }
   html body #container #header nav, html body #container #footer { display: none; }
 }
+
+/* code on the dark tile */
+html body #container .tile.t-dark code { background: #3a3a3a; color: #f2f2f2; padding: .1rem .35rem; border-radius: 0; }
+
+/* the site name, now a paragraph in the header and footer (one h1 per page) */
+html body #container #footer .site-name { margin: 0; max-width: none; font-size: .95rem; font-weight: 900; font-style: normal; }
+html body #container #footer .site-name a { border: 0; color: var(--head); }
+html body #container #footer .site-name + nav { margin: 0; }
+
+/* loose notes beside an index list, and the credit line under a post */
+html body #container #content .b-note { margin: var(--gap) 0 0; font-size: .9rem; }
+html body #container #content .b-credit { margin: var(--gap) 0 0; padding: 14px 20px; }
+html body #container #content .b-credit p { margin: 0; opacity: 1 !important; color: var(--muted); }
+html body #container #content .b-hero .lede p { font-size: 1rem; line-height: 1.75; }
+html body #container #content .b-read + .b-read { margin-top: var(--gap); }
+
+/* the vault: one tile in the middle of the page */
+html body #container .vault-container { background: var(--tile); border-radius: 10px; padding: var(--pad); max-width: 40rem; margin: 24px auto; box-sizing: border-box; }
