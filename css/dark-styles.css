@@ -26,8 +26,8 @@ html[data-theme="dark"][data-dark] body #container #content .mc-tiles li.mc-tile
 html[data-theme="dark"][data-dark] body #container #content .mc-tile:has(.mc-frame) .mc-v { color: var(--head); }
 html[data-theme="dark"][data-dark] body #container #content .mc-tile:has(.mc-frame) .mc-l { color: var(--ink); }
 html[data-theme="dark"][data-dark] body #container #content .mc-tile:has(.mc-frame) a { color: var(--head); border-bottom-color: var(--muted); }
-html[data-theme="dark"][data-dark] .mc svg .mc-t { fill: var(--muted); }
-html[data-theme="dark"][data-dark] .mc svg .mc-strong { fill: var(--head); }
+html[data-theme="dark"][data-dark] :is(.mc svg, svg.mc-frame) .mc-t { fill: var(--muted); }
+html[data-theme="dark"][data-dark] :is(.mc svg, svg.mc-frame) .mc-strong { fill: var(--head); }
 html[data-theme="dark"][data-dark] body #container :is(p span.highlight, p a.highlight, .highlight) { background: var(--hl); color: var(--head); }
 
 /* ================= 1. chalk: a slate board, white chalk lines ================= */
@@ -41,15 +41,15 @@ html[data-theme="dark"][data-dark="chalk"] {
 }
 html[data-theme="dark"][data-dark="chalk"] body #container :is(img.sketch, img.sk, img.card-sketch) { filter: invert(1) grayscale(1) brightness(1.08) contrast(1.05); opacity: .94; }
 html[data-theme="dark"][data-dark="chalk"] body #container .tile { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
-html[data-theme="dark"][data-dark="chalk"] .mc svg [stroke="#2E2E2E"] { stroke: #eef1ec; }
-html[data-theme="dark"][data-dark="chalk"] .mc svg [stroke="#D1D1D1"] { stroke: #34403c; }
-html[data-theme="dark"][data-dark="chalk"] .mc svg [fill="#9CCDE8"] { fill: #6f95a8; }
-html[data-theme="dark"][data-dark="chalk"] .mc svg [fill="#F6BD78"] { fill: #b48a5e; }
-html[data-theme="dark"][data-dark="chalk"] .mc svg [fill="#F7DD72"] { fill: #b3a35a; }
-html[data-theme="dark"][data-dark="chalk"] .mc svg [fill="#B7DFA4"] { fill: #7fa073; }
-html[data-theme="dark"][data-dark="chalk"] .mc svg [fill="#CDB6EC"] { fill: #9384ad; }
-html[data-theme="dark"][data-dark="chalk"] .mc svg [fill="#D1D1D1"] { fill: #6d7773; }
-html[data-theme="dark"][data-dark="chalk"] .mc svg :is([fill="#2F7CC4"], [fill="#D97757"], [fill="#2E8B57"], [fill="#7C5CBF"], [fill="#878787"]) { fill: #0e1211; }
+html[data-theme="dark"][data-dark="chalk"] :is(.mc svg, svg.mc-frame) [stroke="#2E2E2E"] { stroke: #eef1ec; }
+html[data-theme="dark"][data-dark="chalk"] :is(.mc svg, svg.mc-frame) [stroke="#D1D1D1"] { stroke: #34403c; }
+html[data-theme="dark"][data-dark="chalk"] :is(.mc svg, svg.mc-frame) [fill="#9CCDE8"] { fill: #6f95a8; }
+html[data-theme="dark"][data-dark="chalk"] :is(.mc svg, svg.mc-frame) [fill="#F6BD78"] { fill: #b48a5e; }
+html[data-theme="dark"][data-dark="chalk"] :is(.mc svg, svg.mc-frame) [fill="#F7DD72"] { fill: #b3a35a; }
+html[data-theme="dark"][data-dark="chalk"] :is(.mc svg, svg.mc-frame) [fill="#B7DFA4"] { fill: #7fa073; }
+html[data-theme="dark"][data-dark="chalk"] :is(.mc svg, svg.mc-frame) [fill="#CDB6EC"] { fill: #9384ad; }
+html[data-theme="dark"][data-dark="chalk"] :is(.mc svg, svg.mc-frame) [fill="#D1D1D1"] { fill: #6d7773; }
+html[data-theme="dark"][data-dark="chalk"] :is(.mc svg, svg.mc-frame) :is([fill="#2F7CC4"], [fill="#D97757"], [fill="#2E8B57"], [fill="#7C5CBF"], [fill="#878787"]) { fill: #0e1211; }
 
 /* ================= 2. night ink: navy paper, line art in soft light ================= */
 html[data-theme="dark"][data-dark="ink"] {
@@ -66,15 +66,15 @@ html[data-theme="dark"][data-dark="ink"] body #container #content .t-green { --g
 html[data-theme="dark"][data-dark="ink"] body #container #content .t-purple { --glow: rgba(180, 160, 255, .3); }
 html[data-theme="dark"][data-dark="ink"] body #container #content .t-peach { --glow: rgba(255, 170, 130, .25); }
 html[data-theme="dark"][data-dark="ink"] body #container #content .t-yellow { --glow: rgba(255, 215, 120, .25); }
-html[data-theme="dark"][data-dark="ink"] .mc svg [stroke="#2E2E2E"] { stroke: #a9e6ff; }
-html[data-theme="dark"][data-dark="ink"] .mc svg [stroke="#D1D1D1"] { stroke: #22304d; }
-html[data-theme="dark"][data-dark="ink"] .mc svg [fill="#9CCDE8"] { fill: rgba(90, 190, 255, .45); }
-html[data-theme="dark"][data-dark="ink"] .mc svg [fill="#F6BD78"] { fill: rgba(255, 160, 110, .45); }
-html[data-theme="dark"][data-dark="ink"] .mc svg [fill="#F7DD72"] { fill: rgba(255, 210, 100, .45); }
-html[data-theme="dark"][data-dark="ink"] .mc svg [fill="#B7DFA4"] { fill: rgba(100, 225, 175, .45); }
-html[data-theme="dark"][data-dark="ink"] .mc svg [fill="#CDB6EC"] { fill: rgba(175, 150, 255, .45); }
-html[data-theme="dark"][data-dark="ink"] .mc svg [fill="#D1D1D1"] { fill: rgba(150, 175, 220, .25); }
-html[data-theme="dark"][data-dark="ink"] .mc svg :is([fill="#2F7CC4"], [fill="#D97757"], [fill="#2E8B57"], [fill="#7C5CBF"], [fill="#878787"]) { fill: #060912; }
+html[data-theme="dark"][data-dark="ink"] :is(.mc svg, svg.mc-frame) [stroke="#2E2E2E"] { stroke: #a9e6ff; }
+html[data-theme="dark"][data-dark="ink"] :is(.mc svg, svg.mc-frame) [stroke="#D1D1D1"] { stroke: #22304d; }
+html[data-theme="dark"][data-dark="ink"] :is(.mc svg, svg.mc-frame) [fill="#9CCDE8"] { fill: rgba(90, 190, 255, .45); }
+html[data-theme="dark"][data-dark="ink"] :is(.mc svg, svg.mc-frame) [fill="#F6BD78"] { fill: rgba(255, 160, 110, .45); }
+html[data-theme="dark"][data-dark="ink"] :is(.mc svg, svg.mc-frame) [fill="#F7DD72"] { fill: rgba(255, 210, 100, .45); }
+html[data-theme="dark"][data-dark="ink"] :is(.mc svg, svg.mc-frame) [fill="#B7DFA4"] { fill: rgba(100, 225, 175, .45); }
+html[data-theme="dark"][data-dark="ink"] :is(.mc svg, svg.mc-frame) [fill="#CDB6EC"] { fill: rgba(175, 150, 255, .45); }
+html[data-theme="dark"][data-dark="ink"] :is(.mc svg, svg.mc-frame) [fill="#D1D1D1"] { fill: rgba(150, 175, 220, .25); }
+html[data-theme="dark"][data-dark="ink"] :is(.mc svg, svg.mc-frame) :is([fill="#2F7CC4"], [fill="#D97757"], [fill="#2E8B57"], [fill="#7C5CBF"], [fill="#878787"]) { fill: #060912; }
 
 /* ================= 3. ember: warm near-black, jewel tiles, gold line art ================= */
 html[data-theme="dark"][data-dark="ember"] {
@@ -86,14 +86,21 @@ html[data-theme="dark"][data-dark="ember"] {
   --t-dark: #f0e2c8;
 }
 html[data-theme="dark"][data-dark="ember"] body #container :is(img.sketch, img.sk, img.card-sketch) { filter: invert(1) grayscale(1) sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(1.05); }
-html[data-theme="dark"][data-dark="ember"] .mc svg [stroke="#2E2E2E"] { stroke: #f2e3c6; }
-html[data-theme="dark"][data-dark="ember"] .mc svg [stroke="#D1D1D1"] { stroke: #3a2e29; }
-html[data-theme="dark"][data-dark="ember"] .mc svg [fill="#9CCDE8"] { fill: #2c7a80; }
-html[data-theme="dark"][data-dark="ember"] .mc svg [fill="#F6BD78"] { fill: #a64e3b; }
-html[data-theme="dark"][data-dark="ember"] .mc svg [fill="#F7DD72"] { fill: #b8892c; }
-html[data-theme="dark"][data-dark="ember"] .mc svg [fill="#B7DFA4"] { fill: #3d8558; }
-html[data-theme="dark"][data-dark="ember"] .mc svg [fill="#CDB6EC"] { fill: #7a4a8c; }
-html[data-theme="dark"][data-dark="ember"] .mc svg [fill="#D1D1D1"] { fill: #5e524a; }
-html[data-theme="dark"][data-dark="ember"] .mc svg :is([fill="#2F7CC4"], [fill="#D97757"], [fill="#2E8B57"], [fill="#7C5CBF"], [fill="#878787"]) { fill: #0c0908; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [stroke="#2E2E2E"] { stroke: #f2e3c6; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [stroke="#D1D1D1"] { stroke: #3a2e29; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#9CCDE8"] { fill: #2c7a80; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#F6BD78"] { fill: #a64e3b; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#F7DD72"] { fill: #b8892c; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#B7DFA4"] { fill: #3d8558; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#CDB6EC"] { fill: #7a4a8c; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#D1D1D1"] { fill: #5e524a; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) :is([fill="#2F7CC4"], [fill="#D97757"], [fill="#2E8B57"], [fill="#7C5CBF"], [fill="#878787"]) { fill: #0c0908; }
 
 }
+
+/* the terminal tile: a dark panel made for each style */
+html[data-theme="dark"][data-dark="chalk"] body #container .t-dark { background: #0f1312; color: #d3d9d4; box-shadow: inset 0 0 0 1px #34403c; }
+html[data-theme="dark"][data-dark="ink"] body #container .t-dark { background: #070b16; color: #c6d2ea; box-shadow: inset 0 0 0 1px #26365a; }
+html[data-theme="dark"][data-dark="ember"] body #container .t-dark { background: #0c0908; color: #e2d5c1; box-shadow: inset 0 0 0 1px #3a2f2a; }
+html[data-theme="dark"][data-dark] body #container #content .t-dark :is(p, li, dd, dt, span, div) { color: inherit; }
+html[data-theme="dark"][data-dark] body #container .tile.t-dark code { background: var(--hover); color: var(--head); }
