@@ -416,3 +416,10 @@ html body #container #content .c-pay form { margin: 0; }
   html body #container #content .b-grid.is-packed > * { margin-bottom: var(--gap); }
   html body #container #content .b-grid.is-packed { margin-bottom: calc(-1 * var(--gap)); }
 }
+
+/* short heroes (just a title and its meta line): a smaller sketch and the title centred,
+   so the title tile isn't stretched to a tall art tile with an empty block under the title */
+@media screen and (min-width: 760px) {
+  html body #container #content .b-hero.has-art:not(:has(.b-title > :is(p, div, ul):not(.page-meta, .inline-meta, .list-note, .kick, .meta))) .b-title { justify-content: center; }
+  html body #container #content .b-hero.has-art:not(:has(.b-title > :is(p, div, ul):not(.page-meta, .inline-meta, .list-note, .kick, .meta))) .b-art img.sketch { max-width: 14rem !important; margin: .2rem auto !important; }
+}
