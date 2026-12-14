@@ -1,49 +1,43 @@
-/* dark.css: the dark theme (december 2026).
+/* dark.css: the dark theme, "chalk" (december 2026).
    linked last on every page, after bento.css. everything here hangs off
    html[data-theme="dark"], which the small inline script in each page's head
    sets before the first paint: the saved choice if there is one, otherwise the
    system setting. js/theme.js adds the toggle to the header and saves the choice.
 
-   the bento tokens are re-pointed at a warm dark grey: tiles a step lighter than
-   the page, text a warm off-white. the pastels are never darkened (dark pastels
-   read like a photo negative): tinted tiles stay neutral with a pastel edge, the
-   marker drawings sit exactly as drawn on a light pastel card, like a sticker on
-   a dark desk, and the live charts keep their pastel patches with light ink.
-   screen only: printing stays light. */
+   chalk is a slate board: a cool green-grey ground, tiles a step lighter, text in
+   chalk white. the pastels are never darkened or pasted on as light cards (both
+   were tried and read wrong): a tinted tile is a faint slate tint with a thin
+   pastel edge, the marker drawings are redrawn as white chalk lines on the dark
+   (a css filter on the same svg files), and the live charts get muted chalk
+   colours. screen only: printing stays light. */
 
 @media screen {
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1b1a18;
-  --tile: #262522;
-  --ink: #cfcbc3;
-  --head: #f1eee8;
-  --muted: #a8a399;
-  --line: #3a3834;
-  /* tints: no dark colour fills. every tinted box is a neutral step up from the tile,
-     and the pastel shows as an edge (--e-*) or as a light card behind a drawing (--l-*) */
-  --t-blue: #302f2b;
-  --t-green: #302f2b;
-  --t-purple: #302f2b;
-  --t-peach: #302f2b;
-  --t-yellow: #302f2b;
-  --t-grey: #302f2b;
-  --e-blue: rgba(156, 205, 232, .6);
-  --e-green: rgba(183, 223, 164, .6);
-  --e-purple: rgba(205, 182, 236, .6);
-  --e-peach: rgba(246, 189, 120, .6);
-  --e-yellow: rgba(247, 221, 114, .6);
-  --e-grey: rgba(209, 209, 209, .35);
-  --l-blue: #dcebf4;
-  --l-green: #e2f0da;
-  --l-purple: #ece3f8;
-  --l-peach: #fbe8d2;
-  --l-yellow: #fbefc0;
-  --l-grey: #efede8;
-  --t-dark: #f1eee8;
-  --hover: #3b3935;
-  --edge: #46433e;
+  --bg: #151a19;
+  --tile: #1e2624;
+  --ink: #d3d9d4;
+  --head: #f3f5f0;
+  --muted: #9aa59f;
+  --line: #34403c;
+  --edge: #3a4743;
+  --hover: #2c3633;
+  --hl: #4a4a2c;
+  /* tints: a faint slate tint per pastel, and the pastel itself as a thin edge */
+  --t-blue: #1f2a2f;
+  --t-green: #1f2b25;
+  --t-purple: #25252f;
+  --t-peach: #2b2622;
+  --t-yellow: #2a2a20;
+  --t-grey: #242c2a;
+  --e-blue: rgba(150, 190, 210, .35);
+  --e-green: rgba(160, 200, 150, .35);
+  --e-purple: rgba(185, 170, 215, .35);
+  --e-peach: rgba(220, 180, 140, .35);
+  --e-yellow: rgba(220, 205, 140, .35);
+  --e-grey: rgba(220, 225, 220, .12);
+  --t-dark: #e9ece6;
 }
 
 /* ---------- text ---------- */
@@ -59,28 +53,31 @@ html[data-theme="dark"] body #container #content :is(.kick, .date, .tags, .inlin
 /* ---------- lines and links ---------- */
 html[data-theme="dark"] body #container * { border-color: var(--edge); }
 html[data-theme="dark"] body #container hr { border-color: var(--edge); }
-html[data-theme="dark"] body #container a { color: var(--head); border-bottom-color: #8a857c; }
+html[data-theme="dark"] body #container a { color: var(--head); border-bottom-color: #7f8c86; }
 html[data-theme="dark"] body #container a:hover { background: var(--hover); color: var(--head); }
-html[data-theme="dark"] body #container a:active { background: #4a4844; color: #fff; }
-html[data-theme="dark"] body #container :is(p span.highlight, p a.highlight, .highlight) { background: #5a4e1e; color: #f6ecc4; }
+html[data-theme="dark"] body #container a:active { background: #3a4743; color: #fff; }
+html[data-theme="dark"] body #container :is(p span.highlight, p a.highlight, .highlight) { background: var(--hl); color: var(--head); }
 
 /* ---------- header, footer, buttons ---------- */
 html[data-theme="dark"] body #container #header nav a { color: var(--ink); background: var(--tile); }
 html[data-theme="dark"] body #container #header nav a:hover { background: var(--hover); }
-html[data-theme="dark"] body #container #header nav a#active_page { background: var(--t-dark); color: #1b1a18; }
+html[data-theme="dark"] body #container #header nav a#active_page { background: var(--t-dark); color: #151a19; }
 html[data-theme="dark"] body #container .btns a { background: var(--t-grey); color: var(--head); }
 html[data-theme="dark"] body #container .btns a:hover { background: var(--hover); color: var(--head); }
-html[data-theme="dark"] body #container .btns a.solid { background: var(--t-dark); color: #1b1a18; }
-html[data-theme="dark"] body #container .btns a.solid:hover { background: #d9d5cd; color: #1b1a18; }
+html[data-theme="dark"] body #container .btns a.solid { background: var(--t-dark); color: #151a19; }
+html[data-theme="dark"] body #container .btns a.solid:hover { background: #d3d9d4; color: #151a19; }
+
+/* every tile gets a hairline, so tiles read on the dark ground */
+html[data-theme="dark"] body #container .tile { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
 
 /* (tile colours below repeat with #content so they win over the text resets) */
-/* the one inverted tile: light on a dark page, the way the dark tile is dark on a light one */
-html[data-theme="dark"] body #container .t-dark { background: #33312d; color: #d8d4cc; }
-html[data-theme="dark"] body #container #content .t-dark :is(p, li, dd, dt, span, div) { color: #d8d4cc; }
-html[data-theme="dark"] body #container #content .t-dark :is(h1, h2, h3) { color: #fff; }
-html[data-theme="dark"] body #container .tile.t-dark code { background: #45423d; color: #f2f2f2; }
+/* the terminal tile: a darker slate panel than the page, chalk text */
+html[data-theme="dark"] body #container .t-dark { background: #0f1312; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+html[data-theme="dark"] body #container #content .t-dark :is(p, li, dd, dt, span, div) { color: inherit; }
+html[data-theme="dark"] body #container #content .t-dark :is(h1, h2, h3) { color: var(--head); }
+html[data-theme="dark"] body #container .tile.t-dark code { background: var(--hover); color: var(--head); }
 
-/* tinted tiles: neutral fill, the pastel as a thin edge */
+/* tinted tiles: a faint slate tint, the pastel as a thin edge */
 html[data-theme="dark"] body #container #content :is(.t-yellow, .t-yellow p, .t-yellow li, .callout, .callout p, .callout a) { color: var(--ink); }
 html[data-theme="dark"] body #container #content .t-yellow .kick { color: var(--muted); }
 html[data-theme="dark"] body #container #content :is(.t-blue, .t-green, .t-purple, .t-peach, .t-yellow, .t-grey, .callout, .project-status, .spec-grid .spec) { border: 1px solid var(--e-grey); }
@@ -99,59 +96,59 @@ html[data-theme="dark"] body #container #content .chips li { background: var(--t
 /* ---------- light boxes from the older sheets ---------- */
 html[data-theme="dark"] body #container :is(.list-note, .quick-nav, .disclaimer, .work-figure, .demo-total, .status-line, .wiki-infobox, .wiki-infobox .infobox-image, .wiki-toc, .timeline-item.featured, .pr-state, .pr-state-closed, .error-msg, .feat-text code, .cv-doc, .term) { background: var(--t-grey); color: var(--ink); }
 html[data-theme="dark"] body #container #content .b-hero .disclaimer { background: none; }
-html[data-theme="dark"] body #container :is(.wiki-infobox .infobox-header, .wiki-table th) { background: #3a3834; color: var(--head); }
-html[data-theme="dark"] body #container .wiki-table tr:nth-child(even) { background: #2c2b28; }
+html[data-theme="dark"] body #container :is(.wiki-infobox .infobox-header, .wiki-table th) { background: var(--hover); color: var(--head); }
+html[data-theme="dark"] body #container .wiki-table tr:nth-child(even) { background: #222b29; }
 html[data-theme="dark"] body #container .reflect-list li:hover { background: var(--hover); }
-html[data-theme="dark"] body #container #content :is(.demo pre, pre.plain) { background: #1f1e1c; }
-html[data-theme="dark"] body #container code { background: #33312d; }
-html[data-theme="dark"] body #container #content .b-read figure.arch svg { background: #1f1e1c; }
-html[data-theme="dark"] body #container :is(button, select, input, textarea) { color: var(--head); background: #1f1e1c; border-color: #6a665f; }
+html[data-theme="dark"] body #container #content :is(.demo pre, pre.plain) { background: #121716; }
+html[data-theme="dark"] body #container code { background: var(--hover); }
+html[data-theme="dark"] body #container #content .b-read figure.arch svg { background: #121716; }
+html[data-theme="dark"] body #container :is(button, select, input, textarea) { color: var(--head); background: #121716; border-color: #5a6863; }
 html[data-theme="dark"] body #container button:hover:not(:disabled) { background: var(--hover); }
-html[data-theme="dark"] body :is(.skip-link, .shell, .riddle) { background: var(--tile); color: var(--ink); border-color: #6a665f; }
+html[data-theme="dark"] body :is(.skip-link, .shell, .riddle) { background: var(--tile); color: var(--ink); border-color: #5a6863; }
 html[data-theme="dark"] body .shell :is(pre, form label) { color: var(--ink); }
-html[data-theme="dark"] body :is(.riddle, .shell) :is(input, button) { color: var(--head); background: #1f1e1c; border-color: #6a665f; }
+html[data-theme="dark"] body :is(.riddle, .shell) :is(input, button) { color: var(--head); background: #121716; border-color: #5a6863; }
 
 /* ---------- live numbers: placeholders and fallbacks ---------- */
-html[data-theme="dark"] .mc-loading .mc:empty { background: #302f2b; }
-html[data-theme="dark"] body #container #content :is(.mc-loading .mc-tile:not(:has(.mc-frame)) .mc-v, .mc-tile .mc-v.mc-wait) { color: transparent; background: #34322f; }
+html[data-theme="dark"] .mc-loading .mc:empty { background: #26302d; }
+html[data-theme="dark"] body #container #content :is(.mc-loading .mc-tile:not(:has(.mc-frame)) .mc-v, .mc-tile .mc-v.mc-wait) { color: transparent; background: var(--hover); }
 html[data-theme="dark"] body #container #content .bento .live-strip.is-loading .live-grid :is(b, span) { color: transparent; background: rgba(255, 255, 255, .09); }
-html[data-theme="dark"] body #container .skeleton { background: #34322f; }
+html[data-theme="dark"] body #container .skeleton { background: var(--hover); }
 
-/* ---------- the drawings ---------- */
-/* drawn exactly as in light mode, never recoloured. a sketch gets a light card of its own,
-   or its tile turns into that card (the hero art tiles, the project card thumbnails) */
-html[data-theme="dark"] body #container :is(img.sketch, img.sk, img.card-sketch) { background: var(--l-grey); border-radius: 10px; box-sizing: border-box; padding: .5rem; }
-html[data-theme="dark"] body #container #content .tile:is(.t-blue, .t-green, .t-purple, .t-peach, .t-yellow) > img.sk { background: none; padding: 0; }
-html[data-theme="dark"] body #container #content .tile.t-blue > img.sk { background: var(--l-blue); padding: .5rem; }
-html[data-theme="dark"] body #container #content .tile.t-green > img.sk { background: var(--l-green); padding: .5rem; }
-html[data-theme="dark"] body #container #content .tile.t-purple > img.sk { background: var(--l-purple); padding: .5rem; }
-html[data-theme="dark"] body #container #content .tile.t-peach > img.sk { background: var(--l-peach); padding: .5rem; }
-html[data-theme="dark"] body #container #content .tile.t-yellow > img.sk { background: var(--l-yellow); padding: .5rem; }
-html[data-theme="dark"] body #container #content .b-hero .b-art { border: 0; background: var(--l-grey); }
-html[data-theme="dark"] body #container #content .b-hero .b-art.t-blue { background: var(--l-blue); }
-html[data-theme="dark"] body #container #content .b-hero .b-art.t-green { background: var(--l-green); }
-html[data-theme="dark"] body #container #content .b-hero .b-art.t-purple { background: var(--l-purple); }
-html[data-theme="dark"] body #container #content .b-hero .b-art.t-peach { background: var(--l-peach); }
-html[data-theme="dark"] body #container #content .b-hero .b-art.t-yellow { background: var(--l-yellow); }
-html[data-theme="dark"] body #container #content .b-hero .b-art img.sketch { background: none; padding: 0; }
-html[data-theme="dark"] body #container #content ul.archive.thumblist li a .thumbnail { background: var(--l-grey); }
-html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+1) a .thumbnail { background: var(--l-blue); }
-html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+2) a .thumbnail { background: var(--l-green); }
-html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+3) a .thumbnail { background: var(--l-purple); }
-html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+4) a .thumbnail { background: var(--l-peach); }
-html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+5) a .thumbnail { background: var(--l-yellow); }
-html[data-theme="dark"] body #container #content ul.archive.thumblist li a .thumbnail img.card-sketch { background: none; padding: 0; }
+/* ---------- the drawings: white chalk lines on the dark ---------- */
+/* the same svg files, turned to light line art: invert, drop the colour, a touch brighter */
+html[data-theme="dark"] body #container :is(img.sketch, img.sk, img.card-sketch) { background: none; padding: 0; filter: invert(1) grayscale(1) brightness(1.08) contrast(1.05); opacity: .94; }
+html[data-theme="dark"] body #container #content .b-hero .b-art { background: var(--t-grey); border: 1px solid var(--e-grey); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-blue { background: var(--t-blue); border-color: var(--e-blue); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-green { background: var(--t-green); border-color: var(--e-green); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-purple { background: var(--t-purple); border-color: var(--e-purple); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-peach { background: var(--t-peach); border-color: var(--e-peach); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-yellow { background: var(--t-yellow); border-color: var(--e-yellow); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li a .thumbnail { background: var(--t-grey); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+1) a .thumbnail { background: var(--t-blue); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+2) a .thumbnail { background: var(--t-green); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+3) a .thumbnail { background: var(--t-purple); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+4) a .thumbnail { background: var(--t-peach); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+5) a .thumbnail { background: var(--t-yellow); }
 
-/* live charts: the pastel patches stay as they are; only the ink, the grid and the words turn light */
-html[data-theme="dark"] .mc svg [stroke="#2E2E2E"] { stroke: #e6e2da; }
-html[data-theme="dark"] .mc svg [stroke="#D1D1D1"] { stroke: #4a4741; }
-html[data-theme="dark"] .mc svg .mc-t { fill: var(--muted); }
-html[data-theme="dark"] .mc svg .mc-strong { fill: var(--head); }
+/* live charts and the drawn stat-tile frames: chalk ink, slate grid, muted chalk colours */
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) [stroke="#2E2E2E"] { stroke: #eef1ec; }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) [stroke="#D1D1D1"] { stroke: #34403c; }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) [fill="#9CCDE8"] { fill: #6f95a8; }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) [fill="#F6BD78"] { fill: #b48a5e; }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) [fill="#F7DD72"] { fill: #b3a35a; }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) [fill="#B7DFA4"] { fill: #7fa073; }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) [fill="#CDB6EC"] { fill: #9384ad; }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) [fill="#D1D1D1"] { fill: #6d7773; }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) :is([fill="#2F7CC4"], [fill="#D97757"], [fill="#2E8B57"], [fill="#7C5CBF"], [fill="#878787"]) { fill: #0e1211; }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) .mc-t { fill: var(--muted); }
+html[data-theme="dark"] :is(.mc svg, svg.mc-frame) .mc-strong { fill: var(--head); }
 
-/* stat tiles: the same sticker idea, a light card with the drawn frame and dark words on it */
-html[data-theme="dark"] body #container #content .mc-tiles li.mc-tile:has(.mc-frame) { background: var(--l-grey); border-radius: 10px; }
-html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) .mc-v { color: #3a3a3a; }
-html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) .mc-l { color: #555; }
+/* stat tiles: the drawn frame stays, on the dark, with chalk words */
+html[data-theme="dark"] body #container #content .mc-tiles li.mc-tile:has(.mc-frame) { background: none; }
+html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) .mc-v { color: var(--head); }
+html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) .mc-l { color: var(--ink); }
+html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) a { color: var(--head); border-bottom-color: var(--muted); }
+html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) a:hover { background: var(--hover); color: var(--head); }
 
 /* ---------- the toggle ---------- */
 
@@ -175,9 +172,9 @@ html body #container #header .theme-toggle .tt-label { font-size: .85rem; }
 }
 @media print { html body #container #header .theme-toggle { display: none; } }
 @media screen {
-  html[data-theme="dark"] body #container #content .b-hero .btn-ghost { background: var(--t-dark); color: #1b1a18; }
-  html[data-theme="dark"] body #container #content .b-hero .btn-ghost svg { fill: #1b1a18; }
-  html[data-theme="dark"] body #container #content .b-hero .btn-ghost:hover { background: #d9d5cd; }
+  html[data-theme="dark"] body #container #content .b-hero .btn-ghost { background: var(--t-dark); color: #151a19; }
+  html[data-theme="dark"] body #container #content .b-hero .btn-ghost svg { fill: #151a19; }
+  html[data-theme="dark"] body #container #content .b-hero .btn-ghost:hover { background: #d3d9d4; }
 }
 
 /* dark: toggle and the small white boxes inside tiles (placed after the light toggle rules so they win) */
@@ -198,10 +195,4 @@ html body #container #header .theme-toggle .tt-label { font-size: .85rem; }
   html body #container #header { position: relative; }
   html body #container #header .theme-toggle { position: absolute; top: 4px; right: 2px; }
   html body.home #container #header .theme-toggle, html body #container.home-page #header .theme-toggle { right: 36px; }
-}
-
-/* links on the light stat-tile cards */
-@media screen {
-  html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) a { color: #333; border-bottom-color: #777; }
-  html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) a:hover { background: rgba(0, 0, 0, .08); color: #222; }
 }
