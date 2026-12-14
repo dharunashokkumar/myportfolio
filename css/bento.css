@@ -262,13 +262,22 @@ html body #container.resume-page #content .cv-section[open] > .cv-body { padding
   .bento > .w4 { grid-column: 1 / -1; }
 
   /* uneven layout: no two rows share a pattern */
-  .bento.uneven { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas:
-      "hero  hero  hero  labs"
-      "api   home  log   log"
-      "api   home  now   expl"
-      "notes ship  ship  ship"
-      "paths paths term  about"
-      "index index index hello"; }
+  .bento.uneven { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas:
+      "hero  hero  labs  labs  labs  labs"
+      "hero  hero  labs  labs  labs  labs"
+      "api   api   home  home  home  home"
+      "api   api   log   log   log   log"
+      "ship  ship  ship  ship  now   now"
+      "expl  expl  paths paths paths paths"
+      "notes notes term  term  about about"
+      "index index index index hello hello"; }
+  html body #container #content .bento.uneven > .a-hero h2 { font-size: 2.5rem; }
+  .bento.uneven > .a-hero .live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento.uneven > .tile.a-labs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 2rem; align-content: start; }
+  .bento.uneven > .tile.a-labs > :not(img):not(.go) { grid-column: 1; }
+  html body #container #content .bento.uneven > .a-labs > img.sk { grid-column: 2; grid-row: 1 / -1; align-self: center; max-width: 100%; margin: 0; }
+  html body #container #content .bento.uneven > .a-labs h3 { font-size: 2.4rem; line-height: 1.05; }
+  .bento.uneven > .tile.a-labs > .btns { align-self: end; }
   .bento.uneven > .a-hero { grid-area: hero; } .bento.uneven > .a-labs { grid-area: labs; }
   .bento.uneven > .a-api { grid-area: api; } .bento.uneven > .a-home { grid-area: home; }
   .bento.uneven > .a-log { grid-area: log; } .bento.uneven > .a-now { grid-area: now; }
@@ -276,7 +285,6 @@ html body #container.resume-page #content .cv-section[open] > .cv-body { padding
   .bento.uneven > .a-ship { grid-area: ship; } .bento.uneven > .a-paths { grid-area: paths; }
   .bento.uneven > .a-term { grid-area: term; } .bento.uneven > .a-about { grid-area: about; }
   .bento.uneven > .a-index { grid-area: index; } .bento.uneven > .a-hello { grid-area: hello; }
-  html body #container #content .bento.uneven > .a-labs > img.sk { max-width: 100%; }
 }
 .bento > .tile { display: flex; flex-direction: column; }
 .bento .hero .who { display: flex; align-items: center; gap: 14px; margin: 0 0 1rem; }
@@ -347,3 +355,7 @@ html body #container #content .b-read + .b-read { margin-top: var(--gap); }
 
 /* the vault: one tile in the middle of the page */
 html body #container .vault-container { background: var(--tile); border-radius: 10px; padding: var(--pad); max-width: 40rem; margin: 24px auto; box-sizing: border-box; }
+html body #container #content .labs-feats { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+html body #container #content .labs-feats li { margin: 0; padding: .6rem .75rem; background: rgba(255,255,255,.6); border-radius: 10px; font-size: .84rem; line-height: 1.45; list-style: none; }
+html body #container #content .labs-feats b { display: block; color: var(--head); font-size: .8rem; }
+html body #container #content .a-labs .labs-lede { font-size: 1.02rem; margin: .4rem 0 0; }

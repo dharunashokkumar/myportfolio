@@ -220,7 +220,7 @@
     </script>
 
     <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/bento.css?v=8">
+    <link rel="stylesheet" href="css/bento.css?v=9">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -288,12 +288,18 @@
             </section>
 
             <article class="tile a-labs t-purple w2 labs-wide click" id="selected-work" aria-labelledby="w-labs">
-              <span class="kick">01 · self-hosted platform · live</span>
+              <span class="kick">01 · my main project · live</span>
               <h3 id="w-labs"><a href="projects/ds-labs">d's labs</a></h3>
               <span class="go" aria-hidden="true">↗</span>
               <img class="sk" src="img/sketch/dslabs-stack.svg" alt="a marker sketch of stacked lab environments on a server" width="480" height="360" decoding="async">
-              <p class="push">one-click linux, security and devops labs in the browser, each user isolated from the rest, served from my home server. anyone can sign up.</p>
-              <p><a href="https://labs.dharun.dev">labs.dharun.dev ↗</a></p>
+              <p class="labs-lede">linux, security and devops labs in the browser, one click each, isolated from everyone else's. anyone can sign up.</p>
+              <ul class="labs-feats">
+                <li><b>labs</b>40 one-click environments, from kali to kafka.</li>
+                <li><b>skills</b>guided, timed courses, checked inside the container.</li>
+                <li><b>ctf</b>timed events with flags, hints and a scoreboard.</li>
+                <li><b>ranges</b>multi-machine attack scenarios, pivot included.</li>
+              </ul>
+              <div class="btns"><a class="solid" href="https://labs.dharun.dev">open d's labs ↗</a><a href="projects/ds-labs">how it works →</a></div>
             </article>
 
             <article class="tile a-api t-blue click" aria-labelledby="w-api">
