@@ -367,3 +367,41 @@ html body #container #content .bento .live-strip.is-loading .live-grid span {
   color: transparent; background: rgba(85, 85, 85, .12); border-radius: 8px; user-select: none; }
 html body #container #content .bento .live-strip.is-loading .live-grid b { width: 4rem; max-width: 100%; }
 html body #container #content .bento .live-strip.is-loading .live-grid span { display: block; width: 85%; margin-top: .45rem; }
+
+/* index heroes: the intro note and the two small notes sit close, as one block (reflections, projects) */
+html body #container #content .b-hero .b-title { justify-content: flex-start; }
+html body #container #content .b-hero .b-title > h1 + * { margin-top: 0; }
+html body #container #content .b-hero .disclaimer { background: none; padding: 0; margin: 0 0 1rem; font-size: 1rem; line-height: 1.75; }
+html body #container #content .b-hero .list-note { margin: 8px 0 0; padding: .75rem 1rem; font-size: .92rem; line-height: 1.6; }
+html body #container #content .b-hero .list-note + .lede { margin-top: 1rem; }
+
+/* project cards: each project's own marker sketch on its pastel patch */
+html body #container #content ul.archive.thumblist li a .thumbnail img.card-sketch { width: 100%; height: 100%; max-width: 20rem; margin: 0 auto; object-fit: contain; border-radius: 0; }
+
+/* contact */
+.c-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html body #container #content .c-intro .lede { margin: 0 0 1.4rem; }
+html body #container #content .c-mail { background: var(--t-grey); border-radius: 10px; padding: 16px 18px; }
+html body #container #content .c-mail .kick { margin: 0 0 .2rem; }
+html body #container #content .c-mail a.c-addr { display: inline-block; border: 0; padding: 0; font-weight: 900; color: var(--head); font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+html body #container #content .c-mail a.c-addr:hover { text-decoration: underline; background: none; }
+html body #container #content .c-mail p { margin: .35rem 0 0; font-size: .92rem; }
+.c-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); margin: var(--gap) 0 0; }
+.c-grid > .tile { display: flex; flex-direction: column; margin: 0; }
+html body #container #content .c-grid .tile h3 { margin: .1rem 0 .4rem; font-size: 1.15rem; padding-right: 1.4rem; }
+html body #container #content .c-grid .tile p { margin: 0; }
+html body #container #content .c-grid .c-where .chips { margin: .8rem 0 0; }
+html body #container #content .c-grid .c-more { margin-top: auto; padding-top: 1rem; font-size: .88rem; }
+html body #container #content .c-grid .rows b { font-size: .86rem; }
+html body #container #content .c-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; padding-top: 1rem; }
+html body #container #content .c-pay .btns { margin: 0; }
+html body #container #content .c-pay form { margin: 0; }
+@media (min-width: 640px) {
+  .c-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c-grid > .c-help, .c-grid > .c-coffee { grid-column: 1 / -1; }
+}
+@media (min-width: 1040px) {
+  .c-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas: "gh gh li li x ig" "help help help where where where" "help help help coffee coffee coffee"; }
+  .c-grid > .c-gh { grid-area: gh; } .c-grid > .c-li { grid-area: li; } .c-grid > .c-x { grid-area: x; } .c-grid > .c-ig { grid-area: ig; }
+  .c-grid > .c-help { grid-area: help; } .c-grid > .c-where { grid-area: where; } .c-grid > .c-coffee { grid-area: coffee; }
+}

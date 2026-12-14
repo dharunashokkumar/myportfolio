@@ -114,7 +114,7 @@
 		}
 		</script>
 	  <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/bento.css?v=11">
+    <link rel="stylesheet" href="css/bento.css?v=12">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -141,88 +141,80 @@
 
 			<div id="content" class="contact-content">
 				<header class="b-hero has-art">
-          <div class="tile b-title">
-            <h1>Contact</h1>
-            <p>Reach out for software development work, open-source collaboration, freelance projects, technical writing, or just to say hello. I typically respond within 24&ndash;48 hours.</p>
+          <div class="tile b-title c-intro">
+            <h1>contact</h1>
+            <p class="lede">write to me about backend or infrastructure work, open-source collaboration, a freelance project, or just to say hello. i usually reply within 24&ndash;48 hours.</p>
+            <div class="c-mail">
+              <span class="kick">email is the best way</span>
+              <a class="c-addr" href="mailto:me@dharun.dev?subject=Hello%20Dharun">me@dharun.dev</a>
+              <p>or <a href="mailto:dharun.dak@gmail.com?subject=Hello%20Dharun">dharun.dak@gmail.com</a></p>
+            </div>
+            <div class="btns">
+              <a class="solid" href="mailto:me@dharun.dev?subject=Hello%20Dharun">write an email &rarr;</a>
+              <a href="#support">buy me a coffee</a>
+            </div>
           </div>
           <div class="tile b-art t-peach">
             <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/contact-envelope.svg" alt="a marker sketch of an envelope" width="480" height="360" decoding="async">
           </div>
         </header>
 
-        <div class="b-grid">
-          <section class="tile">
-<h2>Email</h2>
-				<p>The best way to reach me for any inquiry:</p>
-				<ul>
-					<li>general inquiries: <a href="mailto:me@dharun.dev?subject=Hello%20Dharun">me@dharun.dev</a> &middot; <a href="mailto:dharun.dak@gmail.com?subject=Hello%20Dharun">dharun.dak@gmail.com</a></li>
-				</ul>
+        <h2 class="c-sr">elsewhere</h2>
+        <div class="c-grid">
+          <section class="tile click c-gh">
+            <span class="kick">github</span>
+            <h3><a href="https://github.com/dharunashokkumar" target="_blank" rel="noopener noreferrer">dharunashokkumar</a></h3>
+            <p>source code, open-source contributions and project repositories.</p>
+            <span class="go" aria-hidden="true">&nearr;</span>
           </section>
-          <section class="tile wide">
-<h2>Professional profiles</h2>
-				<p>Connect with me, view my work, or send a direct message through these platforms:</p>
-				<div class="contact-grid">
-					<div class="contact-card">
-						<h3>GitHub</h3>
-						<p>Source code, open-source contributions, and project repositories.</p>
-						<a href="https://github.com/dharunashokkumar" target="_blank" rel="noopener noreferrer">github.com/dharunashokkumar</a>
-					</div>
-					<div class="contact-card">
-						<h3>LinkedIn</h3>
-						<p>Professional profile, work experience, and networking.</p>
-						<a href="https://linkedin.com/in/dharunashokkumar" target="_blank" rel="noopener noreferrer">linkedin.com/in/dharunashokkumar</a>
-					</div>
-					<div class="contact-card">
-						<h3>Twitter / X</h3>
-						<p>Quick updates, tech thoughts, and conversations.</p>
-						<a href="https://twitter.com/dharuna457" target="_blank" rel="noopener noreferrer">twitter.com/dharuna457</a>
-					</div>
-					<div class="contact-card">
-						<h3>Instagram</h3>
-						<p>Behind-the-scenes, personal updates, and photo posts.</p>
-						<a href="https://instagram.com/dharun_._ashok" target="_blank" rel="noopener noreferrer">instagram.com/dharun_._ashok</a>
-					</div>
-				</div>
+          <section class="tile click t-blue c-li">
+            <span class="kick">linkedin</span>
+            <h3><a href="https://linkedin.com/in/dharunashokkumar" target="_blank" rel="noopener noreferrer">dharunashokkumar</a></h3>
+            <p>work history, and a message if you'd rather not email.</p>
+            <span class="go" aria-hidden="true">&nearr;</span>
           </section>
-          <section class="tile wide">
-<h2 id="support">support my work</h2>
-				<p>everything i build here is free. if something i made helped you, you can buy me a coffee. payments go through razorpay (upi, cards, netbanking).</p>
-				<div class="contact-grid">
-					<div class="contact-card">
-						<h3>buy me a coffee</h3>
-						<p>pick an amount and leave a note if you like.</p>
-						<a href="https://rzp.io/rzp/sA08gJZH" target="_blank" rel="noopener noreferrer">buy me a coffee →</a>
-					</div>
-					<div class="contact-card">
-						<h3>right here</h3>
-						<p>pay without leaving the page.</p>
-						<form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_Tot5ag4N4f3YQ9" async></script></form>
-					</div>
-				</div>
+          <section class="tile click c-x">
+            <span class="kick">twitter / x</span>
+            <h3><a href="https://twitter.com/dharuna457" target="_blank" rel="noopener noreferrer">dharuna457</a></h3>
+            <p>quick updates and tech thoughts.</p>
+            <span class="go" aria-hidden="true">&nearr;</span>
           </section>
-          <section class="tile">
-<h2>What I can help with</h2>
-				<ul>
-					<li><strong>Freelance web development</strong> &mdash; full-stack websites and web applications</li>
-					<li><strong>Open-source collaboration</strong> &mdash; contributing to or maintaining projects together</li>
-					<li><strong>IoT and embedded systems</strong> &mdash; ESP32, Arduino, Raspberry Pi based projects</li>
-					<li><strong>Linux and self-hosting</strong> &mdash; server setup, Docker, Nginx, Cloudflare configuration</li>
-					<li><strong>Technical writing</strong> &mdash; documentation, guides, and project write-ups</li>
-					<li><strong>Security research</strong> &mdash; penetration testing and cybersecurity discussions</li>
-				</ul>
+          <section class="tile click t-purple c-ig">
+            <span class="kick">instagram</span>
+            <h3><a href="https://instagram.com/dharun_._ashok" target="_blank" rel="noopener noreferrer">dharun_._ashok</a></h3>
+            <p>personal updates and photos.</p>
+            <span class="go" aria-hidden="true">&nearr;</span>
           </section>
-          <section class="tile t-purple">
-<h2>Website and other links</h2>
-				<ul>
-					<li>Main site: <a href="https://dharun.dev">dharun.dev</a></li>
-					<li>Projects: <a href="projects">projects</a></li>
-					<li>Reflections: <a href="reflections">reflections</a></li>
-					<li>Open source: <a href="opensource">open-source work</a></li>
-				</ul>
+
+          <section class="tile c-help">
+            <h2>good reasons to write</h2>
+            <ul class="rows">
+              <li><b>backend services and apis</b>freelance or otherwise: go, rust and c, built to keep running.</li>
+              <li><b>linux and self-hosting</b>servers, docker, proxmox and cloudflare tunnels.</li>
+              <li><b>open-source collaboration</b>contributing to a project, or building one together.</li>
+              <li><b>security labs</b>linux, security and devops environments like <a href="projects/ds-labs">d's labs</a>.</li>
+              <li><b>technical writing</b>documentation, guides and write-ups.</li>
+            </ul>
           </section>
-          <section class="tile">
-<h2>Location and availability</h2>
-				<p>Based in <strong>India</strong> (IST, UTC+5:30). Available for remote collaboration across time zones. Open to freelance work, internship opportunities, and open-source partnerships.</p>
+
+          <section class="tile t-green c-where">
+            <h2>where and when</h2>
+            <p>based in <strong>india</strong> (ist, utc+5:30). happy to work remotely across time zones.</p>
+            <ul class="chips">
+              <li>freelance</li>
+              <li>internships</li>
+              <li>open source</li>
+            </ul>
+            <p class="c-more">or read first: <a href="projects">projects</a> &middot; <a href="reflections">reflections</a> &middot; <a href="opensource">open source</a></p>
+          </section>
+
+          <section class="tile t-yellow c-coffee" id="support">
+            <h2>support my work</h2>
+            <p>everything i build here is free. if something i made helped you, you can buy me a coffee. payments go through razorpay (upi, cards, netbanking).</p>
+            <div class="c-pay">
+              <div class="btns"><a class="solid" href="https://rzp.io/rzp/sA08gJZH" target="_blank" rel="noopener noreferrer">buy me a coffee &rarr;</a></div>
+              <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_Tot5ag4N4f3YQ9" async></script></form>
+            </div>
           </section>
         </div>
 
