@@ -4,8 +4,8 @@ projects
 backend and infrastructure i've built, strongest first. most link to
 the source.
 
-d's labs      browser lab environments from a server at home. fastapi,
-              react, docker. /projects/ds-labs
+d's labs      my main project. linux, security and devops labs in the
+              browser, one click each. https://labs.dharun.dev
 india api     free apis for indian data, from one go service. go,
               sqlite, mcp. /projects/india-api
 logsutra      log pre-processing gateway between the shippers and
