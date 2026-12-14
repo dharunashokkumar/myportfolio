@@ -275,21 +275,11 @@
             <section class="home-section" id="selected-work" aria-labelledby="selected-title">
               <div class="home-section-head">
                 <h2 id="selected-title">four things i've built</h2>
-                <p class="small-note">different problems. the same need to see what's happening underneath.</p>
+                <p class="small-note">services people use, and the machine they run on.</p>
               </div>
               <div class="home-section-body">
                 <article class="work-item">
-                  <p class="work-meta"><span class="layer-num">01</span>fastapi + react + docker · live</p>
-                  <h3><a href="projects/ds-labs">d's labs</a></h3>
-                  <p>a linux desktop, a security target or a data stack in a browser tab, isolated from everyone else's. 40 one-click labs, guided skills, ctf events and attack ranges. anyone can sign up.</p>
-                  <a class="work-figure" href="projects/ds-labs#demo" aria-label="try the demo: what happens when you start a lab">
-                    <strong>202 → queued → network → container → ready</strong>
-                    <span class="figcaption">starting a lab, step by step. try it →</span>
-                  </a>
-                  <p class="project-links"><a href="https://labs.dharun.dev">open d's labs ↗</a><a href="projects/ds-labs#decisions">decisions i'd defend →</a></p>
-                </article>
-                <article class="work-item">
-                  <p class="work-meta"><span class="layer-num">02</span>go + sqlite + mcp · live</p>
+                  <p class="work-meta"><span class="layer-num">01</span>go + sqlite + mcp · live</p>
                   <h3><a href="projects/india-api">india api</a></h3>
                   <p>pincodes, bank branches, holidays, panchang, gst invoices, ocr. 81 free apis for indian data behind one shape of answer, and an mcp server so assistants can use them too. most need no key.</p>
                   <a class="work-figure" href="projects/india-api#refresh" aria-label="see how a dataset refreshes itself on the server">
@@ -299,24 +289,30 @@
                   <p class="project-links"><a href="https://api.dharun.dev">open india api ↗</a><a href="https://github.com/dharunashokkumar/api.dharun.dev">read the source ↗</a></p>
                 </article>
                 <article class="work-item">
-                  <p class="work-meta"><span class="layer-num">03</span>rust · research project</p>
-                  <h3><a href="projects/open-clearing-engine">open clearing engine</a></h3>
-                  <p>what happens after a trade? a rust implementation of novation, netting, and settlement, with an event log that can be replayed.</p>
-                  <a class="work-figure" href="projects/open-clearing-engine#clearing-demo" aria-label="try the walkthrough: 210 units of obligations become 60 units payable after netting">
-                    <strong>210 → 60</strong>
-                    <span class="figcaption">sample units owed across three members, before and after netting. try it →</span>
-                  </a>
-                  <p class="project-links"><a href="projects/open-clearing-engine#field-notes">engineering notes →</a><a href="reflections/clearing-engine">why i built it →</a></p>
+                  <p class="work-meta"><span class="layer-num">02</span>self-hosted platform · live</p>
+                  <h3><a href="projects/ds-labs">d's labs</a></h3>
+                  <p>one-click linux, security and devops labs in the browser, each user isolated from the rest, served from my home server. anyone can sign up.</p>
+                  <p class="project-links"><a href="https://labs.dharun.dev">open d's labs ↗</a></p>
                 </article>
                 <article class="work-item">
-                  <p class="work-meta"><span class="layer-num">04</span>c + gtk4 · source available</p>
-                  <h3><a href="projects/vmmanager">vmmanager</a></h3>
-                  <p>virtual machines and containers in one native desktop app. written in c to work directly with the libraries and sockets underneath.</p>
-                  <a class="work-figure" href="projects/vmmanager#vm-states" aria-label="try it: the states of a virtual machine and the libvirt calls that move it">
-                    <strong>defined → running ⇄ paused → shut off</strong>
-                    <span class="figcaption">the life of a virtual machine, one libvirt call at a time. try it →</span>
+                  <p class="work-meta"><span class="layer-num">03</span>proxmox ve · i9-14900k · running</p>
+                  <h3><a href="homelab">the home server</a></h3>
+                  <p>one proxmox box at my family's home runs d's labs, india api and about thirty other guests. traffic comes in through a cloudflare tunnel, with a login in front of anything sensitive. backups run nightly.</p>
+                  <a class="work-figure" href="homelab#incidents" aria-label="read the dated list of outages and their fixes">
+                    <strong>power cut → 22 guests back in 53 s</strong>
+                    <span class="figcaption">no ups, so it's built to recover by itself. read the incidents →</span>
                   </a>
-                  <p class="project-links"><a href="https://github.com/dharunashokkumar/VnCmgr">read the source ↗</a><a href="reflections/vmmanager-in-c">why i chose c →</a></p>
+                  <p class="project-links"><a href="homelab">the inventory →</a><a href="explainers/home-server-public-service">how traffic reaches it →</a></p>
+                </article>
+                <article class="work-item">
+                  <p class="work-meta"><span class="layer-num">04</span>rust · loki · postgres · team of three</p>
+                  <h3><a href="projects/logsutra">logsutra</a></h3>
+                  <p>a gateway between log shippers and loki, from a 24-hour hackathon. it parses apache, openssh and hadoop logs, mines templates with drain and keeps them in postgres. i wrote the core and the infrastructure.</p>
+                  <a class="work-figure" href="projects/logsutra#how-a-line-travels" aria-label="how a log line moves through the gateway">
+                    <strong>ingest → decide → parse → store → ship</strong>
+                    <span class="figcaption">how a line travels, with nothing dropped for not parsing. see how →</span>
+                  </a>
+                  <p class="project-links"><a href="https://github.com/dharunashokkumar/logsutra">read the source ↗</a><a href="projects/logsutra">the write-up →</a></p>
                 </article>
                 <p class="section-more"><a href="projects">all projects →</a></p>
               </div>

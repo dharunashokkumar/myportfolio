@@ -11,17 +11,17 @@ server at home.
 four things i've built
 ----------------------
 
-d's labs      browser lab environments, isolated per user. 40 one-click
-              labs, guided skills, ctf events and attack ranges. live at
-              https://labs.dharun.dev
 india api     81 free apis for indian data in one go service: pincodes,
               ifsc, holidays, panchang, ocr. most need no key. live at
               https://api.dharun.dev
-clearing      open clearing engine: novation, netting and settlement in
-              rust, with a replayable event log. 210 units owed become
-              60 payable.
-vmmanager     virtual machines and containers in one native gtk4 app,
-              written in c against libvirt and incus.
+d's labs      one-click linux, security and devops labs in the browser,
+              each user isolated. live at https://labs.dharun.dev
+home server   one proxmox box at home running d's labs, india api and
+              about thirty other guests. no ups: after a power cut, 22
+              guests come back in 53 seconds.
+logsutra      a rust gateway between log shippers and loki, from a
+              24-hour hackathon in a team of three. parses apache,
+              openssh and hadoop logs and mines templates with drain.
 
 right now
 ---------

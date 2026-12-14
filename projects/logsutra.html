@@ -175,7 +175,7 @@
           <figcaption>the gateway is the one place a line is read. everything after it gets structure.</figcaption>
         </figure>
 
-        <h2>how a line travels</h2>
+        <h2 id="how-a-line-travels">how a line travels</h2>
         <dl class="label-rows">
           <div><dt>1 ingest</dt><dd>a push is queued whole or refused with a 503, so a retrying shipper neither loses nor duplicates lines.</dd></div>
           <div><dt>2 decide</dt><dd>one task per source. the first 20 lines, or 2 seconds, decide the format.</dd></div>
