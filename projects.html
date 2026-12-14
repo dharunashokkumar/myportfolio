@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
+    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>projects: backend and infrastructure · dharun ashokkumar</title>
@@ -244,7 +245,8 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/bento.css?v=11">
+    <link rel="stylesheet" href="css/bento.css?v=14">
+    <link rel="stylesheet" href="css/dark.css?v=6">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -285,7 +287,7 @@
 	<li>
 	<a href="/projects/ds-labs">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/ds-labs.svg?v=2" alt="d's labs" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/dslabs-stack.svg" alt="a marker sketch of stacked lab environments on a server" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">d's labs</span>
@@ -299,7 +301,7 @@
 	<li>
 	<a href="/projects/india-api">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/india-api.svg" alt="india api" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/india-api-cabinet.svg" alt="a marker sketch of a filing cabinet of datasets" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">india api</span>
@@ -313,7 +315,7 @@
 	<li>
 	<a href="/projects/logsutra">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/logsutra.svg" alt="logsutra" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/logsutra-funnel.svg" alt="a marker sketch of log lines falling through a funnel into a box" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">logsutra</span>
@@ -327,7 +329,7 @@
 	<li>
 	<a href="/projects/open-clearing-engine">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/open-clearing-engine.svg" alt="open clearing engine" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/clearing-scale.svg" alt="a marker sketch of a balance scale" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">open clearing engine</span>
@@ -341,7 +343,7 @@
 	<li>
 	<a href="/projects/vmmanager">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/vmmanager.svg" alt="vmmanager" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/vm-boxes.svg" alt="a marker sketch of stacked virtual machine boxes" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">vmmanager</span>
@@ -355,7 +357,7 @@
 	<li>
 	<a href="/projects/alt-data-platform-india">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/alt-data-platform-india.svg" alt="alternative data platform" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/altdata-ledgers.svg" alt="a marker sketch of stacked ledgers beside a small bar chart" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">alt-data platform</span>
@@ -369,7 +371,7 @@
 	<li>
 	<a href="/projects/termcall">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/termcall.svg" alt="termcall" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/termcall-phone.svg" alt="a marker sketch of a desk phone with a terminal screen" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">termcall</span>
@@ -383,7 +385,7 @@
 	<li>
 	<a href="/projects/dropbin">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/dropbin.svg" alt="dropbin" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/dropbin-terminal.svg" alt="a terminal screen with an upload row, a download row and a nearly empty storage bar, cabled to a bucket on the floor" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">dropbin</span>
@@ -397,7 +399,7 @@
 	<li>
 	<a href="/projects/rler">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/rler.svg" alt="rler" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/rler-candles.svg" alt="a marker sketch of candlesticks on a board with a gear beside them" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">rler</span>
@@ -411,7 +413,7 @@
 	<li>
 	<a href="/projects/indie-market-analyst">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/indie-market-analyst.svg" alt="indie market analyst" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/market-lens.svg" alt="a marker sketch of a magnifying glass over a candlestick chart" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">indie market analyst</span>
@@ -425,7 +427,7 @@
 	<li>
 	<a href="/projects/aisoul">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/aisoul.svg" alt="aisoul" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/aisoul-chat.svg" alt="a marker sketch of a phone with two speech bubbles" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">aisoul</span>
@@ -439,7 +441,7 @@
 	<li>
 	<a href="/projects/cs-archive">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/cs-archive.svg" alt="cs archive" width="600" height="400" />
+			<img class="card-sketch" loading="lazy" src="/img/sketch/csarchive-box.svg" alt="a marker sketch of an archive box full of folders" width="480" height="360" />
 		</div>
 		<p>
 			<span class="title">cs archive</span>
@@ -458,5 +460,6 @@
 	<!-- start: navigation --><!-- end: navigation -->
 </div></div>
       <script src="js/shell.js" defer></script>
+      <script src="js/theme.js?v=1" defer></script>
   </body>
 </html>

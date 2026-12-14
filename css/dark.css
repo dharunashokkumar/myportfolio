@@ -1,0 +1,149 @@
+/* dark.css: the dark theme (december 2026).
+   linked last on every page, after bento.css. everything here hangs off
+   html[data-theme="dark"], which the small inline script in each page's head
+   sets before the first paint: the saved choice if there is one, otherwise the
+   system setting. js/theme.js adds the toggle to the header and saves the choice.
+
+   the bento tokens are re-pointed at a warm dark grey: tiles a step lighter than
+   the page, tints the marker pastels pushed far down so they don't glow, text a
+   warm off-white. the marker drawings are inverted and turned back round the
+   colour wheel, so the dark ink becomes light ink and the pastels become their
+   quiet dark cousins. screen only: printing stays light. */
+
+@media screen {
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1b1a18;
+  --tile: #262522;
+  --ink: #cfcbc3;
+  --head: #f1eee8;
+  --muted: #a8a399;
+  --line: #3a3834;
+  --t-blue: #1f2c35;
+  --t-green: #222d22;
+  --t-purple: #2b2636;
+  --t-peach: #352a1f;
+  --t-yellow: #38321d;
+  --t-grey: #302f2b;
+  --t-dark: #f1eee8;
+  --hover: #3b3935;
+  --edge: #46433e;
+}
+
+/* ---------- text ---------- */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body #container { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] body #container :is(ul, ol, p, li, dd, dt, td, th, blockquote, label, summary, figcaption, span, em, strong, b, small, time, div, section, article, header, figure, cite, pre, code, kbd) { color: inherit; }
+html[data-theme="dark"] body #container #content :is(ul, ol, p, li, dd, dt, td, th, blockquote, label, summary, figcaption, span, em, small, div, .lede, .tagline, .excerpt) { color: inherit; }
+html[data-theme="dark"] body #container :is(h1, h2, h3, h4, h5, h6, strong, b, .title, .big) { color: var(--head); }
+html[data-theme="dark"] body #container #content :is(h1, h2, h3, h4, h5, h6, strong, b, .title, .big) { color: var(--head); }
+html[data-theme="dark"] body #container :is(.kick, .date, .tags, .inline-meta, .page-meta, .meta, .area, .cite-as, .figcaption, .site-foot, .go, .reflect-arrow, .note-kind, .mc-note, .proof, .excerpt + .tags, time) { color: var(--muted); }
+html[data-theme="dark"] body #container #content :is(.kick, .date, .tags, .inline-meta, .page-meta, .meta, .area, .cite-as, .figcaption, .site-foot, .go, .reflect-arrow, .note-kind, .proof, time) { color: var(--muted); }
+
+/* ---------- lines and links ---------- */
+html[data-theme="dark"] body #container * { border-color: var(--edge); }
+html[data-theme="dark"] body #container hr { border-color: var(--edge); }
+html[data-theme="dark"] body #container a { color: var(--head); border-bottom-color: #8a857c; }
+html[data-theme="dark"] body #container a:hover { background: var(--hover); color: var(--head); }
+html[data-theme="dark"] body #container a:active { background: #4a4844; color: #fff; }
+html[data-theme="dark"] body #container :is(p span.highlight, p a.highlight, .highlight) { background: #5a4e1e; color: #f6ecc4; }
+
+/* ---------- header, footer, buttons ---------- */
+html[data-theme="dark"] body #container #header nav a { color: var(--ink); background: var(--tile); }
+html[data-theme="dark"] body #container #header nav a:hover { background: var(--hover); }
+html[data-theme="dark"] body #container #header nav a#active_page { background: var(--t-dark); color: #1b1a18; }
+html[data-theme="dark"] body #container .btns a { background: var(--t-grey); color: var(--head); }
+html[data-theme="dark"] body #container .btns a:hover { background: var(--hover); color: var(--head); }
+html[data-theme="dark"] body #container .btns a.solid { background: var(--t-dark); color: #1b1a18; }
+html[data-theme="dark"] body #container .btns a.solid:hover { background: #d9d5cd; color: #1b1a18; }
+
+/* (tile colours below repeat with #content so they win over the text resets) */
+/* the one inverted tile: light on a dark page, the way the dark tile is dark on a light one */
+html[data-theme="dark"] body #container .t-dark { background: #33312d; color: #d8d4cc; }
+html[data-theme="dark"] body #container #content .t-dark :is(p, li, dd, dt, span, div) { color: #d8d4cc; }
+html[data-theme="dark"] body #container #content .t-dark :is(h1, h2, h3) { color: #fff; }
+html[data-theme="dark"] body #container .tile.t-dark code { background: #45423d; color: #f2f2f2; }
+
+/* tinted tiles: the yellow one had dark brown text */
+html[data-theme="dark"] body #container #content :is(.t-yellow, .t-yellow p, .t-yellow li, .t-yellow .kick, .callout, .callout p, .callout a) { color: #ece0ae; }
+html[data-theme="dark"] body #container #content .callout { background: var(--t-yellow); }
+
+/* small panels that sat white-on-tint */
+html[data-theme="dark"] body #container #content :is(.live-grid div, .labs-feats li, .t-grey .chips li, .t-blue .chips li, .t-green .chips li, .t-purple .chips li, .t-peach .chips li, .t-yellow .chips li) { background: rgba(255, 255, 255, .06); }
+html[data-theme="dark"] body #container #content .bento .hero .live-grid div { background: var(--t-green); }
+html[data-theme="dark"] body #container #content .chips li { background: var(--t-grey); color: var(--ink); }
+
+/* ---------- light boxes from the older sheets ---------- */
+html[data-theme="dark"] body #container :is(.list-note, .quick-nav, .disclaimer, .work-figure, .demo-total, .status-line, .wiki-infobox, .wiki-infobox .infobox-image, .wiki-toc, .timeline-item.featured, .pr-state, .pr-state-closed, .error-msg, .feat-text code, .cv-doc, .term) { background: var(--t-grey); color: var(--ink); }
+html[data-theme="dark"] body #container #content .b-hero .disclaimer { background: none; }
+html[data-theme="dark"] body #container :is(.wiki-infobox .infobox-header, .wiki-table th) { background: #3a3834; color: var(--head); }
+html[data-theme="dark"] body #container .wiki-table tr:nth-child(even) { background: #2c2b28; }
+html[data-theme="dark"] body #container .reflect-list li:hover { background: var(--hover); }
+html[data-theme="dark"] body #container #content :is(.demo pre, pre.plain) { background: #1f1e1c; }
+html[data-theme="dark"] body #container code { background: #33312d; }
+html[data-theme="dark"] body #container #content .b-read figure.arch svg { background: #1f1e1c; }
+html[data-theme="dark"] body #container :is(button, select, input, textarea) { color: var(--head); background: #1f1e1c; border-color: #6a665f; }
+html[data-theme="dark"] body #container button:hover:not(:disabled) { background: var(--hover); }
+html[data-theme="dark"] body :is(.skip-link, .shell, .riddle) { background: var(--tile); color: var(--ink); border-color: #6a665f; }
+html[data-theme="dark"] body .shell :is(pre, form label) { color: var(--ink); }
+html[data-theme="dark"] body :is(.riddle, .shell) :is(input, button) { color: var(--head); background: #1f1e1c; border-color: #6a665f; }
+
+/* ---------- live numbers: placeholders and fallbacks ---------- */
+html[data-theme="dark"] .mc-loading .mc:empty { background: #302f2b; }
+html[data-theme="dark"] body #container #content :is(.mc-loading .mc-tile:not(:has(.mc-frame)) .mc-v, .mc-tile .mc-v.mc-wait) { color: transparent; background: #34322f; }
+html[data-theme="dark"] body #container #content .bento .live-strip.is-loading .live-grid :is(b, span) { color: transparent; background: rgba(255, 255, 255, .09); }
+html[data-theme="dark"] body #container .skeleton { background: #34322f; }
+
+/* ---------- the drawings ---------- */
+/* marker sketches, icons and the live marker charts: dark ink becomes light ink, pastels go dark and quiet */
+html[data-theme="dark"] body #container :is(img.sketch, img.sk, img.card-sketch, img.row-icon, .icons img, .mc svg, .mc-tile svg) {
+  filter: invert(.9) hue-rotate(180deg) saturate(.85);
+}
+
+/* ---------- the toggle ---------- */
+
+}
+
+/* the toggle itself, in both themes */
+html body #container #header .theme-toggle {
+  display: inline-flex; align-items: center; gap: .4rem;
+  margin: 0; padding: .42rem .75rem; border: 0; border-radius: 10px;
+  background: #fff; color: #444; font: inherit; font-size: .88rem; font-weight: 300; line-height: 1.4;
+  cursor: pointer; text-transform: lowercase; min-height: 0; height: auto; box-shadow: none;
+}
+html body #container #header:has(.theme-toggle) nav { margin-left: auto; }
+html body #container #header .theme-toggle:hover { background: #e2e2dd; }
+html body #container #header .theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+html body #container #header .theme-toggle svg { width: 1rem; height: 1rem; flex: none; }
+html body #container #header .theme-toggle .tt-label { font-size: .85rem; }
+@media (max-width: 600px) {
+  html body #container #header .theme-toggle { padding: .4rem .6rem; }
+  html body #container #header .theme-toggle .tt-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media print { html body #container #header .theme-toggle { display: none; } }
+@media screen {
+  html[data-theme="dark"] body #container #content .b-hero .btn-ghost { background: var(--t-dark); color: #1b1a18; }
+  html[data-theme="dark"] body #container #content .b-hero .btn-ghost svg { fill: #1b1a18; }
+  html[data-theme="dark"] body #container #content .b-hero .btn-ghost:hover { background: #d9d5cd; }
+}
+
+/* dark: toggle and the small white boxes inside tiles (placed after the light toggle rules so they win) */
+@media screen {
+  html[data-theme="dark"] body #container #header .theme-toggle { background: var(--tile); color: var(--head); border-color: var(--edge); }
+  html[data-theme="dark"] body #container #header .theme-toggle:hover { background: var(--hover); }
+  html[data-theme="dark"] body #container #content .labs-feats li { background: rgba(255,255,255,.07); color: var(--ink); }
+  html[data-theme="dark"] body #container #content :is(.small-note, .routes p) { color: var(--ink); }
+}
+@media screen {
+  html[data-theme="dark"] body #container #content .mc-tiles li.mc-tile:not(:has(.mc-frame)) { border-color: var(--edge); }
+  html[data-theme="dark"] body #container #content .mc-tile .mc-l { color: var(--muted); }
+  html[data-theme="dark"] body #container #content .mc-tile .mc-v { color: var(--head); }
+}
+
+/* phones: the toggle sits on the site-name line, top right, instead of taking a row of its own */
+@media screen and (max-width: 600px) {
+  html body #container #header { position: relative; }
+  html body #container #header .theme-toggle { position: absolute; top: 4px; right: 2px; }
+  html body.home #container #header .theme-toggle, html body #container.home-page #header .theme-toggle { right: 36px; }
+}
