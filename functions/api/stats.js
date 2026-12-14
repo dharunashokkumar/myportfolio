@@ -7,7 +7,10 @@
 // GitHub numbers come from github's public api.
 //
 // Each of the three parts fails on its own: if grafana is down, github still shows.
-// The whole answer is cached at the edge for 15 minutes.
+// The whole answer is cached at the edge for 15 minutes. Every upstream call has a time
+// limit, and the queries inside a part run side by side, so a cold answer stays quick.
+// The last good copy of each part is kept for a week: when a part fails, that copy is
+// served instead, marked stale with the time it was fetched, rather than a blank.
 //
 // Pages environment variables (Settings → Variables and Secrets):
 //   GRAFANA_TOKEN     secret. a service account with the viewer role.
@@ -21,6 +24,8 @@ const TTL = 900;
 const HOUR = 3600;
 const NOT_ENDPOINTS = 'health|docs|rate_limited|account|account_page|other|preflight|og_image|probe|samples|placeholder';
 const DAY = 86400;
+const GRAFANA_MS = 8000;
+const GITHUB_MS = 6000;
 
 function json(body, status = 200, ttl = TTL) {
   return new Response(JSON.stringify(body), {
@@ -66,6 +71,7 @@ async function grafana(env, queries, { from, step }) {
       accept: 'application/json',
     },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(GRAFANA_MS),
   });
   if (!res.ok) throw new Error(`grafana ${res.status}`);
   const out = await res.json();
@@ -102,13 +108,12 @@ const top = (rows, label, n, skip = []) =>
     .slice(0, n);
 
 async function homelab(env) {
-  const week = await grafana(env, [
+  const [week, now] = await Promise.all([grafana(env, [
     { id: 'cpu', range: true, expr: '100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[1h])))' },
     { id: 'mem', range: true, expr: '100 * (1 - sum(node_memory_MemAvailable_bytes) / sum(node_memory_MemTotal_bytes))' },
     { id: 'netin', range: true, expr: 'sum(rate(node_network_receive_bytes_total{device="vmbr0"}[1h])) * 8 / 1e6' },
     { id: 'netout', range: true, expr: 'sum(rate(node_network_transmit_bytes_total{device="vmbr0"}[1h])) * 8 / 1e6' },
-  ], { from: 7 * DAY, step: 2 * HOUR });
-  const now = await grafana(env, [
+  ], { from: 7 * DAY, step: 2 * HOUR }), grafana(env, [
     { id: 'boot', expr: 'max(node_boot_time_seconds)' },
     { id: 'gup', expr: 'sum(pve_up{id=~"(lxc|qemu)/.*"})' },
     { id: 'gall', expr: 'count(pve_up{id=~"(lxc|qemu)/.*"})' },
@@ -116,7 +121,7 @@ async function homelab(env) {
     { id: 'tall', expr: 'count(up)' },
     { id: 'cores', expr: 'count(node_cpu_seconds_total{mode="idle"})' },
     { id: 'memtotal', expr: 'sum(node_memory_MemTotal_bytes) / 2^30' },
-  ], { from: HOUR, step: 60 });
+  ], { from: HOUR, step: 60 })]);
   const boot = one(now.boot);
   return {
     ok: true,
@@ -136,14 +141,12 @@ async function homelab(env) {
 
 async function api(env) {
   // route "health" is the uptime checks knocking; leave it out of everything.
-  const month = await grafana(env, [
+  const [month, week, totals] = await Promise.all([grafana(env, [
     { id: 'perday', range: true, expr: 'sum(increase(api_http_requests_total{route!="health"}[1d]))' },
-  ], { from: 30 * DAY, step: DAY });
-  const week = await grafana(env, [
+  ], { from: 30 * DAY, step: DAY }), grafana(env, [
     { id: 'p50', range: true, expr: '1000 * histogram_quantile(0.5, sum by (le) (rate(api_http_request_duration_seconds_bucket{route!="health"}[3h])))' },
     { id: 'p95', range: true, expr: '1000 * histogram_quantile(0.95, sum by (le) (rate(api_http_request_duration_seconds_bucket{route!="health"}[3h])))' },
-  ], { from: 7 * DAY, step: 3 * HOUR });
-  const totals = await grafana(env, [
+  ], { from: 7 * DAY, step: 3 * HOUR }), grafana(env, [
     { id: 'lifetime', expr: 'sum(api_lifetime_requests_total{route!="health"})' },
     { id: 'kinds', expr: 'sum by (kind) (increase(api_requests_by_origin_total[30d]))' },
     { id: 'countries', expr: 'sum by (country) (increase(api_requests_by_country_total[30d]))' },
@@ -152,7 +155,7 @@ async function api(env) {
     { id: 'routes', expr: 'topk(8, sum by (route) (increase(api_http_requests_total{route!~"' + NOT_ENDPOINTS + '"}[30d])))' },
     { id: 'attacks', expr: 'sum(increase(api_attack_requests_total[30d]))' },
     { id: 'limited', expr: 'sum(increase(api_rate_limited_total[30d]))' },
-  ], { from: HOUR, step: 60 });
+  ], { from: HOUR, step: 60 })]);
   const countries = top(totals.countries, 'country', 1000, ['unknown']);
   return {
     ok: true,
@@ -181,7 +184,7 @@ async function gh(env, path, init = {}) {
     ...(init.headers || {}),
   };
   if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
-  const res = await fetch(`https://api.github.com${path}`, { ...init, headers });
+  const res = await fetch(`https://api.github.com${path}`, { ...init, headers, signal: AbortSignal.timeout(GITHUB_MS) });
   if (!res.ok) throw new Error(`github ${res.status}`);
   return res.json();
 }
@@ -269,6 +272,19 @@ async function part(fn, env, needs) {
   }
 }
 
+// the last good copy of one part, kept a week, served when that part fails this time.
+const lastKey = (request, name) => new Request(new URL(`/api/stats/last-good/${name}`, request.url).toString());
+
+async function withLastGood(cache, request, name, fresh, waitUntil) {
+  if (fresh.ok) {
+    waitUntil(cache.put(lastKey(request, name), json({ ...fresh, at: new Date().toISOString() }, 200, 7 * DAY)));
+    return fresh;
+  }
+  const kept = await cache.match(lastKey(request, name));
+  if (!kept) return fresh;
+  return { ...(await kept.json()), stale: true, reason: fresh.reason };
+}
+
 export async function onRequestGet({ request, env, waitUntil }) {
   const cache = caches.default;
   const key = new Request(new URL('/api/stats', request.url).toString());
@@ -276,16 +292,19 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (hit) return hit;
 
   const grafanaKeys = ['GRAFANA_TOKEN', 'GRAFANA_PROM_UID'];
-  const [lab, india, git] = await Promise.all([
+  const fresh = await Promise.all([
     part(homelab, env, grafanaKeys),
     part(api, env, grafanaKeys),
     part(github, env),
   ]);
+  const [lab, india, git] = await Promise.all(['homelab', 'api', 'github'].map((name, i) =>
+    withLastGood(cache, request, name, fresh[i], waitUntil)));
   const body = { status: 'ok', fetched: new Date().toISOString(), homelab: lab, api: india, github: git };
   const anyOk = lab.ok || india.ok || git.ok;
-  // a partial answer is cached briefly, so a fixed outage shows up soon.
+  const allFresh = fresh.every((p) => p.ok);
+  // a partial or stale answer is cached for 5 minutes, so a fixed outage shows up soon.
   const res = json(anyOk ? body : { ...body, status: 'error' }, anyOk ? 200 : 502,
-    lab.ok && india.ok && git.ok ? TTL : (anyOk ? 120 : 0));
+    allFresh ? TTL : (anyOk ? 300 : 0));
   if (anyOk) waitUntil(cache.put(key, res.clone()));
   return res;
 }

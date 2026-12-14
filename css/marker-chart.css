@@ -25,3 +25,15 @@
 .editorial #container #content .mc-tiles li.mc-tile:not(:has(.mc-frame)) { border: 1px solid #ddd; }
 
 @media print { .mc-frame { display: none; } .mc-tile { border: 1px solid #999; } }
+
+/* while /api/stats loads (js/stats.js puts .mc-loading on <html>): a plain block stands in for each
+   figure and chart, at about the size it will draw. still on purpose: the site has no shimmer.
+   if the call fails or times out, the script writes a line into each empty chart instead. */
+.mc-loading .mc:empty { min-height: 170px; background: #efeeea; border-radius: 8px; }
+.mc-loading .mc:empty[data-mc$="kinds"], .mc-loading .mc:empty[data-mc$="countries"], .mc-loading .mc:empty[data-mc$="routes"],
+.mc-loading .mc:empty[data-mc$="langs"], .mc-loading .mc:empty[data-mc$="recent"] { min-height: 200px; }
+.mc-loading .mc:empty[data-mc$="cal"] { min-height: 130px; }
+.mc-loading .mc-tile:not(:has(.mc-frame)) .mc-v { color: transparent; background: #efeeea; border-radius: 8px; width: 6rem; max-width: 100%; user-select: none; }
+.editorial #content .mc .mc-none { min-height: 3rem; display: flex; align-items: center; padding: 0 .9rem; border: 1px dashed #ccc; border-radius: 8px; }
+/* /science: the two folding@home figures while /api/science loads (js/science.js) */
+.mc-tile .mc-v.mc-wait { color: transparent; background: #efeeea; border-radius: 8px; width: 6rem; max-width: 100%; user-select: none; }

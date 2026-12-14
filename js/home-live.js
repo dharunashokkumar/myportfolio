@@ -1,11 +1,17 @@
 // the "numbers, live" tile on the home page. reads /api/stats (the same pages function behind
 // /stats, cached at the edge for 15 minutes) and swaps the written numbers for live ones.
-// without javascript, or if the call fails, the numbers written in the html stay.
+// while it loads, the four numbers show as plain placeholder blocks (css/bento.css, .is-loading).
+// without javascript, or if the call fails or takes over 8 seconds, the numbers written in the html stay.
 // output goes in with textContent only.
 (function () {
   var box = document.querySelector('[data-home-live]');
   if (!box || !window.fetch) return;
   function q(sel) { return box.querySelector(sel); }
+  box.classList.add('is-loading');
+  box.setAttribute('aria-busy', 'true');
+  function done() { box.classList.remove('is-loading'); box.removeAttribute('aria-busy'); }
+  var ctl = window.AbortController ? new AbortController() : null;
+  var limit = setTimeout(function () { if (ctl) ctl.abort(); done(); }, 8000);
   function put(name, value, label) {
     var v = q('[data-live="' + name + '"]');
     var l = q('[data-live-label="' + name + '"]');
@@ -18,9 +24,11 @@
     if (n >= 1e4) return Math.round(n / 1e3) + 'k';
     return Number(n).toLocaleString('en-GB');
   }
-  fetch('/api/stats', { headers: { accept: 'application/json' } })
+  fetch('/api/stats', { headers: { accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
     .then(function (r) { return r.json(); })
     .then(function (d) {
+      clearTimeout(limit);
+      done();
       var h = d.homelab, a = d.api, g = d.github, any = false;
       if (h && h.ok) {
         if (h.guests_total) { put('guests', h.guests_up + '/' + h.guests_total, 'containers and vms running at home'); any = true; }
@@ -36,5 +44,5 @@
       var dot = q('[data-live-dot]'); if (dot) dot.className = 'live-dot';
       var when = q('[data-live-when]'); if (when) when.textContent = 'live, from /api/stats';
     })
-    .catch(function () {});
+    .catch(function () { clearTimeout(limit); done(); });
 })();

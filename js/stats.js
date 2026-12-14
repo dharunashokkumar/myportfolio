@@ -1,10 +1,35 @@
 // /stats (and the status line on /homelab): reads /api/stats, a pages function that asks
 // my grafana and github for a few fixed numbers, and draws them with marker-chart.js.
-// without javascript, or if the call fails, the text written in the html stays.
+// without javascript, the text written in the html stays. while the numbers load, the tiles
+// and charts show plain placeholder blocks (css/marker-chart.css, .mc-loading); if the call
+// fails or takes longer than 12 seconds, each empty chart says so instead of staying blank.
 // output goes in with textContent only.
 (function () {
   if (!window.fetch) return;
   var MC = window.MarkerChart;
+  var root = document.documentElement;
+  var busy = document.querySelector('[data-stats]') || document.body;
+  root.classList.add('mc-loading');
+  busy.setAttribute('aria-busy', 'true');
+  var finished = false;
+  // after the answer (or the lack of one): any tile or chart still empty gets a line instead of a blank
+  function finish(failed) {
+    if (finished) return;
+    finished = true;
+    root.classList.remove('mc-loading');
+    busy.removeAttribute('aria-busy');
+    Array.prototype.forEach.call(document.querySelectorAll('.mc'), function (box) {
+      if (box.firstChild) return;
+      var p = document.createElement('p');
+      p.className = 'mc-none';
+      p.textContent = failed ? 'this chart didn’t load. reload the page to try again.' : 'no numbers for this chart right now.';
+      box.appendChild(p);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.mc-tile'), function (t) {
+      var v = t.querySelector('.mc-v');
+      if (v && !t.querySelector('.mc-frame') && v.textContent === '…') { v.textContent = '–'; v.title = 'not loaded'; }
+    });
+  }
   var $ = function (sel) { return document.querySelector(sel); };
   function num(n) { return Number(n).toLocaleString('en-GB'); }
   function set(sel, str) { var e = $(sel); if (e) e.textContent = str; }
@@ -40,6 +65,10 @@
     var e = document.querySelector('[data-off="' + section + '"]');
     if (e) { e.hidden = false; e.textContent = why; }
   }
+  // a part that failed this time comes back as its last good copy, marked stale
+  function stale(section, part, what) {
+    if (part.stale && part.at) off(section, what + ' didn’t answer this time, so these are the numbers from ' + ago(part.at) + '.');
+  }
 
   var KIND = { person: 'people', 'ai-assistant': 'ai assistants', program: 'programs and scripts', crawlers: 'search crawlers',
     'search-crawler': 'search crawlers', 'ai-crawler': 'ai crawlers', bot: 'other bots', unknown: 'couldn’t tell' };
@@ -53,6 +82,7 @@
       off('homelab', 'the home server’s numbers aren’t reachable right now, so these charts are blank. that usually means it’s a power cut at home.');
       return;
     }
+    stale('homelab', h, 'the home server');
     if (status && h.uptime_s != null) {
       status.textContent = 'up for ' + days(h.uptime_s) + (h.guests_total ? ', with ' + h.guests_up + ' of ' + h.guests_total + ' containers and vms running' : '') + '. ';
       if (chart('cpu')) {
@@ -76,6 +106,7 @@
 
   function api(a) {
     if (!a.ok) { off('api', 'india api’s numbers live on the home server, which isn’t answering right now.'); return; }
+    stale('api', a, 'india api');
     tile('api-life', short(a.lifetime), 'peach');
     tile('api-countries', String(a.countries_count), 'blue');
     tile('api-states', String(a.states_count), 'green');
@@ -94,6 +125,7 @@
 
   function github(g) {
     if (!g.ok) { off('github', 'github didn’t answer this time. it will on the next try.'); return; }
+    stale('github', g, 'github');
     var c = g.calendar;
     if (c) {
       tile('gh-total', num(c.total), 'green');
@@ -117,17 +149,30 @@
       { colour: 'grey', seed: 'recent', span: 30, label: 'when my repositories were last pushed' });
   }
 
-  fetch('/api/stats', { headers: { accept: 'application/json' } })
+  var ctl = window.AbortController ? new AbortController() : null;
+  var limit = setTimeout(function () {
+    if (ctl) ctl.abort();
+    set('[data-stats-fetched]', 'the numbers took too long this time. reload to try again.');
+    finish(true);
+  }, 12000);
+  fetch('/api/stats', { headers: { accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
     .then(function (r) { return r.json(); })
     .then(function (data) {
+      clearTimeout(limit);
+      if (finished) return;
       if (data.homelab) lab(data.homelab);
-      if (!MC) return;
-      if (data.api) api(data.api);
-      if (data.github) github(data.github);
-      if (data.fetched) set('[data-stats-fetched]', 'drawn from numbers fetched ' + ago(data.fetched) + '.');
-      var page = $('[data-stats]'); if (page) page.setAttribute('data-live', '');
+      if (MC) {
+        if (data.api) api(data.api);
+        if (data.github) github(data.github);
+        if (data.fetched) set('[data-stats-fetched]', 'drawn from numbers fetched ' + ago(data.fetched) + '.');
+        var page = $('[data-stats]'); if (page) page.setAttribute('data-live', '');
+      }
+      finish(false);
     })
     .catch(function () {
+      clearTimeout(limit);
+      if (finished) return;
       set('[data-stats-fetched]', 'the numbers didn’t load this time. reload to try again.');
+      finish(true);
     });
 })();

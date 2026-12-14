@@ -1,6 +1,8 @@
 // /science: fills the live folding@home rows from /api/science (a pages function
 // that reads f@h's public donor stats). Without javascript, or if the call fails,
-// the static text written in the html stays. Output goes in with textContent only.
+// the static text written in the html stays. While it loads, the two live figures show as
+// plain placeholder blocks (css/marker-chart.css, .mc-wait); after 10 seconds without an
+// answer they give up and say so. Output goes in with textContent only.
 (function () {
   var box = document.querySelector('[data-sci]');
   if (!box || !window.fetch) return;
@@ -32,15 +34,34 @@
   }
 
   frames();
-  fetch('/api/science', { headers: { accept: 'application/json' } })
+  var waiting = ['score', 'wus'].map(function (k) { return box.querySelector('[data-sci-' + k + ']'); }).filter(Boolean);
+  waiting.forEach(function (v) { v.classList.add('mc-wait'); });
+  box.setAttribute('aria-busy', 'true');
+  var over = false;
+  function done() {
+    over = true;
+    waiting.forEach(function (v) { v.classList.remove('mc-wait'); if (v.textContent === '…') v.textContent = '–'; });
+    box.removeAttribute('aria-busy');
+    frames();
+  }
+  var ctl = window.AbortController ? new AbortController() : null;
+  var limit = setTimeout(function () {
+    if (ctl) ctl.abort();
+    set('status', 'folding@home’s stats took too long this time. reload to try again.');
+    done();
+  }, 10000);
+  fetch('/api/science', { headers: { accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
     .then(function (r) { return r.json(); })
     .then(function (data) {
+      clearTimeout(limit);
+      if (over) return;
+      over = true;
       if (data.status === 'not-yet') {
         set('status', 'folding, but the first work unit hasn’t been credited yet. folding@home publishes stats every few hours.');
-        set('score', '0'); set('wus', '0'); frames();
+        set('score', '0'); set('wus', '0'); done();
         return;
       }
-      if (data.status !== 'ok' || !data.fah) return;
+      if (data.status !== 'ok' || !data.fah) { done(); return; }
       var f = data.fah, when = f.last ? ago(f.last) : null;
       var recent = f.last && (Date.now() - Date.parse(f.last)) < 2 * 86400 * 1000;
       set('status', when
@@ -54,11 +75,13 @@
         var a = box.querySelector('[data-sci-link]');
         if (a) a.href = 'https://stats.foldingathome.org/donor/id/' + encodeURIComponent(f.id);
       }
-      frames();
+      done();
       if (data.fetched) set('fetched', 'numbers from folding@home, checked ' + (ago(data.fetched) || 'just now') + '.');
     })
     .catch(function () {
+      clearTimeout(limit);
+      if (over && !box.hasAttribute('aria-busy')) return;
       set('status', 'folding@home’s stats didn’t load this time. reload to try again.');
-      set('score', '–'); set('wus', '–'); frames();
+      set('score', '–'); set('wus', '–'); done();
     });
 })();
