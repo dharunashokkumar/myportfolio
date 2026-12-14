@@ -102,8 +102,6 @@ html[data-theme="dark"] body #container :is(img.sketch, img.sk, img.card-sketch,
 }
 
 /* ---------- the toggle ---------- */
-html[data-theme="dark"] body #container .theme-toggle { background: var(--tile); color: var(--head); }
-html[data-theme="dark"] body #container .theme-toggle:hover { background: var(--hover); }
 
 }
 
@@ -128,4 +126,12 @@ html body #container #header .theme-toggle .tt-label { font-size: .85rem; }
   html[data-theme="dark"] body #container #content .b-hero .btn-ghost { background: var(--t-dark); color: #1b1a18; }
   html[data-theme="dark"] body #container #content .b-hero .btn-ghost svg { fill: #1b1a18; }
   html[data-theme="dark"] body #container #content .b-hero .btn-ghost:hover { background: #d9d5cd; }
+}
+
+/* dark: toggle and the small white boxes inside tiles (placed after the light toggle rules so they win) */
+@media screen {
+  html[data-theme="dark"] body #container #header .theme-toggle { background: var(--tile); color: var(--head); border-color: var(--edge); }
+  html[data-theme="dark"] body #container #header .theme-toggle:hover { background: var(--hover); }
+  html[data-theme="dark"] body #container #content .labs-feats li { background: rgba(255,255,255,.07); color: var(--ink); }
+  html[data-theme="dark"] body #container #content :is(.small-note, .routes p) { color: var(--ink); }
 }
