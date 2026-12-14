@@ -84,7 +84,7 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/bento.css?v=2">
+    <link rel="stylesheet" href="css/bento.css?v=3">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -122,11 +122,11 @@
           <section class="tile">
 <h2>how it's built</h2>
         <p>hand-written html, css and a little javascript. no framework, no build step, no bundler, no package manager, no dependencies. the repository is the website: what's in the folder is what deploys, through cloudflare pages. view source; it's meant to be read.</p>
-        <p>the stylesheets are six small files linked in order, never <code>@import</code>ed, because <code>@import</code> hides each file from the browser until its parent has loaded. the server also sends them as early hints, so the browser starts fetching before the html arrives.</p>
+        <p>the stylesheets are six small files linked in order, plus one that lays every page out as tiles, never <code>@import</code>ed, because <code>@import</code> hides each file from the browser until its parent has loaded. the server also sends them as early hints, so the browser starts fetching before the html arrives.</p>
           </section>
           <section class="tile t-blue">
 <h2>type and colour</h2>
-        <p>everything is set in merriweather, by sorkin type, self-hosted: two cuts, latin and latin-ext, roman and italic. everything is lowercase. the palette is greys. there are exactly two accent colours, <span class="highlight">a highlighter yellow</span> for things worth marking and a gold that marks a featured post. the one exception is the drawings: the marker sketches at the top of pages and the small icons on the home page use six pastels, kept to the pictures and never the text. there is one shadow on the whole site, and almost no animation.</p>
+        <p>everything is set in merriweather, by sorkin type, self-hosted: two cuts, latin and latin-ext, roman and italic. everything is lowercase. the palette is greys: every page sits in white tiles on a warm grey ground, and a few tiles take the lightest of the marker pastels. there are exactly two accent colours, <span class="highlight">a highlighter yellow</span> for things worth marking and a gold that marks a featured post. the one exception is the drawings: the marker sketches at the top of pages and the small icons on the home page use six pastels, kept to the pictures and never the text. there is one shadow on the whole site, and almost no animation.</p>
           </section>
           <section class="tile wide">
 <h2>what a page weighs</h2>
@@ -134,11 +134,11 @@
         <table class="plain">
           <thead><tr><th scope="col">page</th><th scope="col" class="num">html</th><th scope="col" class="num">css</th><th scope="col" class="num">js</th><th scope="col" class="num">with font</th></tr></thead>
           <tbody>
-            <tr><th scope="row">home</th><td class="num">6.9 kb</td><td class="num">15.4 kb</td><td class="num">3.6 kb</td><td class="num">121.2 kb</td></tr>
-            <tr><th scope="row">d's labs</th><td class="num">5.0 kb</td><td class="num">15.4 kb</td><td class="num">3.2 kb</td><td class="num">118.9 kb</td></tr>
-            <tr><th scope="row">an explainer</th><td class="num">4.8 kb</td><td class="num">16.1 kb</td><td class="num">2.5 kb</td><td class="num">118.6 kb</td></tr>
-            <tr><th scope="row">a reflection</th><td class="num">2.4 kb</td><td class="num">15.4 kb</td><td class="num">2.5 kb</td><td class="num">115.6 kb</td></tr>
-            <tr><th scope="row">now</th><td class="num">2.3 kb</td><td class="num">15.4 kb</td><td class="num">2.5 kb</td><td class="num">115.5 kb</td></tr>
+            <tr><th scope="row">home</th><td class="num">8.2 kb</td><td class="num">20.9 kb</td><td class="num">4.8 kb</td><td class="num">129.2 kb</td></tr>
+            <tr><th scope="row">d's labs</th><td class="num">5.3 kb</td><td class="num">20.9 kb</td><td class="num">3.5 kb</td><td class="num">125.0 kb</td></tr>
+            <tr><th scope="row">an explainer</th><td class="num">5.0 kb</td><td class="num">21.6 kb</td><td class="num">2.8 kb</td><td class="num">124.7 kb</td></tr>
+            <tr><th scope="row">a reflection</th><td class="num">2.7 kb</td><td class="num">20.9 kb</td><td class="num">2.8 kb</td><td class="num">121.8 kb</td></tr>
+            <tr><th scope="row">now</th><td class="num">2.7 kb</td><td class="num">20.9 kb</td><td class="num">2.8 kb</td><td class="num">121.7 kb</td></tr>
           </tbody>
         </table>
         <p class="small-note">the font is 95.3 kb and is the heaviest thing on a first visit. lighthouse scores aren't recorded yet; when i run them on a throttled phone profile, they go here.</p>

@@ -13,6 +13,14 @@
   </author>
 
   <entry>
+    <title>site: redrew the whole site as tiles: every page, with new drawings for the projects and the indexes.</title>
+    <link href="https://dharun.dev/colophon" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-14-36</id>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <summary>redrew the whole site as tiles: every page, with new drawings for the projects and the indexes.</summary>
+  </entry>
+
+  <entry>
     <title>site: a new one-page resume pdf, and new selected works on the resume: india api, d's labs, the home server, logsutra.</title>
     <link href="https://dharun.dev/resume" rel="alternate" type="text/html"/>
     <id>https://dharun.dev/changelog#2026-12-14-35</id>
