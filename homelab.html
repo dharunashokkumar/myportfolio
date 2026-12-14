@@ -86,8 +86,8 @@
     </script>
     <link rel="stylesheet" href="css/editorial.css">
     <link rel="stylesheet" href="css/marker-chart.css?v=3">
-    <link rel="stylesheet" href="css/bento.css?v=14">
-    <link rel="stylesheet" href="css/dark.css?v=6">
+    <link rel="stylesheet" href="css/bento.css?v=19">
+    <link rel="stylesheet" href="css/dark.css?v=9">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -123,7 +123,7 @@
         </header>
 
         <div class="b-grid">
-          <section class="tile">
+          <section class="tile wide">
 <h2 id="status">status</h2>
         <p class="status-line" data-lab-status>this line fills in from the server's own grafana when javascript is on. the incidents below are the honest record either way.</p>
           </section>
@@ -243,5 +243,6 @@
     <script src="js/stats.js?v=3" defer></script>
     <script src="js/shell.js" defer></script>
     <script src="js/theme.js?v=1" defer></script>
+    <script src="js/pack.js?v=1" defer></script>
   </body>
 </html>
