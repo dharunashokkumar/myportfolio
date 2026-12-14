@@ -34,8 +34,8 @@ html[data-theme="dark"] {
 /* ---------- text ---------- */
 html[data-theme="dark"] body,
 html[data-theme="dark"] body #container { background: var(--bg); color: var(--ink); }
-html[data-theme="dark"] body #container :is(p, li, dd, dt, td, th, blockquote, label, summary, figcaption, span, em, strong, b, small, time, div, section, article, header, figure, cite, pre, code, kbd) { color: inherit; }
-html[data-theme="dark"] body #container #content :is(p, li, dd, dt, td, th, blockquote, label, summary, figcaption, span, em, small, div, .lede, .tagline, .excerpt) { color: inherit; }
+html[data-theme="dark"] body #container :is(ul, ol, p, li, dd, dt, td, th, blockquote, label, summary, figcaption, span, em, strong, b, small, time, div, section, article, header, figure, cite, pre, code, kbd) { color: inherit; }
+html[data-theme="dark"] body #container #content :is(ul, ol, p, li, dd, dt, td, th, blockquote, label, summary, figcaption, span, em, small, div, .lede, .tagline, .excerpt) { color: inherit; }
 html[data-theme="dark"] body #container :is(h1, h2, h3, h4, h5, h6, strong, b, .title, .big) { color: var(--head); }
 html[data-theme="dark"] body #container #content :is(h1, h2, h3, h4, h5, h6, strong, b, .title, .big) { color: var(--head); }
 html[data-theme="dark"] body #container :is(.kick, .date, .tags, .inline-meta, .page-meta, .meta, .area, .cite-as, .figcaption, .site-foot, .go, .reflect-arrow, .note-kind, .mc-note, .proof, .excerpt + .tags, time) { color: var(--muted); }
