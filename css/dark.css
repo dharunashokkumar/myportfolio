@@ -135,3 +135,8 @@ html body #container #header .theme-toggle .tt-label { font-size: .85rem; }
   html[data-theme="dark"] body #container #content .labs-feats li { background: rgba(255,255,255,.07); color: var(--ink); }
   html[data-theme="dark"] body #container #content :is(.small-note, .routes p) { color: var(--ink); }
 }
+@media screen {
+  html[data-theme="dark"] body #container #content .mc-tiles li.mc-tile:not(:has(.mc-frame)) { border-color: var(--edge); }
+  html[data-theme="dark"] body #container #content .mc-tile .mc-l { color: var(--muted); }
+  html[data-theme="dark"] body #container #content .mc-tile .mc-v { color: var(--head); }
+}
