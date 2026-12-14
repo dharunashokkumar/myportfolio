@@ -1,28 +1,31 @@
 projects
 ========
 
-what i've built. most link to the source.
+backend and infrastructure i've built, strongest first. most link to
+the source.
 
 d's labs      browser lab environments from a server at home. fastapi,
               react, docker. /projects/ds-labs
 india api     free apis for indian data, from one go service. go,
               sqlite, mcp. /projects/india-api
+logsutra      log pre-processing gateway between the shippers and
+              loki. rust, postgres. team of three. /projects/logsutra
+clearing      open clearing engine: clearing and settlement in rust.
+              /projects/open-clearing-engine
+vmmanager     gtk4 desktop app for qemu/kvm and incus, in c.
+              /projects/vmmanager
+alt-data      a point-in-time alt-data platform for indian equities.
+              /projects/alt-data-platform-india
 termcall      terminal chat rooms and video calls drawn in characters.
               go, webrtc. /projects/termcall
 dropbin       upload a file, get a four-digit pin. one worker, one
               bucket. /projects/dropbin
-clearing      open clearing engine: clearing and settlement in rust.
-              /projects/open-clearing-engine
-indie market  indian-market scanner and backtester with every charge.
-              python. /projects/indie-market-analyst
-alt-data      a point-in-time alt-data platform for indian equities.
-              /projects/alt-data-platform-india
-vmmanager     gtk4 desktop app for qemu/kvm and incus, in c.
-              /projects/vmmanager
-aisoul        a local-first personal ai harness for android, in kotlin.
-              /projects/aisoul
 rler          a reinforcement-learning paper trader for nse, in rust.
               /projects/rler
+indie market  indian-market scanner and backtester with every charge.
+              python. /projects/indie-market-analyst
+aisoul        a local-first personal ai harness for android, in kotlin.
+              /projects/aisoul
 cs archive    an open-source cs knowledge hub, 20+ categories.
               /projects/cs-archive
 

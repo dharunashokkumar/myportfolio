@@ -13,6 +13,22 @@
   </author>
 
   <entry>
+    <title>site: a new one-page resume pdf, and new selected works on the resume: india api, d's labs, the home server, logsutra.</title>
+    <link href="https://dharun.dev/resume" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-14-35</id>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <summary>a new one-page resume pdf, and new selected works on the resume: india api, d's labs, the home server, logsutra.</summary>
+    <category term="site"/>
+  </entry>
+  <entry>
+    <title>projects: wrote up logsutra: a log pre-processing gateway in rust, built by a team of three.</title>
+    <link href="https://dharun.dev/projects/logsutra" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-14-34</id>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <summary>wrote up logsutra: a log pre-processing gateway in rust, built by a team of three.</summary>
+    <category term="projects"/>
+  </entry>
+  <entry>
     <title>site: rewrote the skills on the resume as backend, infra and ops.</title>
     <link href="https://dharun.dev/resume" rel="alternate" type="text/html"/>
     <id>https://dharun.dev/changelog#2026-12-14-33</id>

@@ -1,5 +1,5 @@
 {
- "whoami": "dharun ashokkumar builds systems software in rust, go and c, and runs d's labs: browser lab environments served from a server at home.",
+ "whoami": "dharun ashokkumar builds backend and infrastructure software in rust, go and c, and runs d's labs: browser lab environments served from a server at home.",
  "uptime": "no live status yet. the machine, and every incident, is at /homelab.",
  "pages": [
   {
@@ -14,7 +14,7 @@
   },
   {
    "name": "projects",
-   "title": "what i've built",
+   "title": "backend and infrastructure i've built",
    "path": "/projects",
    "txt": "/txt/projects.txt"
   },
@@ -113,6 +113,15 @@
    "aliases": [
     "projects/india-api",
     "api"
+   ]
+  },
+  {
+   "name": "logsutra",
+   "title": "a log pre-processing gateway in rust",
+   "path": "/projects/logsutra",
+   "section": "projects",
+   "aliases": [
+    "projects/logsutra"
    ]
   },
   {

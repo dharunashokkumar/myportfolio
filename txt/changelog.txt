@@ -1,6 +1,11 @@
 changelog · dharun.dev
 ======================
 
+2026-12-14  site        a new one-page resume pdf, and new selected
+                         works on the resume: india api, d's labs, the
+                         home server, logsutra.
+2026-12-14  projects    wrote up logsutra: a log pre-processing gateway
+                         in rust, built by a team of three.
 2026-12-14  site        rewrote the skills on the resume as backend,
                          infra and ops.
 2026-12-01  homelab     redrew the home server video as hand-drawn

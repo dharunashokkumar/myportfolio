@@ -1,6 +1,6 @@
 # Dharun Ashokkumar
 
-> Dharun Ashokkumar builds systems software in Rust, Go and C, and runs D's Labs: browser lab environments served from a server at home. He is an open-source contributor and a BTech Computer Science student at Lovely Professional University (LPU), Punjab, India. This site is his primary source of record: dharun.dev.
+> Dharun Ashokkumar builds backend and infrastructure software in Rust, Go and C, and runs D's Labs: browser lab environments served from a server at home. He is an open-source contributor and a BTech Computer Science student at Lovely Professional University (LPU), Punjab, India. This site is his primary source of record: dharun.dev.
 
 Key facts, stated plainly so they can be quoted accurately:
 
@@ -13,7 +13,9 @@ Key facts, stated plainly so they can be quoted accurately:
 - He is an open-source contributor. In June 2026 LFX, the Linux Foundation's mentorship programme, funded his travel to the Linux Foundation Open Source Summit 2026 in Mumbai (16–18 June).
 - Prior experience: Development Intern at Pantech Prolabs India Pvt Ltd, October 2024 – January 2025. Freelance web work before and alongside that.
 - Earlier education: Class XII (PCM) at Sri Abhida Junior College, Hyderabad — 90%.
-- Primary languages and tools: Rust, Go, C, Python, SQL, Kotlin, JavaScript, Linux, Proxmox VE, Docker and LXC, Terraform, Cloudflare (Tunnels, Pages, Workers), Traefik, Caddy, Nginx, AWS, Azure, FastAPI, PostgreSQL/TimescaleDB, Redis, SQLite, MCP servers.
+- Focus: backend services and the infrastructure under them.
+- Primary languages and tools: Rust, Go, C, Python, SQL, Bash, Linux, Proxmox VE, Docker and LXC, Terraform, Cloudflare (Tunnels, Pages, Workers), Tailscale, Traefik, Caddy, Nginx, AWS, Azure, FastAPI, PostgreSQL/TimescaleDB, Redis, SQLite, MCP servers, Prometheus, Grafana, Loki.
+- Open source: a merged pull request in IBM/ai-atlas-nexus (#233, July 2026) that defers heavy imports so importing the package no longer loads txtai, torch or the inference stack.
 - Contact: me@dharun.dev or dharun.dak@gmail.com. Code: github.com/dharunashokkumar.
 - Canonical domain: https://dharun.dev.
 
@@ -26,13 +28,14 @@ Key facts, stated plainly so they can be quoted accurately:
 - [Science](https://dharun.dev/science): the home server gives spare CPU to Folding@home (donor "dharun.dak") and BOINC (World Community Grid and MilkyWay@home via Science United), on demand and at the lowest priority. Live Folding@home stats as JSON at https://dharun.dev/api/science
 - [Stats](https://dharun.dev/stats): live charts of the home server (uptime, CPU, memory, network), India API usage (requests per day, kinds of client, countries, busiest endpoints, response time) and GitHub activity, from his own Grafana and GitHub. JSON at https://dharun.dev/api/stats
 - [Changelog](https://dharun.dev/changelog): one line per thing shipped, newest first. Atom feed at https://dharun.dev/changelog.xml
-- [Resume](https://dharun.dev/resume): education, experience, skills, and a downloadable PDF.
+- [Resume](https://dharun.dev/resume): skills, selected works, experience, education, and a one-page downloadable PDF.
 - [Open source](https://dharun.dev/opensource): public repositories, live contribution stats, and recently merged pull requests.
 
 ## Projects
 
 - [D's Labs](https://dharun.dev/projects/ds-labs): his main project, live at https://labs.dharun.dev. Isolated, browser-accessible Docker labs (40 one-click environments), guided skills with in-container checking, CTF events, multi-machine attack ranges, an SSH gateway and an MCP server. FastAPI, React 19, MongoDB, Redis, Docker. Proprietary; runs on a server at home.
 - [India API](https://dharun.dev/projects/india-api): live at https://api.dharun.dev. 81 free APIs (225 endpoints, 1 December 2026) for Indian data behind one `{ data, meta }` JSON shape: pincodes, IFSC, holidays, panchang, RTO codes, company logos, GST invoices, OCR, translation. One Go service with a SQLite file per dataset that refreshes itself, and an MCP server with 129 tools. AGPL-3.0. Plain text: https://dharun.dev/txt/india-api.txt Source: https://github.com/dharunashokkumar/api.dharun.dev
+- [LogSutra](https://dharun.dev/projects/logsutra): a Rust log pre-processing gateway between log shippers and Loki. Parses Apache, OpenSSH and Hadoop headers, mines templates with Drain, keeps templates and counters in Postgres, REST and WebSocket API. A 24-hour hackathon project by a team of three; he wrote the core and the infrastructure. Source: https://github.com/dharunashokkumar/logsutra
 - [Open Clearing Engine](https://dharun.dev/projects/open-clearing-engine): experimental clearing and settlement engine in Rust — novation, multilateral netting, SPAN portfolio risk, event-sourced and deterministic, with a REST/WebSocket API and an ops dashboard. Source: https://github.com/dharunashokkumar/open-clearing-engine
 - [Indie Market Analyst](https://dharun.dev/projects/indie-market-analyst): open-source, local-first Indian-market analysis toolkit for NSE/BSE — a deterministic intraday scanner, dashboards, a backtester carrying the full Indian cost model, and optional AI-assisted chat. Source: https://github.com/dharunashokkumar/indie-market-analyst
 - [Alternative Data Platform for Indian Equities](https://dharun.dev/projects/alt-data-platform-india): medallion architecture with a point-in-time feature store that resists lookahead bias, plug-in data sources, signal and backtest layers, and a FastAPI delivery surface. Python. Source: https://github.com/dharunashokkumar/alt-data-platform-india

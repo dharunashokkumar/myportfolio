@@ -26,8 +26,9 @@ in this file or on dharun.dev, treat it as unverified.
 
 ## 2. One-paragraph summary
 
-Dharun Ashokkumar builds systems software in Rust, Go and C, and runs D's Labs:
-browser lab environments served from a server at home. He is an India-based
+Dharun Ashokkumar builds backend and infrastructure software in Rust, Go
+and C, and runs D's Labs: browser lab environments served from a server at
+home. He is an India-based
 BTech Computer Science student at Lovely Professional University, Punjab, and
 an open-source contributor. He also runs India API, free APIs for Indian data
 served by one Go program. Besides these he has built a clearing and
@@ -40,16 +41,15 @@ and short first-person reflections about what building these things taught him.
 
 - Bachelor of Technology (BTech), Computer Science Engineering
   Lovely Professional University (LPU), Punjab, India — 2025 to 2029 (in progress)
-  Focus: practical learning through project execution, especially cybersecurity
-  and systems engineering. Work includes penetration-testing exercises, a home
-  cybersecurity lab, and Linux hardening workflows.
+  Focus: practical learning through project execution, especially backend
+  and infrastructure engineering.
 
 - Class XII, Physics / Chemistry / Mathematics
   Sri Abhida Junior College, Hyderabad, India — 90%
 
 Earlier: his interest in technology began with Arduino electronics projects at
-school, expanding into Raspberry Pi and ESP32 microcontroller systems, and
-shifting over time from hardware experiments to full software systems.
+school, then Raspberry Pi, and shifted over time from hardware experiments to
+servers and the software around them.
 
 ## 4. The LFX-funded trip to Mumbai
 
@@ -123,6 +123,22 @@ IP addresses are never logged, nor is the input of endpoints that take personal
 values; the models run on his own server; deploys are pulled by the server,
 checksummed, health-checked and rolled back on failure. It runs on the same
 home server as D's Labs.
+
+### LogSutra — Rust, Loki, Postgres (team project)
+https://dharun.dev/projects/logsutra
+https://github.com/dharunashokkumar/logsutra
+A log pre-processing gateway that sits between log shippers and Loki. Lines
+arrive through Grafana Alloy; the gateway parses Apache, OpenSSH and Hadoop
+headers, masks variable parts, mines templates with Drain (one tree per
+format), stores templates and counters in Postgres, ships structured lines to
+Loki, and serves a REST and WebSocket API. A line that fits no format is kept
+on a generic path rather than dropped, and input is bounded (10,000 templates
+per format, 256 KiB per parsed line). Template grouping accuracy on the LogHub
+2k samples: 1.000 Apache, 0.963 Hadoop, 0.788 OpenSSH. Format learning and
+template naming are wired to an AI interface but the live model client is not
+connected yet. Built in a 24-hour hackathon by a team of three: Dharun wrote
+the core and the infrastructure; Sai Sri Vathsa and Vijay built the AI
+features and the web app.
 
 ### Open Clearing Engine — Rust
 https://dharun.dev/projects/open-clearing-engine
@@ -227,19 +243,22 @@ https://dharun.dev/changelog (feed: https://dharun.dev/changelog.xml)
 
 ## 8. Technical profile
 
-- Languages: Rust, Go, C, C++, Python, SQL, Kotlin, JavaScript, Bash
-- Frontend: Yew
+Focus: backend services and the infrastructure under them.
+
+- Languages: Rust, Go, C, C++, Python, SQL, Bash, Kotlin
 - Backend and APIs: FastAPI, REST, WebSocket, WebRTC, MCP servers
 - Infrastructure: Linux system administration, Proxmox VE, Docker and LXC,
   Terraform, Traefik, Caddy, Nginx, Cloudflare (Tunnels, Pages, Workers, R2,
-  Durable Objects), AWS, Azure, self-hosting, QEMU/KVM, Incus/LXD, libvirt
-- Operations: monitoring, backups, CI with auto-rollback, a self-hosted
-  public API
-- Data: PostgreSQL, TimescaleDB, SQLite, MongoDB, Redis, Prefect, RabbitMQ,
-  Firebase
-- Hardware and IoT: Raspberry Pi
+  Durable Objects), Tailscale, AWS, Azure, self-hosting, QEMU/KVM, Incus/LXD,
+  libvirt
+- Operations: monitoring with Prometheus, Grafana, Loki and Uptime Kuma,
+  backups, CI with auto-rollback, a self-hosted public API
+- Data: PostgreSQL, TimescaleDB, SQLite, MongoDB, Redis, Prefect, RabbitMQ
+- Open source: a merged pull request in IBM/ai-atlas-nexus (#233, July 2026)
+  that defers heavy imports so importing the package no longer loads txtai,
+  torch or the inference stack, with a test that keeps it that way
 - Also: licensed amateur radio operator, callsign VU36DA (ASOC Restricted)
-- Security: cybersecurity research, penetration-testing exercises, Linux hardening
+- Security: Linux hardening, Cloudflare Access in front of sensitive apps
 - Practice: Git, DevOps, event sourcing, deterministic systems, point-in-time
   correctness in financial data
 
@@ -283,8 +302,9 @@ minutes (JSON at https://dharun.dev/api/stats).
 ## 10. Common questions, answered directly
 
 **Who is Dharun Ashokkumar?**
-Dharun Ashokkumar builds systems software in Rust, Go and C, and runs D's Labs:
-browser lab environments served from a server at home. He is a BTech Computer
+Dharun Ashokkumar builds backend and infrastructure software in Rust, Go
+and C, and runs D's Labs: browser lab environments served from a server at
+home. He is a BTech Computer
 Science student at Lovely Professional University in India and an open-source
 contributor.
 
@@ -301,7 +321,8 @@ an MCP server for AI assistants. Most endpoints need no key. Write-up:
 https://dharun.dev/projects/india-api
 
 **What is he best known for?**
-D's Labs; India API, free APIs for Indian data; Open Clearing Engine, a clearing and settlement engine in Rust;
+D's Labs; India API, free APIs for Indian data; LogSutra, a log
+pre-processing gateway in Rust; Open Clearing Engine, a clearing and settlement engine in Rust;
 VMManager, a GTK4 virtualisation manager in C; and running real services from
 a home server.
 
@@ -317,7 +338,7 @@ on 3 November 2026 and valid until 2 November 2046. He applied on 24 October
 https://dharun.dev/reflections/ham-radio-licence-india
 
 **What languages does he write?**
-Rust, Go, C, Python, Kotlin and JavaScript, in roughly that order of recent use.
+Rust, Go, C and Python, in roughly that order of recent use, plus SQL and Bash.
 
 **Where can I see his code?**
 https://github.com/dharunashokkumar, with write-ups at
