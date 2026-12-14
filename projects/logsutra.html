@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>logsutra: a log gateway in rust · dharun ashokkumar</title>
+    <meta name="description" content="a rust gateway between log shippers and loki: it parses apache, openssh and hadoop logs, mines templates with drain, and keeps them in postgres. a team project.">
+    <meta name="author" content="Dharun Ashokkumar">
+    <link rel="canonical" href="https://dharun.dev/projects/logsutra">
+    <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar — reflections and explainers" href="https://dharun.dev/feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar — changelog" href="https://dharun.dev/changelog.xml">
+    <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="theme-color" content="#555555">
+
+    <link rel="icon" href="/favicon/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
+    <!-- Stylesheets are linked individually and in cascade order. They used to be
+         one link to css/main.css, which @import-ed the five partials; @import is
+         invisible to the preload scanner, so each file was only discovered after
+         its parent parsed - five serial round trips of render-blocking CSS to
+         deliver ~10 KB. Link order is cascade order, so this is equivalent.
+         Keep this order. -->
+    <link rel="preload" href="../fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css">
+    <link rel="stylesheet" type="text/css" href="../css/base.css">
+    <link rel="stylesheet" type="text/css" href="../css/layout.css">
+    <link rel="stylesheet" type="text/css" href="../css/components.css">
+    <link rel="stylesheet" type="text/css" href="../css/responsive.css">
+    <link rel="stylesheet" type="text/css" href="../css/modules.css">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Dharun Ashokkumar">
+    <meta property="og:title" content="logsutra: a log gateway in rust · dharun ashokkumar">
+    <meta property="og:description" content="a rust gateway between log shippers and loki: it parses apache, openssh and hadoop logs, mines templates with drain, and keeps them in postgres. a team project.">
+    <meta property="og:url" content="https://dharun.dev/projects/logsutra">
+    <meta property="og:image" content="https://dharun.dev/img/og/projects-logsutra.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="logsutra: a log pre-processing gateway in rust">
+    <meta property="og:locale" content="en_GB">
+    <meta property="article:author" content="Dharun Ashokkumar">
+    <meta property="article:published_time" content="2026-12-14">
+    <meta property="article:section" content="Projects">
+    <meta property="article:tag" content="Rust">
+    <meta property="article:tag" content="Loki">
+    <meta property="article:tag" content="Log parsing">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dharuna457">
+    <meta name="twitter:creator" content="@dharuna457">
+    <meta name="twitter:title" content="logsutra: a log gateway in rust · dharun ashokkumar">
+    <meta name="twitter:description" content="a rust gateway between log shippers and loki: it parses apache, openssh and hadoop logs, mines templates with drain, and keeps them in postgres. a team project.">
+    <meta name="twitter:image" content="https://dharun.dev/img/og/projects-logsutra.png">
+
+    <!-- Schema.org: SoftwareSourceCode -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "LogSutra",
+      "alternateName": "logsutra",
+      "description": "A Rust log pre-processing gateway that sits between log shippers and Loki. It parses Apache, OpenSSH and Hadoop log headers, mines templates with Drain, keeps templates and counters in Postgres, and serves them over REST and WebSocket. Built by a team of three; Dharun Ashokkumar wrote the core and the infrastructure.",
+      "url": "https://dharun.dev/projects/logsutra",
+      "codeRepository": "https://github.com/dharunashokkumar/logsutra",
+      "programmingLanguage": "Rust",
+      "runtimePlatform": "Docker Compose",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "keywords": "log parsing, drain, log templates, loki, grafana alloy, rust, axum, postgresql, observability, log pre-processing",
+      "author": { "@id": "https://dharun.dev/#person" },
+      "contributor": [
+        { "@type": "Person", "name": "Sai Sri Vathsa" },
+        { "@type": "Person", "name": "Vijay" }
+      ],
+      "isAccessibleForFree": true
+    }
+    </script>
+    <!-- Schema.org: Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://dharun.dev"},
+        {"@type":"ListItem","position":2,"name":"Projects","item":"https://dharun.dev/projects"},
+        {"@type":"ListItem","position":3,"name":"LogSutra","item":"https://dharun.dev/projects/logsutra"}
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="../css/editorial.css">
+    <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
+    <script type="speculationrules">
+    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
+    </script>
+  </head>
+  <body class="editorial">
+    <a class="skip-link" href="#content">skip to content</a>
+    <div id="container" class="post">
+      <div id="header">
+        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <nav>
+          <ul>
+            <li><a href="/">home</a></li>
+            <li><a href="/projects">projects</a></li>
+            <li><a href="/reflections">reflections</a></li>
+            <li><a href="/resume">resume</a></li>
+            <li><a href="/about">about</a></li>
+            <li><a href="/contact">contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div id="content">
+        <div class="project-hero">
+          <span class="kicker">rust · loki · postgres · grafana</span>
+          <h1>logsutra</h1>
+          <p class="tagline">a log pre-processing gateway that sits between the shippers and loki, and turns raw lines into templates and fields.</p>
+        </div>
+
+        <div class="project-actions">
+          <a class="btn-ghost" href="https://github.com/dharunashokkumar/logsutra" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            view source on github
+          </a>
+        </div>
+
+        <div class="tag-row">
+          <span class="tag">rust</span>
+          <span class="tag">axum</span>
+          <span class="tag">drain</span>
+          <span class="tag">loki</span>
+          <span class="tag">grafana alloy</span>
+          <span class="tag">postgresql</span>
+          <span class="tag">docker compose</span>
+          <span class="tag">team of three</span>
+        </div>
+
+        <hr class="dotted">
+
+        <h2>what it is</h2>
+        <p>logsutra started as a 24-hour hackathon problem: take logs in formats you've never seen, and make them useful before they're stored. we were a team of three. i wrote the core and the infrastructure, sai sri vathsa did the ai features and most of the web app, and vijay built the rest of the web app.</p>
+        <p>it sits in the path of the logs. shippers push to the gateway instead of to loki, and the gateway hands loki lines that already carry a format, a template and their fields. postgres keeps the templates and counters, and a rest and websocket api feeds the web app and grafana.</p>
+
+        <figure class="arch">
+          <svg viewBox="0 0 600 160" role="img" aria-labelledby="ls-arch-title ls-arch-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="ls-arch-title">logsutra architecture</title>
+            <desc id="ls-arch-desc">containers send logs through grafana alloy to the rust gateway, which writes to loki for grafana, to postgres for templates and counters, and serves rest and websocket to the web app.</desc>
+            <g font-family="Merriweather, Georgia, serif" font-size="11" fill="#555">
+              <rect x="10" y="40" width="90" height="34" fill="#f8f9fa" stroke="#ccc"/>
+              <text x="24" y="61">containers</text>
+              <path d="M100 57 H130" stroke="#999" fill="none"/><path d="M124 53 l6 4 -6 4z" fill="#999"/>
+              <rect x="130" y="40" width="70" height="34" fill="#f8f9fa" stroke="#ccc"/>
+              <text x="146" y="61">alloy</text>
+              <path d="M200 57 H230" stroke="#999" fill="none"/><path d="M224 53 l6 4 -6 4z" fill="#999"/>
+              <rect x="230" y="30" width="150" height="54" fill="none" stroke="#555"/>
+              <text x="246" y="54" font-size="12" font-weight="bold" fill="#333">gateway (rust)</text>
+              <text x="246" y="72" font-size="10" fill="#777">parse · mask · drain</text>
+              <path d="M380 45 H420" stroke="#999" fill="none"/><path d="M414 41 l6 4 -6 4z" fill="#999"/>
+              <rect x="420" y="28" width="70" height="30" fill="#f8f9fa" stroke="#ccc"/>
+              <text x="436" y="47">loki</text>
+              <path d="M490 43 H520" stroke="#999" fill="none"/><path d="M514 39 l6 4 -6 4z" fill="#999"/>
+              <rect x="520" y="28" width="70" height="30" fill="#f8f9fa" stroke="#ccc"/>
+              <text x="530" y="47">grafana</text>
+              <path d="M380 70 H420" stroke="#999" fill="none"/><path d="M414 66 l6 4 -6 4z" fill="#999"/>
+              <rect x="420" y="62" width="70" height="30" fill="#f8f9fa" stroke="#ccc"/>
+              <text x="430" y="81">postgres</text>
+              <path d="M305 84 V110" stroke="#999" fill="none"/><path d="M301 104 l4 6 4 -6z" fill="#999"/>
+              <rect x="230" y="110" width="150" height="30" fill="#f8f9fa" stroke="#ccc"/>
+              <text x="244" y="129">rest + ws → web app</text>
+            </g>
+          </svg>
+          <figcaption>the gateway is the one place a line is read. everything after it gets structure.</figcaption>
+        </figure>
+
+        <h2>how a line travels</h2>
+        <dl class="label-rows">
+          <div><dt>1 ingest</dt><dd>a push is queued whole or refused with a 503, so a retrying shipper neither loses nor duplicates lines.</dd></div>
+          <div><dt>2 decide</dt><dd>one task per source. the first 20 lines, or 2 seconds, decide the format.</dd></div>
+          <div><dt>3 parse</dt><dd>a header regex, then masking, then drain, one tree per format. a line that fits nothing takes the generic path. nothing is dropped for not parsing.</dd></div>
+          <div><dt>4 store</dt><dd>templates and counters in memory, written to postgres every few seconds.</dd></div>
+          <div><dt>5 ship</dt><dd>batches go to loki and are retried. a batch loki rejects for good is split, so only the bad line is given up.</dd></div>
+        </dl>
+
+        <div class="spec-grid">
+          <div class="spec"><span class="spec-value">1.000</span><span class="spec-label">grouping accuracy, apache</span></div>
+          <div class="spec"><span class="spec-value">0.963</span><span class="spec-label">grouping accuracy, hadoop</span></div>
+          <div class="spec"><span class="spec-value">0.788</span><span class="spec-label">grouping accuracy, openssh</span></div>
+          <div class="spec"><span class="spec-value">3</span><span class="spec-label">people on the team</span></div>
+        </div>
+        <p class="small-note">template grouping accuracy on the loghub 2k samples, message part only, default parameters, from the repository's own test.</p>
+
+        <h2>where it stands</h2>
+        <p>template mining, header parsing for apache, openssh and hadoop, the pipeline to loki, postgres, and the rest and websocket api work. format learning and template naming are wired to an ai interface, but the live model client isn't connected to the gateway yet, so those answers are canned for now. pii cleaning and incident grouping aren't built. the readme keeps this table honest, and so does this page.</p>
+
+        <div class="callout">bounds on hostile input are part of the design: 10,000 templates per format, 4 kib per template, 256 kib per parsed line. a log pipeline that its own input can grow without limit is a pipeline someone else controls.</div>
+
+        <nav class="related" aria-label="related">
+          <h2>read next</h2>
+          <ul>
+            <li><a href="/homelab">the home server</a></li>
+            <li><a href="/projects/india-api">india api</a></li>
+            <li><a href="/reflections/rust-slower">rust keeps making me slower, and that's the point</a></li>
+          </ul>
+        </nav>
+        <hr>
+
+        <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a>, sai sri vathsa and vijay</p>
+      </div>
+
+      <div id="footer">
+        <nav>
+          <ul>
+            <li><a href="/">home</a></li>
+            <li><a href="/projects">projects</a></li>
+            <li><a href="/reflections">reflections</a></li>
+            <li><a href="/resume">resume</a></li>
+            <li><a href="/about">about</a></li>
+            <li><a href="/contact">contact</a></li>
+          </ul>
+        </nav>
+        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
+      </div>
+    </div>
+    <script src="../js/shell.js" defer></script>
+  </body>
+</html>

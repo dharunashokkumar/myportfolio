@@ -5,9 +5,9 @@
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>projects: d's labs, rust, go and c · dharun ashokkumar</title>
+    <title>projects: backend and infrastructure · dharun ashokkumar</title>
 
-    <meta name="description" content="what i've built: d's labs, a clearing engine in rust, terminal video calls in go, a vm manager in c, and indian-market tooling. most link to the source.">
+    <meta name="description" content="backend and infrastructure i've built: d's labs, india api, a log gateway and a clearing engine in rust, a vm manager in c. most link to the source.">
     <meta name="author" content="Dharun Ashokkumar">
 
     <!-- Canonical URL -->
@@ -42,21 +42,21 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dharun Ashokkumar">
-    <meta property="og:title" content="projects: d's labs, rust, go and c · dharun ashokkumar">
-    <meta property="og:description" content="what i've built: d's labs, a clearing engine in rust, terminal video calls in go, a vm manager in c, and indian-market tooling. most link to the source.">
+    <meta property="og:title" content="projects: backend and infrastructure · dharun ashokkumar">
+    <meta property="og:description" content="backend and infrastructure i've built: d's labs, india api, a log gateway and a clearing engine in rust, a vm manager in c. most link to the source.">
     <meta property="og:url" content="https://dharun.dev/projects">
 	<meta property="og:image" content="https://dharun.dev/img/og/projects.png">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="projects: d's labs, rust, go and c">
+    <meta property="og:image:alt" content="projects: backend and infrastructure">
     <meta property="og:locale" content="en_GB">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@dharuna457">
     <meta name="twitter:creator" content="@dharuna457">
-    <meta name="twitter:title" content="projects: d's labs, rust, go and c · dharun ashokkumar">
-    <meta name="twitter:description" content="what i've built: d's labs, a clearing engine in rust, terminal video calls in go, a vm manager in c, and indian-market tooling. most link to the source.">
+    <meta name="twitter:title" content="projects: backend and infrastructure · dharun ashokkumar">
+    <meta name="twitter:description" content="backend and infrastructure i've built: d's labs, india api, a log gateway and a clearing engine in rust, a vm manager in c. most link to the source.">
 	<meta name="twitter:image" content="https://dharun.dev/img/og/projects.png">
 
     <!-- Schema.org structured data -->
@@ -65,12 +65,12 @@
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "name": "projects",
-      "description": "what i've built: d's labs, a clearing engine in rust, terminal video calls in go, a vm manager in c, and indian-market tooling.",
+      "description": "backend and infrastructure i've built: d's labs, india api, a log gateway and a clearing engine in rust, a vm manager in c. most link to the source.",
       "url": "https://dharun.dev/projects",
       "author": {
         "@id": "https://dharun.dev/#person"
       },
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-14",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@id": "https://dharun.dev/#website"
@@ -125,28 +125,16 @@
             "position": 3,
             "item": {
               "@type": "SoftwareSourceCode",
-              "name": "Termcall",
-              "description": "Chat rooms and video calls that live in your terminal, rendered as characters. A Go client, a Cloudflare Worker with one Durable Object per room, and peer-to-peer WebRTC video.",
-              "url": "https://dharun.dev/projects/termcall",
-              "codeRepository": "https://github.com/dharunashokkumar/termcall",
-              "programmingLanguage": "Go"
+              "name": "LogSutra",
+              "description": "A Rust log pre-processing gateway between log shippers and Loki: header parsing, Drain template mining, Postgres persistence, REST and WebSocket API. Team of three; core and infrastructure by Dharun Ashokkumar.",
+              "url": "https://dharun.dev/projects/logsutra",
+              "codeRepository": "https://github.com/dharunashokkumar/logsutra",
+              "programmingLanguage": "Rust"
             }
           },
           {
             "@type": "ListItem",
             "position": 4,
-            "item": {
-              "@type": "SoftwareSourceCode",
-              "name": "Dropbin",
-              "description": "Instant file sharing on one Cloudflare Worker and one R2 bucket. Upload a file, get a 4-digit PIN; nothing lists what is stored.",
-              "url": "https://dharun.dev/projects/dropbin",
-              "codeRepository": "https://github.com/dharunashokkumar/dropbin",
-              "programmingLanguage": "JavaScript"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "Open Clearing Engine",
@@ -158,31 +146,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 6,
-            "item": {
-              "@type": "SoftwareSourceCode",
-              "name": "Indie Market Analyst",
-              "description": "Open-source Indian-market analysis toolkit: intraday scanner, dashboards, backtester with the Indian cost model, and optional AI chat.",
-              "url": "https://dharun.dev/projects/indie-market-analyst",
-              "codeRepository": "https://github.com/dharunashokkumar/indie-market-analyst",
-              "programmingLanguage": "Python"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 7,
-            "item": {
-              "@type": "SoftwareSourceCode",
-              "name": "Alternative Data Platform — Indian Equities",
-              "description": "Medallion-architecture alternative-data platform with a point-in-time feature store, plug-in data sources, signals and backtests.",
-              "url": "https://dharun.dev/projects/alt-data-platform-india",
-              "codeRepository": "https://github.com/dharunashokkumar/alt-data-platform-india",
-              "programmingLanguage": "Python"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 8,
+            "position": 5,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "VMManager",
@@ -194,18 +158,43 @@
           },
           {
             "@type": "ListItem",
-            "position": 9,
+            "position": 6,
             "item": {
               "@type": "SoftwareSourceCode",
-              "name": "AiSoul",
-              "description": "Local-first personal AI harness for Android in Kotlin: a persistent agent with a file-based soul, compounding memory, tools gated by you, and an adaptive dashboard. Bring your own key; encrypted backup to your own Drive.",
-              "url": "https://dharun.dev/projects/aisoul",
-              "programmingLanguage": "Kotlin"
+              "name": "Alternative Data Platform — Indian Equities",
+              "description": "Medallion-architecture alternative-data platform with a point-in-time feature store, plug-in data sources, signals and backtests.",
+              "url": "https://dharun.dev/projects/alt-data-platform-india",
+              "codeRepository": "https://github.com/dharunashokkumar/alt-data-platform-india",
+              "programmingLanguage": "Python"
             }
           },
           {
             "@type": "ListItem",
-            "position": 10,
+            "position": 7,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Termcall",
+              "description": "Chat rooms and video calls that live in your terminal, rendered as characters. A Go client, a Cloudflare Worker with one Durable Object per room, and peer-to-peer WebRTC video.",
+              "url": "https://dharun.dev/projects/termcall",
+              "codeRepository": "https://github.com/dharunashokkumar/termcall",
+              "programmingLanguage": "Go"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Dropbin",
+              "description": "Instant file sharing on one Cloudflare Worker and one R2 bucket. Upload a file, get a 4-digit PIN; nothing lists what is stored.",
+              "url": "https://dharun.dev/projects/dropbin",
+              "codeRepository": "https://github.com/dharunashokkumar/dropbin",
+              "programmingLanguage": "JavaScript"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "RLER",
@@ -217,7 +206,30 @@
           },
           {
             "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Indie Market Analyst",
+              "description": "Open-source Indian-market analysis toolkit: intraday scanner, dashboards, backtester with the Indian cost model, and optional AI chat.",
+              "url": "https://dharun.dev/projects/indie-market-analyst",
+              "codeRepository": "https://github.com/dharunashokkumar/indie-market-analyst",
+              "programmingLanguage": "Python"
+            }
+          },
+          {
+            "@type": "ListItem",
             "position": 11,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "AiSoul",
+              "description": "Local-first personal AI harness for Android in Kotlin: a persistent agent with a file-based soul, compounding memory, tools gated by you, and an adaptive dashboard. Bring your own key; encrypted backup to your own Drive.",
+              "url": "https://dharun.dev/projects/aisoul",
+              "programmingLanguage": "Kotlin"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "CS Archive",
@@ -256,13 +268,13 @@
 			</li></ul>
 </nav>
 </div><div id="content">
-        <p>i build <em>software</em> i actually want to understand — a lab platform, clearing and settlement infrastructure, market tooling, virtualization, data platforms, and the web. mostly in <em>rust</em>, <em>go</em>, <em>c</em> and <em>python</em>. the two i run for other people are <a href="/projects/ds-labs">d's labs</a> and <a href="/projects/india-api">india api</a>. i lean toward systems that are deterministic, honest about their scope, and built in public.</p>
+        <p>i build <em>backend services</em> and run the <em>infrastructure</em> under them: a lab platform, a public api, a log gateway, clearing and settlement, virtualization, and data platforms. mostly in <em>rust</em>, <em>go</em>, <em>c</em> and <em>python</em>. the two i run for other people are <a href="/projects/ds-labs">d's labs</a> and <a href="/projects/india-api">india api</a>, both on <a href="/homelab">a server i built at home</a>. i lean toward systems that are deterministic, honest about their scope, and built in public.</p>
 
 <p>currently studying at <a href="https://www.lpu.in/" target="_blank">lovely professional university</a>, punjab. most of the work below is open source — <span class="highlight">the source is one click away on each page</span>. and i'm <a href="/contact">open to interesting work</a>.</p>
 
 
 <h1>projects</h1>
-<p class="list-note">selected work. most pages link straight to the source on github.</p>
+<p class="list-note">strongest first. most pages link straight to the source on github.</p>
 <ul class="archive thumblist">
 	<li>
 	<a href="/projects/ds-labs">
@@ -288,6 +300,62 @@
 			<span class="date">2026 · live</span>
 			<span class="excerpt">free apis for indian data, from one go service</span>
 			<span class="categories tags">go,&nbsp;sqlite,&nbsp;mcp</span>
+		</p>
+	</a>
+</li>
+
+	<li>
+	<a href="/projects/logsutra">
+		<div class="thumbnail">
+			<img loading="lazy" src="/projects/asset/thumbs/logsutra.svg" alt="logsutra" width="600" height="400" />
+		</div>
+		<p>
+			<span class="title">logsutra</span>
+			<span class="date">2026 · team of three</span>
+			<span class="excerpt">log pre-processing gateway between the shippers and loki</span>
+			<span class="categories tags">rust,&nbsp;loki,&nbsp;postgres</span>
+		</p>
+	</a>
+</li>
+
+	<li>
+	<a href="/projects/open-clearing-engine">
+		<div class="thumbnail">
+			<img loading="lazy" src="/projects/asset/thumbs/open-clearing-engine.svg" alt="open clearing engine" width="600" height="400" />
+		</div>
+		<p>
+			<span class="title">open clearing engine</span>
+			<span class="date">2026</span>
+			<span class="excerpt">experimental clearing &amp; settlement engine in rust</span>
+			<span class="categories tags">rust,&nbsp;fintech,&nbsp;event sourcing</span>
+		</p>
+	</a>
+</li>
+
+	<li>
+	<a href="/projects/vmmanager">
+		<div class="thumbnail">
+			<img loading="lazy" src="/projects/asset/thumbs/vmmanager.svg" alt="vmmanager" width="600" height="400" />
+		</div>
+		<p>
+			<span class="title">vmmanager</span>
+			<span class="date">2026</span>
+			<span class="excerpt">gtk4 desktop app for qemu/kvm + incus/lxd, in c</span>
+			<span class="categories tags">c,&nbsp;gtk4,&nbsp;virtualization</span>
+		</p>
+	</a>
+</li>
+
+	<li>
+	<a href="/projects/alt-data-platform-india">
+		<div class="thumbnail">
+			<img loading="lazy" src="/projects/asset/thumbs/alt-data-platform-india.svg" alt="alternative data platform" width="600" height="400" />
+		</div>
+		<p>
+			<span class="title">alt-data platform</span>
+			<span class="date">2026</span>
+			<span class="excerpt">point-in-time alt-data platform for indian equities</span>
+			<span class="categories tags">python,&nbsp;data engineering</span>
 		</p>
 	</a>
 </li>
@@ -321,15 +389,15 @@
 </li>
 
 	<li>
-	<a href="/projects/open-clearing-engine">
+	<a href="/projects/rler">
 		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/open-clearing-engine.svg" alt="open clearing engine" width="600" height="400" />
+			<img loading="lazy" src="/projects/asset/thumbs/rler.svg" alt="rler" width="600" height="400" />
 		</div>
 		<p>
-			<span class="title">open clearing engine</span>
+			<span class="title">rler</span>
 			<span class="date">2026</span>
-			<span class="excerpt">experimental clearing &amp; settlement engine in rust</span>
-			<span class="categories tags">rust,&nbsp;fintech,&nbsp;event sourcing</span>
+			<span class="excerpt">reinforcement-learning paper trader for nse, in rust</span>
+			<span class="categories tags">rust,&nbsp;reinforcement learning</span>
 		</p>
 	</a>
 </li>
@@ -349,34 +417,6 @@
 </li>
 
 	<li>
-	<a href="/projects/alt-data-platform-india">
-		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/alt-data-platform-india.svg" alt="alternative data platform" width="600" height="400" />
-		</div>
-		<p>
-			<span class="title">alt-data platform</span>
-			<span class="date">2026</span>
-			<span class="excerpt">point-in-time alt-data platform for indian equities</span>
-			<span class="categories tags">python,&nbsp;data engineering</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/vmmanager">
-		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/vmmanager.svg" alt="vmmanager" width="600" height="400" />
-		</div>
-		<p>
-			<span class="title">vmmanager</span>
-			<span class="date">2026</span>
-			<span class="excerpt">gtk4 desktop app for qemu/kvm + incus/lxd, in c</span>
-			<span class="categories tags">c,&nbsp;gtk4,&nbsp;virtualization</span>
-		</p>
-	</a>
-</li>
-
-	<li>
 	<a href="/projects/aisoul">
 		<div class="thumbnail">
 			<img loading="lazy" src="/projects/asset/thumbs/aisoul.svg" alt="aisoul" width="600" height="400" />
@@ -386,20 +426,6 @@
 			<span class="date">2026</span>
 			<span class="excerpt">local-first personal ai harness for android, in kotlin</span>
 			<span class="categories tags">kotlin,&nbsp;compose,&nbsp;ai agent</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/rler">
-		<div class="thumbnail">
-			<img loading="lazy" src="/projects/asset/thumbs/rler.svg" alt="rler" width="600" height="400" />
-		</div>
-		<p>
-			<span class="title">rler</span>
-			<span class="date">2026</span>
-			<span class="excerpt">reinforcement-learning paper trader for nse, in rust</span>
-			<span class="categories tags">rust,&nbsp;reinforcement learning</span>
 		</p>
 	</a>
 </li>

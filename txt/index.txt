@@ -4,8 +4,9 @@
 | (_| | | | | (_| | |  | |_| | | | || (_| |  __/\ V /
  \__,_|_| |_|\__,_|_|   \__,_|_| |_(_)__,_|\___| \_/
 
-dharun ashokkumar builds systems software in rust, go and c, and runs
-d's labs: browser lab environments served from a server at home.
+dharun ashokkumar builds backend and infrastructure software in rust,
+go and c, and runs d's labs: browser lab environments served from a
+server at home.
 
 four things i've built
 ----------------------
