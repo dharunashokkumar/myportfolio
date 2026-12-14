@@ -80,6 +80,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -89,7 +90,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -103,21 +104,20 @@
       </div>
 
       <div id="content">
-        <div class="project-hero">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <div class="project-hero">
           <span class="kicker">rust · clearing infrastructure</span>
           <h1>open clearing engine</h1>
           <p class="tagline">an open-source experimental clearing &amp; settlement engine in rust.</p>
         </div>
-          <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="../img/sketch/clearing-scale.svg" alt="" width="480" height="360" decoding="async">
-
-        <div class="project-actions">
+            <div class="project-actions">
           <a class="btn-ghost" href="https://github.com/dharunashokkumar/open-clearing-engine" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             view source on github
           </a>
         </div>
-
-        <div class="tag-row">
+            <div class="tag-row">
           <span class="tag">rust</span>
           <span class="tag">clearing house</span>
           <span class="tag">settlement</span>
@@ -128,10 +128,14 @@
           <span class="tag">central counterparty</span>
           <span class="tag">apache-2.0</span>
         </div>
+          </div>
+          <div class="tile b-art t-peach">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="../img/sketch/clearing-scale.svg" alt="a marker sketch of a balance scale" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <hr class="dotted">
-
-        <h2>what it is</h2>
+        <div class="tile b-read">
+<h2>what it is</h2>
         <p>a clearing house sits between two sides of a trade and guarantees it settles. this engine takes executed trades and turns them into settlement obligations, through the same pipeline a real clearing corporation uses — <strong>novation → position keeping → multilateral netting → settlement</strong> — with a <strong>span</strong> portfolio-risk engine sitting on top.</p>
         <p>this is research and learning infrastructure. the embedded implementations run without external services. production adapters and scaling work remain separate from that embedded path. the codebase is a cargo workspace laid out hexagonally — ports and adapters — so the financial logic never depends on the plumbing.</p>
 
@@ -160,8 +164,10 @@
           </div>
           <p class="small-note">simplified to one currency and one settlement date. securities delivery, margin, fees, and default handling are outside this walkthrough.</p>
         </section>
+        </div>
 
-        <h2>the clearing cycle</h2>
+        <div class="tile b-read">
+<h2>the clearing cycle</h2>
         <div class="feat-list">
           <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>novation</strong> — the clearing house steps in as the counterparty to both sides, replacing the original bilateral obligation with obligations to and from the clearing house</span></div>
           <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>position keeping</strong> — net positions tracked per member, per instrument</span></div>
@@ -176,10 +182,10 @@
           <div class="spec"><span class="spec-value">rest + ws</span><span class="spec-label">api surface</span></div>
           <div class="spec"><span class="spec-value">apache-2.0</span><span class="spec-label">license</span></div>
         </div>
+        </div>
 
-        <hr class="dotted">
-
-        <h2>why event sourcing</h2>
+        <div class="tile b-read">
+<h2>why event sourcing</h2>
         <p>every state change is an event. that means the whole settlement run can be replayed from the log and produce a byte-identical result — which is exactly the property a regulator or an auditor wants. it also makes the determinism tests possible: pin a golden obligation file, then prove the engine never drifts from it.</p>
 
         <div class="callout">i wanted to understand how money actually settles, not just read about it. building the cycle end to end — and forcing it to be deterministic — taught me more than any explanation could.</div>
@@ -199,6 +205,7 @@
           </dl>
           <p><a href="/reflections/clearing-engine">what building it taught me →</a></p>
         </section>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -208,9 +215,10 @@
             <li><a href="/projects/rler">rler, the other rust market project</a></li>
           </ul>
         </nav>
-        <hr>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a></p>
+        </div>
 
-        <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a></p>
       </div>
 
       <div id="footer">

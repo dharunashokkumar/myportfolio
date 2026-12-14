@@ -78,6 +78,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -87,7 +88,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -101,13 +102,22 @@
       </div>
 
       <div id="content">
-        <p class="list-note"><a href="/reflections">← reflections</a></p>
-        <h1>a backtest that ignores costs is fiction</h1>
-        <p class="inline-meta">2026.05 · backtesting, point-in-time, quant</p>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <p class="list-note"><a href="/reflections">← reflections</a></p>
+            <h1>a backtest that ignores costs is fiction</h1>
+            <p class="inline-meta">2026.05 · backtesting, point-in-time, quant</p>
+          </div>
+          <div class="tile b-art t-purple">
+            <img class="sketch" src="../img/sketch/backtest-receipt.svg" alt="a marker sketch of a long receipt curling off a calculator" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
-        <p>the first version of every backtest i wrote was a lie. it bought at the close, sold later, and reported a number that felt great. then i added the indian cost model to <a href="/projects/indie-market-analyst">indie market analyst</a> — stt, stamp duty, exchange charges, sebi fees, gst, brokerage — and a lot of "strategies" quietly died. good. they were never alive.</p>
+        <div class="tile b-read">
+<p>the first version of every backtest i wrote was a lie. it bought at the close, sold later, and reported a number that felt great. then i added the indian cost model to <a href="/projects/indie-market-analyst">indie market analyst</a> — stt, stamp duty, exchange charges, sebi fees, gst, brokerage — and a lot of "strategies" quietly died. good. they were never alive.</p>
         <p>the second lie is subtler: lookahead. it's terrifyingly easy to let a backtest peek at data it couldn't have known yet. that's why in <a href="/projects/alt-data-platform-india">the alt-data platform</a> i made point-in-time correctness structural — every feature carries the date it was published, and every read filters to what was knowable at the as-of moment. there's no api to see the future. you have to build the constraint into the foundation, because if you leave it to discipline, you will cheat without noticing.</p>
         <p>honesty in financial software isn't a feature you add. it's the load-bearing wall.</p>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -117,8 +127,10 @@
             <li><a href="/reflections/clearing-engine">why i built a clearing engine</a></li>
           </ul>
         </nav>
-        <hr class="dotted">
-        <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        </div>
+
       </div>
 
       <div id="footer">

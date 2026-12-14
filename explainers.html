@@ -94,6 +94,7 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -103,7 +104,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -117,8 +118,15 @@
       </div>
 
       <main id="content" class="short-page">
-        <h1>explainers</h1>
-        <p class="page-meta">one a month. each answers a question someone would actually type, with a worked example from a project i built. each has a <a href="/explainers/home-server-public-service.txt">plain-text twin</a> for reading in a terminal or quoting.</p>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>explainers</h1>
+            <p class="page-meta">one a month. each answers a question someone would actually type, with a worked example from a project i built. each has a <a href="/explainers/home-server-public-service.txt">plain-text twin</a> for reading in a terminal or quoting.</p>
+          </div>
+          <div class="tile b-art t-purple">
+            <img class="sketch" src="img/sketch/explainers-board.svg" alt="a marker sketch of a whiteboard on an easel with boxes joined by arrows" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
         <ul class="reflect-list">
           <li>
@@ -128,8 +136,10 @@
             <p>don't open ports. run an outbound tunnel, then design for the house: a changing address, power cuts, a forgetful router, and nobody there to press a button.</p>
           </li>
         </ul>
+        <div class="tile b-note">
+<p class="small-note">the more personal posts, about what building something taught me, are in <a href="/reflections">reflections</a>. both come through the <a href="/feed.xml">atom feed</a>.</p>
+        </div>
 
-        <p class="small-note">the more personal posts, about what building something taught me, are in <a href="/reflections">reflections</a>. both come through the <a href="/feed.xml">atom feed</a>.</p>
       </main>
       <div id="footer">
         <nav>

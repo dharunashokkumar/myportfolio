@@ -119,6 +119,7 @@
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
     <link rel="stylesheet" href="../css/marker-chart.css?v=2">
+    <link rel="stylesheet" href="../css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -128,7 +129,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -142,20 +143,24 @@
       </div>
 
       <div id="content">
-        <div class="project-hero">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <div class="project-hero">
           <span class="kicker">go · sqlite · mcp · live</span>
           <h1>india api</h1>
           <p class="tagline">free apis for indian data, all in one shape.</p>
         </div>
-          <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="../img/sketch/india-api-cabinet.svg" alt="" width="480" height="360" decoding="async">
+            <p>every indian app needs the same lookups: a pincode's district, a branch's ifsc, whether a gstin is well formed, which days the banks are shut in tamil nadu. the data is public. it's also scattered over portals, spreadsheets and pdfs, each shaped differently. india api cleans it once, in the open, and serves it from one place.</p>
+            <p class="project-actions"><a class="primary-link" href="https://api.dharun.dev">open india api ↗</a> <a class="btn-ghost" href="https://api.dharun.dev/docs">read the docs ↗</a> <a class="btn-ghost" href="https://github.com/dharunashokkumar/api.dharun.dev">view source ↗</a></p>
+            <p class="small-note">81 apis and 225 endpoints on 1 december 2026. most need no key. the code is agpl-3.0.</p>
+          </div>
+          <div class="tile b-art t-blue">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="../img/sketch/india-api-cabinet.svg" alt="a marker sketch of a filing cabinet of datasets" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <p>every indian app needs the same lookups: a pincode's district, a branch's ifsc, whether a gstin is well formed, which days the banks are shut in tamil nadu. the data is public. it's also scattered over portals, spreadsheets and pdfs, each shaped differently. india api cleans it once, in the open, and serves it from one place.</p>
-        <p class="project-actions"><a class="primary-link" href="https://api.dharun.dev">open india api ↗</a> <a class="btn-ghost" href="https://api.dharun.dev/docs">read the docs ↗</a> <a class="btn-ghost" href="https://github.com/dharunashokkumar/api.dharun.dev">view source ↗</a></p>
-        <p class="small-note">81 apis and 225 endpoints on 1 december 2026. most need no key. the code is agpl-3.0.</p>
-
-        <hr class="dotted">
-
-        <h2 id="what">what you can ask it</h2>
+        <div class="tile b-read">
+<h2 id="what">what you can ask it</h2>
         <dl class="label-rows">
           <div><dt>places</dt><dd>19,299 pincodes and 157,125 post offices. villages with their lgd codes, constituencies, railway stations, airports, rto codes, hospitals, census 2011 figures and std codes.</dd></div>
           <div><dt>money</dt><dd>183,214 bank branches by ifsc, micr or swift. mutual fund navs and returns, rbi rates, gold and silver, hsn codes, upi qr codes, calculators, and a gst invoice as a pdf.</dd></div>
@@ -165,8 +170,10 @@
           <div><dt>the network</dt><dd>dns, tls, whois, ipv6, and a traceroute that starts in india.</dd></div>
         </dl>
         <p class="small-note">there are <a href="https://api.dharun.dev/tools">free tool pages</a> for people who don't write code, a <a href="https://api.dharun.dev/play">playground</a>, and an <a href="https://api.dharun.dev/ai">mcp server</a> with 129 tools, so an assistant can look these up instead of guessing.</p>
+        </div>
 
-        <h2 id="try">ask it something</h2>
+        <div class="tile b-read">
+<h2 id="try">ask it something</h2>
         <p>no key, no sign-up, open cors. is 16 january 2026 a working day for a bank in tamil nadu?</p>
         <pre class="plain">curl -G https://api.dharun.dev/v1/working-days/2026-01-16 \
      -d calendar=bank -d state=TN
@@ -186,8 +193,10 @@
   }
 }</pre>
         <p>the answer is real, with a few fields cut to fit. every json answer is <code>{ data, meta }</code>, and when it came from a dataset, <code>meta.source</code> names the dataset, its licence and when it was fetched. you can check my work.</p>
+        </div>
 
-        <h2 id="refresh">how a dataset stays fresh</h2>
+        <div class="tile b-read">
+<h2 id="refresh">how a dataset stays fresh</h2>
         <img class="sketch" loading="lazy" style="max-width:24rem;margin:1.2rem auto 1rem" src="../img/sketch/india-api-refresh.svg" alt="sources waiting at a gate, two copies of a dataset behind it, and one api handing out one answer. a refused sheet lies crumpled outside the gate" width="480" height="360" decoding="async">
         <p>each dataset is its own read-only sqlite file. there can be two copies: the seed that ships inside a release, and the one the server fetched for itself. the newer one is served.</p>
         <dl class="label-rows">
@@ -197,8 +206,10 @@
           <div><dt>4. checked</dt><dd>the new file is compared with the one in use. if a weekly refresh loses more than five percent of the country's bank branches, the source broke; the branches didn't close. it's refused, and the old copy keeps serving.</dd></div>
           <div><dt>5. swapped</dt><dd>the server notices the new file, opens it and swaps a pointer. no restart. the old file is closed a minute later.</dd></div>
         </dl>
+        </div>
 
-        <h2 id="built">how it's built</h2>
+        <div class="tile b-read">
+<h2 id="built">how it's built</h2>
         <dl class="label-rows">
           <div><dt>server</dt><dd>one go program. it owns the whole hostname: the apis, the website, the docs and the mcp server.</dd></div>
           <div><dt>data</dt><dd>one sqlite file per dataset, 45 of them. some are too large for a repository and exist only on the server.</dd></div>
@@ -218,12 +229,16 @@
             <dt>a deploy is pulled, never pushed</dt><dd>the server fetches each release itself, verifies the checksum, and restarts. if the health check doesn't report the new version, it puts the old one back.</dd>
           </dl>
         </section>
+        </div>
 
-        <h2 id="limits">what it won't do</h2>
+        <div class="tile b-read">
+<h2 id="limits">what it won't do</h2>
         <p>a format check says a gstin has the right shape and check digit. it doesn't say the number was ever issued, and the answer tells you so. it won't use data whose terms forbid it. and some data is old because the source is: the census is from 2011, and the hospital directory from may 2016.</p>
         <p>a keyless caller gets 600 units a minute and a <a href="https://api.dharun.dev/keys">free key</a> gets 3,000. a lookup costs one; heavier work costs more. the model endpoints need that key from 15 december 2026.</p>
+        </div>
 
-        <h2 id="usage">who uses it</h2>
+        <div class="tile b-read">
+<h2 id="usage">who uses it</h2>
         <p>drawn live from the server's own grafana, every 15 minutes. uptime checks are left out of every number. the home server's charts are on <a href="/homelab#live">the homelab page</a>.</p>
         <p class="mc-off" data-off="api" hidden></p>
         <ul class="mc-tiles">
@@ -252,9 +267,12 @@
           <figcaption><strong>how fast it answers</strong>, last 7 days: the typical request (green) and the slowest one in twenty (grey).</figcaption>
           <div class="mc" data-mc="api-speed"></div>
         </figure>
+        </div>
 
-        <h2 id="home">it runs on a server at home</h2>
+        <div class="tile b-read">
+<h2 id="home">it runs on a server at home</h2>
         <p>the same <a href="/homelab">machine in my family's home</a> that runs <a href="/projects/ds-labs">d's labs</a>. after a power cut it comes back on its own.</p>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -264,6 +282,7 @@
             <li><a href="/projects/ds-labs">d's labs, the other thing i run for people</a></li>
           </ul>
         </nav>
+
       </div>
       <div id="footer">
         <nav>

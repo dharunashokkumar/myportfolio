@@ -78,6 +78,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -87,7 +88,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -101,13 +102,22 @@
       </div>
 
       <div id="content">
-        <p class="list-note"><a href="/reflections">← reflections</a></p>
-        <h1>building in public, even the unfinished and the archived</h1>
-        <p class="inline-meta">2026.04 · open source, learning in public</p>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <p class="list-note"><a href="/reflections">← reflections</a></p>
+            <h1>building in public, even the unfinished and the archived</h1>
+            <p class="inline-meta">2026.04 · open source, learning in public</p>
+          </div>
+          <div class="tile b-art t-purple">
+            <img class="sketch" src="../img/sketch/public-window.svg" alt="a marker sketch of an open window onto a desk with a laptop" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
-        <p>most of what's on this site is open source, and a fair bit of it isn't finished. <a href="/projects/cs-archive">cs archive</a> is literally archived — i froze it at version 3 and left it live as a snapshot rather than pretending i'd keep maintaining it. that honesty matters more to me than a wall of "production-ready" badges.</p>
+        <div class="tile b-read">
+<p>most of what's on this site is open source, and a fair bit of it isn't finished. <a href="/projects/cs-archive">cs archive</a> is literally archived — i froze it at version 3 and left it live as a snapshot rather than pretending i'd keep maintaining it. that honesty matters more to me than a wall of "production-ready" badges.</p>
         <p>building in public means letting people see the seams. the deferred features, the "iteration 1 complete" notes, the projects that taught me something and then stopped. my <a href="/galley">galley</a> is the same instinct pointed at smaller, stranger things. none of it is a finished monument. all of it is a record of someone actually learning.</p>
         <p>i'd rather show the workshop than the showroom.</p>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -117,8 +127,10 @@
             <li><a href="/opensource">merged pull requests</a></li>
           </ul>
         </nav>
-        <hr class="dotted">
-        <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        </div>
+
       </div>
 
       <div id="footer">

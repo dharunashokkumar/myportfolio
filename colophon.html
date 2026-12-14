@@ -84,6 +84,7 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -93,7 +94,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -107,40 +108,52 @@
       </div>
 
       <main id="content" class="short-page">
-        <h1>colophon</h1>
-        <p class="page-meta">updated <time datetime="2026-11-17">17 november 2026</time> · how this site is made, and what it refuses to do.</p>
-        <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/terminal.svg" alt="" width="480" height="360" decoding="async">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>colophon</h1>
+            <p class="page-meta">updated <time datetime="2026-11-17">17 november 2026</time> · how this site is made, and what it refuses to do.</p>
+          </div>
+          <div class="tile b-art t-green">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/terminal.svg" alt="a marker sketch of a terminal window" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <h2>how it's built</h2>
+        <div class="b-grid">
+          <section class="tile">
+<h2>how it's built</h2>
         <p>hand-written html, css and a little javascript. no framework, no build step, no bundler, no package manager, no dependencies. the repository is the website: what's in the folder is what deploys, through cloudflare pages. view source; it's meant to be read.</p>
-        <p>the stylesheets are six small files linked in order, never <code>@import</code>ed, because <code>@import</code> hides each file from the browser until its parent has loaded. the server also sends them as early hints, so the browser starts fetching before the html arrives.</p>
-
-        <h2>type and colour</h2>
-        <p>everything is set in merriweather, by sorkin type, self-hosted: two cuts, latin and latin-ext, roman and italic. everything is lowercase. the palette is greys. there are exactly two accent colours, <span class="highlight">a highlighter yellow</span> for things worth marking and a gold that marks a featured post. the one exception is the drawings: the marker sketches at the top of pages and the small icons on the home page use six pastels, kept to the pictures and never the text. there is one shadow on the whole site, and almost no animation.</p>
-
-        <h2>what a page weighs</h2>
+        <p>the stylesheets are six small files linked in order, plus one that lays every page out as tiles, never <code>@import</code>ed, because <code>@import</code> hides each file from the browser until its parent has loaded. the server also sends them as early hints, so the browser starts fetching before the html arrives.</p>
+          </section>
+          <section class="tile t-blue">
+<h2>type and colour</h2>
+        <p>everything is set in merriweather, by sorkin type, self-hosted: two cuts, latin and latin-ext, roman and italic. everything is lowercase. the palette is greys: every page sits in white tiles on a warm grey ground, and a few tiles take the lightest of the marker pastels. there are exactly two accent colours, <span class="highlight">a highlighter yellow</span> for things worth marking and a gold that marks a featured post. the one exception is the drawings: the marker sketches at the top of pages and the small icons on the home page use six pastels, kept to the pictures and never the text. there is one shadow on the whole site, and almost no animation.</p>
+          </section>
+          <section class="tile wide">
+<h2>what a page weighs</h2>
         <p>measured from the files in the repository, gzipped at level 9. cloudflare may send brotli, which is a little smaller. the font is cached for a year after the first visit.</p>
         <table class="plain">
           <thead><tr><th scope="col">page</th><th scope="col" class="num">html</th><th scope="col" class="num">css</th><th scope="col" class="num">js</th><th scope="col" class="num">with font</th></tr></thead>
           <tbody>
-            <tr><th scope="row">home</th><td class="num">6.9 kb</td><td class="num">15.4 kb</td><td class="num">3.6 kb</td><td class="num">121.2 kb</td></tr>
-            <tr><th scope="row">d's labs</th><td class="num">5.0 kb</td><td class="num">15.4 kb</td><td class="num">3.2 kb</td><td class="num">118.9 kb</td></tr>
-            <tr><th scope="row">an explainer</th><td class="num">4.8 kb</td><td class="num">16.1 kb</td><td class="num">2.5 kb</td><td class="num">118.6 kb</td></tr>
-            <tr><th scope="row">a reflection</th><td class="num">2.4 kb</td><td class="num">15.4 kb</td><td class="num">2.5 kb</td><td class="num">115.6 kb</td></tr>
-            <tr><th scope="row">now</th><td class="num">2.3 kb</td><td class="num">15.4 kb</td><td class="num">2.5 kb</td><td class="num">115.5 kb</td></tr>
+            <tr><th scope="row">home</th><td class="num">8.2 kb</td><td class="num">20.9 kb</td><td class="num">4.8 kb</td><td class="num">129.2 kb</td></tr>
+            <tr><th scope="row">d's labs</th><td class="num">5.3 kb</td><td class="num">20.9 kb</td><td class="num">3.5 kb</td><td class="num">125.0 kb</td></tr>
+            <tr><th scope="row">an explainer</th><td class="num">5.0 kb</td><td class="num">21.6 kb</td><td class="num">2.8 kb</td><td class="num">124.7 kb</td></tr>
+            <tr><th scope="row">a reflection</th><td class="num">2.7 kb</td><td class="num">20.9 kb</td><td class="num">2.8 kb</td><td class="num">121.8 kb</td></tr>
+            <tr><th scope="row">now</th><td class="num">2.7 kb</td><td class="num">20.9 kb</td><td class="num">2.8 kb</td><td class="num">121.7 kb</td></tr>
           </tbody>
         </table>
         <p class="small-note">the font is 95.3 kb and is the heaviest thing on a first visit. lighthouse scores aren't recorded yet; when i run them on a throttled phone profile, they go here.</p>
-
-        <h2>what it refuses to do</h2>
+          </section>
+          <section class="tile">
+<h2>what it refuses to do</h2>
         <ul>
           <li>track you across sites. analytics is <a href="https://umami.is">umami</a>, self-hosted at stats.dharun.dev: no cookies, no personal data, nothing shared with a third party. it counts page views and never sees the query string.</li>
           <li>load a font or a stylesheet from a third party. the one outside script is that umami counter, and it's served from my own subdomain.</li>
           <li>animate for decoration, scroll-jack, or move anything you didn't ask to move.</li>
           <li>need javascript to be read. every demo leaves a readable page without it.</li>
         </ul>
-
-        <h2>small things</h2>
+          </section>
+          <section class="tile t-purple">
+<h2>small things</h2>
         <ul>
           <li>press <code>`</code> on any page for a terminal. type <code>help</code>.</li>
           <li><code>curl -L dharun.dev</code> returns the site as plain text, 72 columns wide.</li>
@@ -149,6 +162,9 @@
           <li><a href="/humans.txt">humans.txt</a>, <a href="/llms.txt">llms.txt</a>, <a href="/.well-known/security.txt">security.txt</a>, an <a href="/feed.xml">atom feed</a> and a <a href="/changelog.xml">changelog feed</a>.</li>
           <li>there's a lock on the home page. it's a toy, and the source says so.</li>
         </ul>
+          </section>
+        </div>
+
       </main>
       <div id="footer">
         <nav>

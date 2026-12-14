@@ -84,6 +84,7 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -93,7 +94,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -107,11 +108,21 @@
       </div>
 
       <main id="content" class="short-page">
-        <h1>changelog</h1>
-        <p class="page-meta">one line per thing shipped, newest first. also an <a href="/changelog.xml">atom feed</a>.</p>
-        <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/changelog-notebook.svg" alt="" width="480" height="360" decoding="async">
-        <h2 class="changelog-month">december 2026</h2>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>changelog</h1>
+            <p class="page-meta">one line per thing shipped, newest first. also an <a href="/changelog.xml">atom feed</a>.</p>
+          </div>
+          <div class="tile b-art t-peach">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/changelog-notebook.svg" alt="a marker sketch of a notebook with dated lines" width="480" height="360" decoding="async">
+          </div>
+        </header>
+
+        <div class="b-grid">
+          <section class="tile wide">
+<h2 class="changelog-month">december 2026</h2>
         <ul class="changelog">
+          <li><time datetime="2026-12-14">2026-12-14</time><span class="area">site</span><span class="what"><a href="/colophon">redrew the whole site as tiles: every page, with new drawings for the projects and the indexes.</a></span></li>
           <li><time datetime="2026-12-14">2026-12-14</time><span class="area">site</span><span class="what"><a href="/resume">a new one-page resume pdf, and new selected works on the resume: india api, d's labs, the home server, logsutra.</a></span></li>
           <li><time datetime="2026-12-14">2026-12-14</time><span class="area">projects</span><span class="what"><a href="/projects/logsutra">wrote up logsutra: a log pre-processing gateway in rust, built by a team of three.</a></span></li>
           <li><time datetime="2026-12-14">2026-12-14</time><span class="area">site</span><span class="what"><a href="/resume">rewrote the skills on the resume as backend, infra and ops.</a></span></li>
@@ -120,7 +131,9 @@
           <li><time datetime="2026-12-01">2026-12-01</time><span class="area">homelab</span><span class="what"><a href="/reflections/home-server">redrew the home server video as hand-drawn sketches. same voice, same story.</a></span></li>
           <li><time datetime="2026-12-01">2026-12-01</time><span class="area">projects</span><span class="what"><a href="/projects/india-api">wrote up india api: free apis for indian data, from one go service.</a></span></li>
         </ul>
-        <h2 class="changelog-month">november 2026</h2>
+          </section>
+          <section class="tile wide">
+<h2 class="changelog-month">november 2026</h2>
         <ul class="changelog">
           <li><time datetime="2026-11-17">2026-11-17</time><span class="area">site</span><span class="what"><a href="/colophon">replaced cloudflare web analytics with self-hosted umami. still no cookies.</a></span></li>
           <li><time datetime="2026-11-13">2026-11-13</time><span class="area">site</span><span class="what"><a href="/homelab#diagram">redrew the text diagrams as hand-drawn sketches, with their labels kept as text underneath.</a></span></li>
@@ -134,44 +147,61 @@
           <li><time datetime="2026-11-11">2026-11-11</time><span class="area">explainer</span><span class="what"><a href="/explainers/home-server-public-service">how to run a public service from a home server.</a></span></li>
           <li><time datetime="2026-11-11">2026-11-11</time><span class="area">d&#x27;s labs</span><span class="what"><a href="/projects/ds-labs">gave d&#x27;s labs its own page, with a step-through of starting a lab.</a></span></li>
         </ul>
-        <h2 class="changelog-month">october 2026</h2>
+          </section>
+          <section class="tile wide">
+<h2 class="changelog-month">october 2026</h2>
         <ul class="changelog">
           <li><time datetime="2026-10-22">2026-10-22</time><span class="area">reflection</span><span class="what"><a href="/reflections/home-server">a home server that runs without me, with a seven-minute build video.</a></span></li>
           <li><time datetime="2026-10-21">2026-10-21</time><span class="area">homelab</span><span class="what"><a href="/homelab">left home. the server passed the remote drill from hostel wi-fi.</a></span></li>
           <li><time datetime="2026-10-17">2026-10-17</time><span class="area">site</span><span class="what"><a href="/contact">added a razorpay support section to the contact page.</a></span></li>
           <li><time datetime="2026-10-02">2026-10-02</time><span class="area">homelab</span><span class="what"><a href="/reflections/home-server">build day. the server posted first try.</a></span></li>
         </ul>
-        <h2 class="changelog-month">september 2026</h2>
+          </section>
+          <section class="tile wide">
+<h2 class="changelog-month">september 2026</h2>
         <ul class="changelog">
           <li><time datetime="2026-09-24">2026-09-24</time><span class="area">site</span><span class="what"><a href="/projects/open-clearing-engine#clearing-demo">rewrote the home page and added the clearing walkthrough.</a></span></li>
           <li><time datetime="2026-09-10">2026-09-10</time><span class="area">site</span><span class="what"><a href="/colophon">self-hosted merriweather and flattened the render-blocking css chain.</a></span></li>
           <li><time datetime="2026-09-10">2026-09-10</time><span class="area">site</span><span class="what"><a href="/llms.txt">added llms.txt, an atom feed and an explicit crawler policy.</a></span></li>
           <li><time datetime="2026-09-09">2026-09-09</time><span class="area">projects</span><span class="what"><a href="/projects/dropbin">wrote up dropbin and termcall.</a></span></li>
         </ul>
-        <h2 class="changelog-month">july 2026</h2>
+          </section>
+          <section class="tile wide">
+<h2 class="changelog-month">july 2026</h2>
         <ul class="changelog">
           <li><time datetime="2026-07-18">2026-07-18</time><span class="area">projects</span><span class="what"><a href="/projects/aisoul">wrote up aisoul.</a></span></li>
           <li><time datetime="2026-07-16">2026-07-16</time><span class="area">site</span><span class="what"><a href="/">moved the site to dharun.dev.</a></span></li>
         </ul>
-        <h2 class="changelog-month">june 2026</h2>
+          </section>
+          <section class="tile wide">
+<h2 class="changelog-month">june 2026</h2>
         <ul class="changelog">
           <li><time datetime="2026-06-19">2026-06-19</time><span class="area">reflection</span><span class="what"><a href="/reflections/lfx-mumbai-2026">lfx and a trip to mumbai i didn&#x27;t pay for.</a></span></li>
         </ul>
-        <h2 class="changelog-month">may 2026</h2>
+          </section>
+          <section class="tile wide">
+<h2 class="changelog-month">may 2026</h2>
         <ul class="changelog">
           <li><time datetime="2026-05-20">2026-05-20</time><span class="area">reflection</span><span class="what"><a href="/reflections/clearing-engine">why i built a clearing engine i&#x27;ll probably never run in production.</a></span></li>
           <li><time datetime="2026-05-17">2026-05-17</time><span class="area">projects</span><span class="what"><a href="/projects/open-clearing-engine">published open clearing engine.</a></span></li>
           <li><time datetime="2026-05-12">2026-05-12</time><span class="area">reflection</span><span class="what"><a href="/reflections/backtest-costs">a backtest that ignores costs is fiction.</a></span></li>
           <li><time datetime="2026-05-05">2026-05-05</time><span class="area">reflection</span><span class="what"><a href="/reflections/rust-slower">rust keeps making me slower, and that&#x27;s the point.</a></span></li>
         </ul>
-        <h2 class="changelog-month">april 2026</h2>
+          </section>
+          <section class="tile wide">
+<h2 class="changelog-month">april 2026</h2>
         <ul class="changelog">
           <li><time datetime="2026-04-10">2026-04-10</time><span class="area">reflection</span><span class="what"><a href="/reflections/building-in-public">building in public, even the unfinished and the archived.</a></span></li>
         </ul>
-        <h2 class="changelog-month">march 2026</h2>
+          </section>
+          <section class="tile wide">
+<h2 class="changelog-month">march 2026</h2>
         <ul class="changelog">
           <li><time datetime="2026-03-18">2026-03-18</time><span class="area">reflection</span><span class="what"><a href="/reflections/vmmanager-in-c">i wrote a vm manager in c on purpose.</a></span></li>
         </ul>
+          </section>
+        </div>
+
       </main>
       <div id="footer">
         <nav>

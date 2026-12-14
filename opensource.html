@@ -117,6 +117,7 @@
     <link rel="stylesheet" type="text/css" href="css/opensource.css">
     <link rel="stylesheet" href="css/editorial.css">
     <link rel="stylesheet" href="css/marker-chart.css?v=2">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -125,7 +126,7 @@
   <body class="editorial">
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="opensource-page"><div id="header">
-	<h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1><nav>
+	<p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p><nav>
 	<ul><li>
         <a href="/">home</a>
       </li><li>
@@ -142,11 +143,20 @@
 </nav>
 </div><div id="content">
 
-<p>i build in public. most of what i make ends up on <a href="https://github.com/dharunashokkumar" target="_blank" rel="noopener">github</a> — free public apis in go, clearing &amp; settlement infrastructure in rust, indian-market quant tooling in python, a virtualization manager in c, data-engineering platforms, and the odd knowledge hub. the numbers below are pulled live from the github api.</p>
+<header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>open source</h1>
+            <p>i build in public. most of what i make ends up on <a href="https://github.com/dharunashokkumar" target="_blank" rel="noopener">github</a> — free public apis in go, clearing &amp; settlement infrastructure in rust, indian-market quant tooling in python, a virtualization manager in c, data-engineering platforms, and the odd knowledge hub. the numbers below are pulled live from the github api.</p>
+            <p>i'm an open-source contributor. the pull requests further down are the proof: real changes, merged into other people's projects. in june 2026, <a href="https://mentorship.lfx.linuxfoundation.org" target="_blank" rel="noopener">lfx</a> funded my travel to the linux foundation's <strong>open source summit 2026 in mumbai (june 16-18)</strong>. <a href="/reflections/lfx-mumbai-2026">read the write-up →</a></p>
+          </div>
+          <div class="tile b-art t-purple">
+            <img class="sketch" src="img/sketch/opensource-puzzle.svg" alt="a marker sketch of puzzle pieces fitting together" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
+          </div>
+        </header>
 
-<p>i'm an open-source contributor. the pull requests further down are the proof: real changes, merged into other people's projects. in june 2026, <a href="https://mentorship.lfx.linuxfoundation.org" target="_blank" rel="noopener">lfx</a> funded my travel to the linux foundation's <strong>open source summit 2026 in mumbai (june 16-18)</strong>. <a href="/reflections/lfx-mumbai-2026">read the write-up →</a></p>
-
-<h1>by the numbers</h1>
+        <div class="b-grid">
+          <section class="tile wide">
+<h2>by the numbers</h2>
 
 <p class="mc-off" data-off="github" hidden></p>
 <ul class="mc-tiles">
@@ -173,8 +183,9 @@
 </figure>
 
 <div id="profile-link" class="profile-link"></div>
-
-<h1>featured work</h1>
+          </section>
+          <section class="tile wide">
+<h2>featured work</h2>
 <p>a few of the projects i'm most proud of. each links to the source — and, where it exists, a longer write-up.</p>
 
 <ul class="featured-projects">
@@ -216,8 +227,9 @@
 </ul>
 
 <p>all of this is free to use. if any of it saved you time, you can <a href="/contact#support">buy me a coffee →</a></p>
-
-<h1 id="contributions">recently merged pull requests</h1>
+          </section>
+          <section class="tile">
+<h2 id="contributions">recently merged pull requests</h2>
 
 <ul id="pr-list" class="repo-list">
   <li class="skeleton skeleton-repo"></li>
@@ -226,9 +238,12 @@
   <li class="skeleton skeleton-repo"></li>
   <li class="skeleton skeleton-repo"></li>
 </ul>
+          </section>
+        </div>
+
 
 </div><div id="footer">
-	<h1><a href="https://dharun.dev">dharun ashokkumar</a></h1><nav>
+	<p class="site-name"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav>
 	<ul><li><a href="/">home</a></li><li>
   <a href="/projects">projects</a></li><li>
   <a href="/reflections">reflections</a></li><li>

@@ -1,6 +1,9 @@
 changelog · dharun.dev
 ======================
 
+2026-12-14  site        redrew the whole site as tiles: every page,
+                         with new drawings for the projects and the
+                         indexes.
 2026-12-14  site        a new one-page resume pdf, and new selected
                          works on the resume: india api, d's labs, the
                          home server, logsutra.

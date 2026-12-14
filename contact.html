@@ -114,6 +114,7 @@
 		}
 		</script>
 	  <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -123,9 +124,9 @@
     <a class="skip-link" href="#content">skip to content</a>
 		<div id="container" class="contact-page">
 			<div id="header">
-				<h1>
+				<p class="site-name">
 					<a href="https://dharun.dev">Dharun Ashokkumar</a>
-				</h1>
+				</p>
 				<nav>
 					<ul>
 						<li><a href="/">home</a></li>
@@ -139,17 +140,26 @@
 			</div>
 
 			<div id="content" class="contact-content">
-				<h1>Contact</h1>
-				<p>Reach out for software development work, open-source collaboration, freelance projects, technical writing, or just to say hello. I typically respond within 24&ndash;48 hours.</p>
-				<img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/contact-envelope.svg" alt="" width="480" height="360" decoding="async">
+				<header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>Contact</h1>
+            <p>Reach out for software development work, open-source collaboration, freelance projects, technical writing, or just to say hello. I typically respond within 24&ndash;48 hours.</p>
+          </div>
+          <div class="tile b-art t-peach">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/contact-envelope.svg" alt="a marker sketch of an envelope" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-				<h2>Email</h2>
+        <div class="b-grid">
+          <section class="tile">
+<h2>Email</h2>
 				<p>The best way to reach me for any inquiry:</p>
 				<ul>
 					<li>general inquiries: <a href="mailto:me@dharun.dev?subject=Hello%20Dharun">me@dharun.dev</a> &middot; <a href="mailto:dharun.dak@gmail.com?subject=Hello%20Dharun">dharun.dak@gmail.com</a></li>
 				</ul>
-
-				<h2>Professional profiles</h2>
+          </section>
+          <section class="tile wide">
+<h2>Professional profiles</h2>
 				<p>Connect with me, view my work, or send a direct message through these platforms:</p>
 				<div class="contact-grid">
 					<div class="contact-card">
@@ -173,11 +183,9 @@
 						<a href="https://instagram.com/dharun_._ashok" target="_blank" rel="noopener noreferrer">instagram.com/dharun_._ashok</a>
 					</div>
 				</div>
-
-				<!-- Support: a Razorpay payment page (link) and payment button (embed).
-				     Both are configured in the Razorpay dashboard. The button script is
-				     loaded only on this page. -->
-				<h2 id="support">support my work</h2>
+          </section>
+          <section class="tile wide">
+<h2 id="support">support my work</h2>
 				<p>everything i build here is free. if something i made helped you, you can buy me a coffee. payments go through razorpay (upi, cards, netbanking).</p>
 				<div class="contact-grid">
 					<div class="contact-card">
@@ -191,8 +199,9 @@
 						<form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_Tot5ag4N4f3YQ9" async></script></form>
 					</div>
 				</div>
-
-				<h2>What I can help with</h2>
+          </section>
+          <section class="tile">
+<h2>What I can help with</h2>
 				<ul>
 					<li><strong>Freelance web development</strong> &mdash; full-stack websites and web applications</li>
 					<li><strong>Open-source collaboration</strong> &mdash; contributing to or maintaining projects together</li>
@@ -201,21 +210,26 @@
 					<li><strong>Technical writing</strong> &mdash; documentation, guides, and project write-ups</li>
 					<li><strong>Security research</strong> &mdash; penetration testing and cybersecurity discussions</li>
 				</ul>
-
-				<h2>Website and other links</h2>
+          </section>
+          <section class="tile t-purple">
+<h2>Website and other links</h2>
 				<ul>
 					<li>Main site: <a href="https://dharun.dev">dharun.dev</a></li>
 					<li>Projects: <a href="projects">projects</a></li>
 					<li>Reflections: <a href="reflections">reflections</a></li>
 					<li>Open source: <a href="opensource">open-source work</a></li>
 				</ul>
-
-				<h2>Location and availability</h2>
+          </section>
+          <section class="tile">
+<h2>Location and availability</h2>
 				<p>Based in <strong>India</strong> (IST, UTC+5:30). Available for remote collaboration across time zones. Open to freelance work, internship opportunities, and open-source partnerships.</p>
+          </section>
+        </div>
+
 			</div>
 
 			<div id="footer">
-				<h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+				<p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
 				<nav>
 					<ul>
 						<li><a href="/">home</a></li>

@@ -103,6 +103,7 @@
     </script>
     <link rel="stylesheet" href="css/editorial.css">
     <link rel="stylesheet" href="css/marker-chart.css?v=2">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -112,7 +113,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -126,13 +127,20 @@
       </div>
 
       <main id="content" class="short-page">
-        <h1>folding@home and boinc</h1>
-        <p class="page-meta">updated <time datetime="2026-12-03">3 december 2026</time> · spare cpu from <a href="/homelab">my home server</a>, given to science.</p>
-        <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/science-flask.svg" alt="" width="480" height="360" decoding="async">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>folding@home and boinc</h1>
+            <p class="page-meta">updated <time datetime="2026-12-03">3 december 2026</time> · spare cpu from <a href="/homelab">my home server</a>, given to science.</p>
+            <p>when my home server has cpu to spare, i give it to volunteer computing. <a href="https://foldingathome.org">folding@home</a> simulates how proteins move and fold, for research into diseases like cancer and alzheimer's. <a href="https://boinc.berkeley.edu">boinc</a> runs work for <a href="https://www.worldcommunitygrid.org">world community grid</a> and <a href="https://milkyway.cs.rpi.edu/milkyway/">milkyway@home</a>. i switch it on and off by hand, so some weeks it runs every night and some weeks it doesn't run at all.</p>
+          </div>
+          <div class="tile b-art t-green">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/science-flask.svg" alt="a marker sketch of a flask" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <p>when my home server has cpu to spare, i give it to volunteer computing. <a href="https://foldingathome.org">folding@home</a> simulates how proteins move and fold, for research into diseases like cancer and alzheimer's. <a href="https://boinc.berkeley.edu">boinc</a> runs work for <a href="https://www.worldcommunitygrid.org">world community grid</a> and <a href="https://milkyway.cs.rpi.edu/milkyway/">milkyway@home</a>. i switch it on and off by hand, so some weeks it runs every night and some weeks it doesn't run at all.</p>
-
-        <h2 id="live">live numbers</h2>
+        <div class="b-grid">
+          <section class="tile wide">
+<h2 id="live">live numbers</h2>
         <div data-sci>
         <p data-sci-status>these numbers load from folding@home's public stats, which needs javascript.</p>
         <ul class="mc-tiles">
@@ -144,8 +152,9 @@
         <p>folding@home runs as donor dharun.dak. boinc runs world community grid and milkyway@home through <a href="https://scienceunited.org">science united</a>, which has no public per-person page, so boinc credit lives on the server's own dashboard for now.</p>
         </div>
         <p class="page-meta"><span data-sci-fetched></span> the same numbers as json: <a href="/api/science">/api/science</a>.</p>
-
-        <h2 id="setup">how it's set up</h2>
+          </section>
+          <section class="tile t-blue">
+<h2 id="setup">how it's set up</h2>
         <dl class="label-rows">
           <div><dt>where</dt><dd>one container on the <a href="/homelab">proxmox ve</a> host, with 16 threads and 4 gb of memory. it doesn't start at boot; i turn it on when i want it.</dd></div>
           <div><dt>priority</dt><dd>the lowest the host has: nice 19, the idle scheduler and the smallest cpu weight. <a href="/projects/ds-labs">d's labs</a> and everything else always win, and science gets what's left.</dd></div>
@@ -154,21 +163,25 @@
           <div><dt>backups</dt><dd>none, on purpose. work units are throwaway and the identity is saved separately, so the container can be rebuilt from its script.</dd></div>
           <div><dt>network</dt><dd>it can reach the projects' servers, but not the rest of my home network apart from shipping its logs. nothing in it is reachable from the internet.</dd></div>
         </dl>
-
-        <h2 id="heat">keeping the power stage cool</h2>
+          </section>
+          <section class="tile">
+<h2 id="heat">keeping the power stage cool</h2>
         <p>the weak point on this board is the power stage around the cpu, not the cpu. in a load test, 15 cores of science pulled 89 watts at the cpu package and the power stage settled at 62 degrees. a check on the host runs every 30 seconds: if the power stage stays above 85 degrees for two minutes, it shuts the science container down and sends a notification to my phone. i'm two thousand kilometres away, so it has to look after itself.</p>
-
-        <h2 id="counting">what it counts</h2>
+          </section>
+          <section class="tile">
+<h2 id="counting">what it counts</h2>
         <p>a small program on the server keeps lifetime totals that survive the container being off: energy used (the cpu package's power times the container's share of the busy cores, so the wall draw is higher), cpu core-hours, hours switched on, and every on-to-off session. it also checks folding@home's public stats every half hour. the totals go to grafana, next to the rest of the server's monitoring.</p>
-
-        <h2 id="questions">questions</h2>
+          </section>
+          <section class="tile t-purple">
+<h2 id="questions">questions</h2>
         <h3>does it slow the server down?</h3>
         <p>not noticeably. science runs at the lowest priority on the machine, so anything else that wants the cpu gets it first. what it does cost is power and heat, which is why it's on demand.</p>
         <h3>why both folding@home and boinc?</h3>
         <p>folding@home is one project with one goal. boinc is a platform for many projects; science united picks them for me by topic. running both splits the cpu between biology and astronomy.</p>
         <h3>can i do this at home?</h3>
         <p>yes. <a href="https://foldingathome.org/start-folding/">install the folding@home client</a>, or <a href="https://scienceunited.org">sign up with science united</a> for boinc. on a desktop, set it to run only when the computer is idle.</p>
-
+          </section>
+        </div>
         <nav class="related" aria-label="related">
           <h2>read next</h2>
           <ul>
@@ -178,6 +191,7 @@
             <li><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li>
           </ul>
         </nav>
+
       </main>
       <div id="footer">
         <nav>

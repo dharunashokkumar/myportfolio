@@ -99,6 +99,7 @@
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
     <link rel="stylesheet" href="../css/notes.css">
+    <link rel="stylesheet" href="../css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -108,7 +109,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -122,15 +123,22 @@
       </div>
 
       <article id="content">
-        <p class="list-note"><a href="/explainers">← explainers</a></p>
-        <h1>how to run a public service from a home server</h1>
-        <p class="inline-meta">explainer · self-hosting · <time datetime="2026-11-11">11 november 2026</time></p>
+        <header class="b-hero">
+          <div class="tile b-title">
+            <p class="list-note"><a href="/explainers">← explainers</a></p>
+            <h1>how to run a public service from a home server</h1>
+            <p class="inline-meta">explainer · self-hosting · <time datetime="2026-11-11">11 november 2026</time></p>
+          </div>
+        </header>
 
-        <p class="answer">to run a public service from a home server, don't open ports on your router. run an outbound tunnel from the server to an edge network, and let the edge take the public traffic. then design for the house itself: the address changes, the power cuts out, the router forgets things, and nobody is there to press a button. make each of those a normal event the server recovers from on its own.</p>
+        <div class="tile b-read">
+<p class="answer">to run a public service from a home server, don't open ports on your router. run an outbound tunnel from the server to an edge network, and let the edge take the public traffic. then design for the house itself: the address changes, the power cuts out, the router forgets things, and nobody is there to press a button. make each of those a normal event the server recovers from on its own.</p>
 
         <p>that's the whole answer. the rest of this page is the worked example: the box that runs <a href="/projects/ds-labs">d's labs</a> and about thirty other services from my family's home, while i'm two thousand kilometres away.</p>
+        </div>
 
-        <h2>why not just forward a port</h2>
+        <div class="tile b-read">
+<h2>why not just forward a port</h2>
         <p>the textbook way is to forward ports 80 and 443 on the router to the server and point a dns record at your public address. at home, three things break that.</p>
         <ul>
           <li>the isp blocks inbound web ports. mine does.</li>
@@ -146,8 +154,10 @@
           <div><dt>in the house</dt><dd>the tunnel daemon, in its own small container, hands each request to the service.</dd></div>
           <div><dt>the router</dt><dd>nothing listens on it. there is no port to scan.</dd></div>
         </dl>
+        </div>
 
-        <h2>the house is the hard part</h2>
+        <div class="tile b-read">
+<h2>the house is the hard part</h2>
         <p>getting traffic in takes an afternoon. keeping the service up when nobody is home takes the rest of the month. every decision gets one test: is this safe to do from two thousand kilometres away?</p>
 
         <h3>power cuts</h3>
@@ -173,16 +183,20 @@
 
         <h3>a dead server can't report its own death</h3>
         <p>monitoring that runs on the box goes down with the box. something outside has to check it. mine checks every minute from the outside, and a power cut sends exactly two pushes to my phone: down, and back. if an alert doesn't need me to do something, it shouldn't exist.</p>
+        </div>
 
-        <h2>where it breaks</h2>
+        <div class="tile b-read">
+<h2>where it breaks</h2>
         <ul>
           <li><strong>the edge sees your traffic.</strong> the tunnel's https ends at the edge network, so you're trusting it with what passes through. put a login in front of anything sensitive, and keep the really private things off the tunnel entirely.</li>
           <li><strong>request size limits.</strong> an edge network can cap the size of one request. cloudflare's free plan caps a request body at 100 mb, so my file sync uploads in 50 mb chunks.</li>
           <li><strong>tests that miss a path.</strong> turning on the firewall silently broke private-network access to the guests. my rollout test passed because it never tried from a private-network device to a guest. the test does now.</li>
           <li><strong>tools with too much reach.</strong> my ai assistant once deleted the server's <code>/dev/null</code> with a stray command, and ssh died with it. only the physical console could fix it. now a guard blocks destructive commands, and a timer recreates the file within thirty seconds.</li>
         </ul>
+        </div>
 
-        <h2>the short version</h2>
+        <div class="tile b-read">
+<h2>the short version</h2>
         <ol>
           <li>tunnel out; open nothing in.</li>
           <li>make a power cut boring, then cause one on purpose.</li>
@@ -192,6 +206,7 @@
         </ol>
 
         <p class="cite-as">cite as: dharun ashokkumar, "how to run a public service from a home server", dharun.dev, 11 november 2026. <a href="/explainers/home-server-public-service.txt">plain-text version</a>.</p>
+        </div>
 
         <nav class="related" aria-label="related">
           <h2>read next</h2>
@@ -202,6 +217,7 @@
             <li><a href="/projects/india-api">india api</a>, the other service it runs</li>
           </ul>
         </nav>
+
       </article>
       <div id="footer">
         <nav>

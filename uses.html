@@ -84,6 +84,7 @@
     }
     </script>
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -93,7 +94,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -107,11 +108,19 @@
       </div>
 
       <main id="content" class="short-page">
-        <h1>uses</h1>
-        <p class="page-meta">updated <time datetime="2026-12-01">1 december 2026</time> · the things i actually use, not the things i'd like to.</p>
-        <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/uses-keyboard.svg" alt="" width="480" height="360" decoding="async">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>uses</h1>
+            <p class="page-meta">updated <time datetime="2026-12-01">1 december 2026</time> · the things i actually use, not the things i'd like to.</p>
+          </div>
+          <div class="tile b-art t-peach">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/uses-keyboard.svg" alt="a marker sketch of a keyboard" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <h2>at my desk</h2>
+        <div class="b-grid">
+          <section class="tile">
+<h2>at my desk</h2>
         <dl class="label-rows">
           <div><dt>laptop</dt><dd>a lenovo loq 15. it's the machine everything else is driven from.</dd></div>
           <div><dt>os</dt><dd>fedora linux.</dd></div>
@@ -119,16 +128,18 @@
           <div><dt>shell</dt><dd>bash.</dd></div>
           <div><dt>pair</dt><dd>claude code, as a pair programmer and a pair sysadmin. every change it makes to the server gets a changelog entry and a rollback, and anything risky needs my yes.</dd></div>
         </dl>
-
-        <h2>languages</h2>
+          </section>
+          <section class="tile t-blue">
+<h2>languages</h2>
         <dl class="label-rows">
           <div><dt>systems</dt><dd>rust, go and c.</dd></div>
           <div><dt>data and markets</dt><dd>python.</dd></div>
           <div><dt>interfaces</dt><dd>javascript and typescript. kotlin for android.</dd></div>
           <div><dt>this site</dt><dd>html, css and a little javascript. no framework, no build. <a href="/colophon">more in the colophon</a>.</dd></div>
         </dl>
-
-        <h2>the home server</h2>
+          </section>
+          <section class="tile">
+<h2>the home server</h2>
         <p>one box at home, built in october 2026. the full spec, the diagram and what broke are on <a href="/homelab">the homelab page</a>.</p>
         <dl class="label-rows">
           <div><dt>cpu</dt><dd>intel core i9-14900k, capped at 90 watts sustained.</dd></div>
@@ -136,8 +147,9 @@
           <div><dt>disks</dt><dd>1 tb nvme for the system, 2 tb nas hard drive for data.</dd></div>
           <div><dt>hypervisor</dt><dd>proxmox ve.</dd></div>
         </dl>
-
-        <h2>what i self-host</h2>
+          </section>
+          <section class="tile">
+<h2>what i self-host</h2>
         <dl class="label-rows">
           <div><dt>photos and files</dt><dd>immich and nextcloud, which replaced google photos and drive.</dd></div>
           <div><dt>everyday</dt><dd>vaultwarden for passwords, paperless-ngx for documents (with tamil and hindi ocr), freshrss, karakeep, n8n, and forgejo for private git.</dd></div>
@@ -146,6 +158,9 @@
           <div><dt>backups</dt><dd>nightly proxmox backups plus a second, deduplicated copy with restic.</dd></div>
           <div><dt>my own things</dt><dd><a href="/projects/ds-labs">d's labs</a> and <a href="/projects/india-api">india api</a>, my free public apis for indian developers.</dd></div>
         </dl>
+          </section>
+        </div>
+
       </main>
       <div id="footer">
         <nav>

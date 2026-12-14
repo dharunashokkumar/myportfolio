@@ -25,6 +25,7 @@
     <link rel="stylesheet" type="text/css" href="/css/responsive.css">
     <link rel="stylesheet" type="text/css" href="/css/modules.css">
     <link rel="stylesheet" href="/css/editorial.css">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -34,9 +35,9 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container">
         <div id="header">
-	        <h1>
+	        <p class="site-name">
                 <a href="https://dharun.dev">Dharun Ashokkumar</a>
-            </h1>
+            </p>
             <nav>
 	            <ul>
                     <li>
@@ -62,12 +63,22 @@
         </div>
         <div id="content">
             <div class="short-page">
-            <h2>404</h2>
+            <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>404</h1>
             <p class="answer">you are in a directory with no index. it is dark, and the url you typed is not here.</p>
-            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="/img/sketch/notfound-signpost.svg" alt="" width="480" height="360" decoding="async">
             <p>exits are <a href="/">home</a>, <a href="/projects">projects</a>, and <a href="javascript:history.back()" onclick="history.back(); return false;">back</a>.</p>
             <p>there is a <a href="/changelog">changelog</a> on the floor. it might say where the page went.</p>
             <p class="small-note">if a link on this site brought you here, <a href="mailto:me@dharun.dev?subject=broken%20link">tell me what broke</a>.</p>
+          </div>
+          <div class="tile b-art t-peach">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="/img/sketch/notfound-signpost.svg" alt="a marker sketch of a signpost pointing nowhere" width="480" height="360" decoding="async">
+          </div>
+        </header>
+
+        <div class="b-grid">
+        </div>
+
             </div>
       </div><div id="footer">
         <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>

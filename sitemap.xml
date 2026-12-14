@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <!-- hand-maintained. galley/, vault and design-system/ stay out on purpose. -->
 
   <url>
     <loc>https://dharun.dev/</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/dslabs-stack.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/sketch/tunnel-path.svg</image:loc></image:image>
   </url>
 
   <url>
@@ -14,171 +16,211 @@
 
   <url>
     <loc>https://dharun.dev/now</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/now-calendar.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/projects-toolbox.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/ds-labs</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/laptop-lab.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/sketch/dslabs-stack.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/homelab</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/home-server.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/sketch/homelab-traffic.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/science</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/science-flask.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://dharun.dev/stats</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/stats-board.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/explainers</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/explainers-board.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/explainers/home-server-public-service</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/tunnel-path.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/reflections-notebook.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/ham-radio-licence-india</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/ham-radio.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/sketch/ham-timeline.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/sketch/ham-scores.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/sketch/ham-station.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/home-server</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/home-server.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/lfx-mumbai-2026</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/lfx-suitcase.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/clearing-engine</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/clearing-scale.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/backtest-costs</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/backtest-receipt.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/rust-slower</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/rust-stopwatch.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/building-in-public</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/public-window.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/vmmanager-in-c</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/vm-boxes.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/changelog</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/changelog-notebook.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/uses</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/uses-keyboard.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/colophon</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/terminal.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/resume</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/resume-clipboard.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/opensource</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/opensource-puzzle.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/contact</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/contact-envelope.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/india-api</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/india-api-cabinet.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/sketch/india-api-refresh.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/termcall</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/termcall-phone.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/dropbin</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/dropbin-terminal.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/open-clearing-engine</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/clearing-scale.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/indie-market-analyst</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/market-lens.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/alt-data-platform-india</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/altdata-ledgers.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/vmmanager</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/vm-boxes.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/aisoul</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/aisoul-chat.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/logsutra</loc>
     <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/logsutra-funnel.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/rler</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/rler-candles.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/cs-archive</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/sketch/csarchive-box.svg</image:loc></image:image>
   </url>
 
 </urlset>

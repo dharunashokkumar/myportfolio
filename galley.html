@@ -6,7 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Galley</title>
+    <title>galley: small browser experiments · dharun ashokkumar</title>
+    <meta name="description" content="a galley of small interactive experiments: interfaces, loaders, shaders, dashboards and other browser things.">
 
 
 
@@ -23,24 +24,27 @@
     <link rel="stylesheet" type="text/css" href="css/components.css">
     <link rel="stylesheet" type="text/css" href="css/responsive.css">
     <link rel="stylesheet" type="text/css" href="css/modules.css">
+    <link rel="stylesheet" href="css/bento.css?v=10">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Dharun Ashokkumar">
-    <meta property="og:title" content="Galley">
-    <meta property="og:description" content="A galley of small interactive experiments — interfaces, loaders, shaders, dashboards, and other browser things.">
+    <meta property="og:site_name" content="dharun ashokkumar">
+    <meta property="og:title" content="galley: small browser experiments">
+    <meta property="og:description" content="a galley of small interactive experiments: interfaces, loaders, shaders, dashboards and other browser things.">
     <meta property="og:url" content="https://dharun.dev/galley">
-    <meta property="og:image" content="https://dharun.dev/favicon/favicon.png">
-    <meta property="og:image:alt" content="Galley of interactive experiments">
+    <meta property="og:image" content="https://dharun.dev/img/og/galley.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="galley: small browser experiments, with a marker sketch of a jar of pencils">
     <meta property="og:locale" content="en_GB">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@dharuna457">
     <meta name="twitter:creator" content="@dharuna457">
-    <meta name="twitter:title" content="Galley">
-    <meta name="twitter:description" content="A galley of small interactive experiments — interfaces, loaders, shaders, dashboards, and other browser things.">
-    <meta name="twitter:image" content="https://dharun.dev/favicon/favicon.png">
+    <meta name="twitter:title" content="galley: small browser experiments">
+    <meta name="twitter:description" content="a galley of small interactive experiments: interfaces, loaders, shaders, dashboards and other browser things.">
+    <meta name="twitter:image" content="https://dharun.dev/img/og/galley.png">
 
     <!-- Schema.org structured data -->
     <script type="application/ld+json">
@@ -81,7 +85,7 @@
   </head>
   <body>
     <div id="container" class="projects-page"><div id="header">
-	<h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1><nav>
+	<p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p><nav>
 	<ul><li>
 				<a href="/">home</a>
 			</li><li>
@@ -97,18 +101,22 @@
 			</li></ul>
 </nav>
 </div><div id="content">
-        <p>a galley of small, self-contained browser experiments — one page, one idea each. ui sketches, shaders, dashboards, interaction studies.</p>
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>experiments</h1>
+            <p class="list-note">most recently added first. each one is a single static file — open the link to run it.</p>
+            <div class="lede"><p>a galley of small, self-contained browser experiments — one page, one idea each. ui sketches, shaders, dashboards, interaction studies.</p></div>
+          </div>
+          <div class="tile b-art t-green">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/galley-jar.svg" alt="a marker sketch of a jar of small experiments" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-
-<h1>experiments</h1>
-<p class="list-note">most recently added first. each one is a single static file — open the link to run it.</p>
-<img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/galley-jar.svg" alt="" width="480" height="360" decoding="async">
-<!-- start: archive list -->
-<ul class="archive thumblist">
+        <ul class="archive thumblist">
 <li>
   <a href="/galley/vivarium">
     <div class="thumbnail">
-      <img src="/favicon/favicon.png" alt="Vivarium" width="128" height="128" />
+      <img loading="lazy" src="/favicon/favicon.png" alt="Vivarium" width="128" height="128" />
     </div>
     <p>
       <span class="title">vivarium</span>
@@ -121,7 +129,7 @@
 <li>
   <a href="/galley/starlit-void">
     <div class="thumbnail">
-      <img src="/favicon/favicon.png" alt="StarlitVoid" width="128" height="128" />
+      <img loading="lazy" src="/favicon/favicon.png" alt="StarlitVoid" width="128" height="128" />
     </div>
     <p>
       <span class="title">starlit void</span>
@@ -134,7 +142,7 @@
 <li>
   <a href="/galley/self-critiquing-page">
     <div class="thumbnail">
-      <img src="/favicon/favicon.png" alt="Self-Critiquing Page" width="128" height="128" />
+      <img loading="lazy" src="/favicon/favicon.png" alt="Self-Critiquing Page" width="128" height="128" />
     </div>
     <p>
       <span class="title">self-critiquing page</span>
@@ -147,7 +155,7 @@
 <li>
   <a href="/galley/city-from-a-seed">
     <div class="thumbnail">
-      <img src="/favicon/favicon.png" alt="City from a Seed" width="128" height="128" />
+      <img loading="lazy" src="/favicon/favicon.png" alt="City from a Seed" width="128" height="128" />
     </div>
     <p>
       <span class="title">city from a seed</span>
@@ -418,6 +426,7 @@
 	</a>
 </li>
 </ul>
+
 <!-- end: archive list -->
 
       </div><div id="footer">

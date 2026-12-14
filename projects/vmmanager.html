@@ -78,6 +78,7 @@
     }
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -87,7 +88,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -101,21 +102,20 @@
       </div>
 
       <div id="content">
-        <div class="project-hero">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <div class="project-hero">
           <span class="kicker">c · gtk4 · systems</span>
           <h1>vmmanager</h1>
           <p class="tagline">a native gtk4 desktop app for managing qemu/kvm virtual machines and incus/lxd containers — from one window.</p>
         </div>
-          <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="../img/sketch/vm-boxes.svg" alt="" width="480" height="360" decoding="async">
-
-        <div class="project-actions">
+            <div class="project-actions">
           <a class="btn-ghost" href="https://github.com/dharunashokkumar/VnCmgr" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             view source on github
           </a>
         </div>
-
-        <div class="tag-row">
+            <div class="tag-row">
           <span class="tag">c</span>
           <span class="tag">gtk4</span>
           <span class="tag">libvirt</span>
@@ -127,10 +127,14 @@
           <span class="tag">linux</span>
           <span class="tag">gpl-3.0</span>
         </div>
+          </div>
+          <div class="tile b-art t-purple">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="../img/sketch/vm-boxes.svg" alt="a marker sketch of stacked virtual machine boxes" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <hr class="dotted">
-
-        <h2>what it is</h2>
+        <div class="tile b-read">
+<h2>what it is</h2>
         <p>think proxmox — but as a compiled c binary on your desktop. a native desktop interface using gtk4, libvirt, and libcurl. one binary that manages both qemu/kvm virtual machines and incus/lxd containers from a single gtk4 interface.</p>
         <p>i wrote it in c on purpose. i wanted to talk to libvirt directly as a c library, drive the incus rest api over its unix socket with libcurl, and feel where the real complexity in virtualization management lives — instead of letting a high-level framework hide it from me.</p>
 
@@ -140,7 +144,10 @@
           <p><strong>scope:</strong> a desktop management client for an existing virtualization setup. it depends on the relevant host services and libraries.</p>
           <p><a href="https://github.com/dharunashokkumar/VnCmgr">inspect the source and setup ↗</a></p>
         </section>
-        <h2>what it does</h2>
+        </div>
+
+        <div class="tile b-read">
+<h2>what it does</h2>
         <div class="feat-list">
           <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>dashboard</strong> — real-time cpu, ram, and disk monitoring plus vm/container counts, refreshing every few seconds</span></div>
           <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>virtual machines</strong> — create, start, shut down, pause, resume, reboot, force-stop, and delete kvm vms via libvirt</span></div>
@@ -169,8 +176,10 @@
           <div class="demo-controls" hidden data-vm-buttons></div>
           <p class="demo-status" data-vm-state role="status" aria-live="polite"></p>
         </section>
+        </div>
 
-        <h2>architecture</h2>
+        <div class="tile b-read">
+<h2>architecture</h2>
         <p>the gui is two gtk4 panels — one for vms, one for containers. underneath, the vm panel speaks to <strong>libvirt</strong> as a c library, and the container panel speaks the <strong>incus rest api</strong> through libcurl over a unix socket. those two adapters fan out to qemu/kvm and incus/lxd respectively. that's the whole shape: a thin, honest layer over the tools that already do the heavy lifting.</p>
 
         <div class="spec-grid">
@@ -189,6 +198,8 @@
           </dl>
           <p><a href="/reflections/vmmanager-in-c">why i wrote a vm manager in c →</a></p>
         </section>
+        </div>
+
         <nav class="related" aria-label="related">
           <h2>read next</h2>
           <ul>
@@ -197,9 +208,10 @@
             <li><a href="/homelab">the proxmox box at home</a></li>
           </ul>
         </nav>
-        <hr>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a></p>
+        </div>
 
-        <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a></p>
       </div>
 
       <div id="footer">

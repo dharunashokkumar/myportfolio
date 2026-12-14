@@ -137,6 +137,7 @@
     </script>
     <link rel="stylesheet" href="../css/editorial.css">
     <link rel="stylesheet" href="../css/notes.css">
+    <link rel="stylesheet" href="../css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -146,7 +147,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -160,20 +161,31 @@
       </div>
 
       <div id="content">
-        <p class="list-note"><a href="/reflections">← reflections</a></p>
-        <h1>zero to vu36da: how i got a ham radio licence in india in ten days</h1>
-        <p class="inline-meta">2026.11 · amateur radio, asoc exam · <time datetime="2026-11-13">13 november 2026</time></p>
-        <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="../img/sketch/ham-radio.svg" alt="" width="480" height="360" decoding="async">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <p class="list-note"><a href="/reflections">← reflections</a></p>
+            <h1>zero to vu36da: how i got a ham radio licence in india in ten days</h1>
+            <p class="inline-meta">2026.11 · amateur radio, asoc exam · <time datetime="2026-11-13">13 november 2026</time></p>
+          </div>
+          <div class="tile b-art t-blue">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="../img/sketch/ham-radio.svg" alt="a marker sketch of a ham radio set" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <p>on 24 october 2026 i applied for an amateur radio licence. on 3 november the wireless planning and coordination wing of the department of telecommunications issued it, with the callsign <strong>vu36da</strong>, valid for twenty years. in between there was a four-day crash plan, a mock test i rushed and nearly failed, eleven wrong answers in a public answer key, and an exam at the wireless monitoring station in jalandhar. this is the whole thing, scores included, the bad ones too.</p>
+        <div class="tile b-read">
+<p>on 24 october 2026 i applied for an amateur radio licence. on 3 november the wireless planning and coordination wing of the department of telecommunications issued it, with the callsign <strong>vu36da</strong>, valid for twenty years. in between there was a four-day crash plan, a mock test i rushed and nearly failed, eleven wrong answers in a public answer key, and an exam at the wireless monitoring station in jalandhar. this is the whole thing, scores included, the bad ones too.</p>
+        </div>
 
-        <h2 id="why">why a radio licence</h2>
+        <div class="tile b-read">
+<h2 id="why">why a radio licence</h2>
 
         <p>i'm a computer science student. my home is in namakkal, tamil nadu. my college is in punjab, about two and a half thousand kilometres away. i already run <a href="/reflections/home-server">a server at home</a> that i manage from my hostel, so the idea of a radio at home that i could also reach from here was hard to let go of. the first goal was to talk over radio between the two places. the longer one is to make contacts abroad on hf.</p>
 
         <p>in india you can't transmit on amateur bands without a licence, and the licence needs an exam: the amateur station operator's certificate, or asoc. there are two grades, restricted and general. restricted is the entry grade and has no morse test, so that's where i started.</p>
+        </div>
 
-        <h2 id="facts">the short version</h2>
+        <div class="tile b-read">
+<h2 id="facts">the short version</h2>
 
         <table class="plain">
           <tbody>
@@ -188,8 +200,10 @@
             <tr><th scope="row">cost</th><td>₹100 exam fee. every study resource i used was free</td></tr>
           </tbody>
         </table>
+        </div>
 
-        <h2 id="timeline">the timeline</h2>
+        <div class="tile b-read">
+<h2 id="timeline">the timeline</h2>
 
         <img class="sketch" loading="lazy" style="max-width:24rem;margin:1.2rem auto 1rem" src="../img/sketch/ham-timeline.svg" alt="a ruler of ten days with pins on the days that mattered, a flag on exam day and a star on licence day" width="480" height="360" decoding="async">
         <dl class="label-rows">
@@ -202,8 +216,10 @@
         </dl>
 
         <p>the readiness check said 85% before i'd studied anything. that number lied to me a little. it was a twenty-question quiz, and it made the exam feel closer than it was. the first real topic quiz, on basic electricity, came back at 50%.</p>
+        </div>
 
-        <h2 id="apply">how to apply, step by step</h2>
+        <div class="tile b-read">
+<h2 id="apply">how to apply, step by step</h2>
 
         <p>this is the process as i went through it in october 2026. the portal is <a href="https://saralsanchar.gov.in" target="_blank" rel="noopener">saral sanchar</a>, run by the department of telecommunications.</p>
 
@@ -221,8 +237,10 @@
         <p>two gotchas. the portal showed <em>"not verified! plz upload again"</em> next to my station proof, but the pdf was fine and nothing needed re-uploading. and i'd left the passport-validity field blank on the self-declaration, so i emailed the examiner a corrected copy. small things, but with a four-day window you don't want to be fixing paperwork.</p>
 
         <p>the pass mark is <strong>40% of total marks</strong>, under rule 5(5) of the 2024 rules.<span class="sidenote-ref" aria-hidden="true"></span><small class="sidenote"><span class="note-kind">note</span> read the rules pdf yourself. it's short, it's free on the department of telecommunications site, and a whole section of the exam is about it.</small> that sounds low. it isn't a reason to relax: my one rushed mock landed at 60%, which is a pass on paper and a coin toss on the day.</p>
+        </div>
 
-        <h2 id="plan">the four-day crash plan</h2>
+        <div class="tile b-read">
+<h2 id="plan">the four-day crash plan</h2>
 
         <p>i'd planned four weeks. on monday the admit card said friday. so i cut the syllabus into four days, theory first, rules after, mocks last.</p>
 
@@ -244,8 +262,10 @@
         <p>after every quiz i drilled only the questions i'd missed, again and again, until they were fixed. not the whole quiz. just the misses. that one habit did more than any resource.</p>
 
         <p>everything was free: the readiness check on asoc prep india, the tests and question pools from <a href="https://rajana.in" target="_blank" rel="noopener">vu2jxm's site</a>, the official 2024 amateur service rules, and <a href="https://lcwo.net" target="_blank" rel="noopener">lcwo.net</a> for morse later. i skipped the ₹300 premium tier on the prep site and wrote my own quizzes instead.</p>
+        </div>
 
-        <h2 id="scores">every score, including the bad ones</h2>
+        <div class="tile b-read">
+<h2 id="scores">every score, including the bad ones</h2>
 
         <img class="sketch" loading="lazy" style="max-width:24rem;margin:1.2rem auto 1rem" src="../img/sketch/ham-scores.svg" alt="a bar for each practice score in order, peach for the low ones, dashed tops where a redo went higher, and a flag for the exam" width="480" height="360" decoding="async">
         <table class="plain">
@@ -269,8 +289,10 @@
         <p>two 50s on monday. that's what the start of a topic looks like when you actually test yourself. both turned into 88% and 100% within hours, because the drill was only the misses.</p>
 
         <p>the line that taught me the most is the 60%. it was a real-style test, theory and rules, and i finished it in under fourteen minutes. theory came back at 48%, rules at 72%. i knew the material. i just wasn't reading the questions. on exam day i made myself slow down and read every option, and every question twice when it said <em>not</em>.</p>
+        </div>
 
-        <h2 id="traps">the traps that nearly got me</h2>
+        <div class="tile b-read">
+<h2 id="traps">the traps that nearly got me</h2>
 
         <p>these are the questions i got wrong more than once. if you're sitting the asoc exam, check yourself against each one.</p>
 
@@ -290,14 +312,18 @@
         </table>
 
         <p>and two that aren't facts at all: reading <em>not</em> questions too fast, and rushing. the second one is the 60% above.</p>
+        </div>
 
-        <h2 id="answer-keys">don't trust the answer key</h2>
+        <div class="tile b-read">
+<h2 id="answer-keys">don't trust the answer key</h2>
 
         <p>on thursday i drilled all 169 questions from three public question pools. eleven of the keyed answers were wrong when i checked them against the textbook and the rules.<span class="sidenote-ref" aria-hidden="true"></span><small class="sidenote"><span class="note-kind">note</span> eleven out of 169 is about one in fifteen. enough to quietly teach you the wrong thing if you memorise keys instead of understanding them.</small> if i'd memorised the keys, i'd have walked in knowing eleven wrong things with full confidence.</p>
 
         <p>it's the same lesson as everywhere else in engineering: a source being popular doesn't make it correct. when a key disagrees with the rules, the rules win. when it disagrees with the physics, work it out.</p>
+        </div>
 
-        <h2 id="exam-day">exam day at wms jalandhar</h2>
+        <div class="tile b-read">
+<h2 id="exam-day">exam day at wms jalandhar</h2>
 
         <p>friday 30 october, 2 pm, at the wireless monitoring station in jalandhar. i did light revision in the morning, nothing new, and got there early. i took my time, which after thursday felt strange, and read every <em>not</em> twice.</p>
 
@@ -306,8 +332,10 @@
         <p>at the centre i got talking to another candidate, a ham who already held a restricted licence and was there to sit the general exam. he later added me to the <strong>panjab amateur radio society</strong> group. it's a small thing, but it's how this hobby works: the people already in it pull you in.</p>
 
         <p>the licence certificate came through on 3 november. callsign vu36da. a few days later i was listed on qrz.com.</p>
+        </div>
 
-        <h2 id="college">can i operate from college?</h2>
+        <div class="tile b-read">
+<h2 id="college">can i operate from college?</h2>
 
         <p>this was my first question after passing. my station is registered at home in tamil nadu, and i live in punjab for most of the year. my reading of the 2024 rules:</p>
 
@@ -318,8 +346,10 @@
         </ul>
 
         <p>restricted grade limits are <strong>50 w on hf voice</strong> and <strong>10 w on 6 m, 2 m and 70 cm</strong>. the 30 m band is general grade only.</p>
+        </div>
 
-        <h2 id="station">what i'm building next</h2>
+        <div class="tile b-read">
+<h2 id="station">what i'm building next</h2>
 
         <p>a licence with no radio is just a certificate. this is the plan.</p>
 
@@ -337,8 +367,10 @@
           <li><strong>portable:</strong> i want to operate outdoors. the budget is around ₹10,000 for a portable radio that reaches as far as possible.</li>
           <li><strong>the general grade:</strong> it includes morse, so i'm learning on lcwo.net.</li>
         </ul>
+        </div>
 
-        <h2 id="faq">questions people ask me</h2>
+        <div class="tile b-read">
+<h2 id="faq">questions people ask me</h2>
 
         <h3>how long does it take to get a ham radio licence in india?</h3>
         <p>for me, ten days: applied 24 october 2026, exam 30 october, licence issued 3 november. the admit card came only four days before the exam, so start studying before you apply.</p>
@@ -357,16 +389,18 @@
 
         <h3>what power can a restricted grade operator use?</h3>
         <p>50 w on hf voice and 10 w on 6 m, 2 m and 70 cm. the 30 m band is general grade only.</p>
+        </div>
 
-        <h2 id="learned">what i actually learned</h2>
+        <div class="tile b-read">
+<h2 id="learned">what i actually learned</h2>
 
         <p>not just ohm's law. what i learned was how to learn fast without fooling myself: explanation before quiz, drill only the misses, check the key against the source, and slow down when you think you already know. a 60% in fourteen minutes taught me more than the 100s did.</p>
 
         <p>if you hear vu36da on the air, that's me. 59, not 599.</p>
 
         <p class="cite-as">cite as: dharun ashokkumar, "zero to vu36da: how i got a ham radio licence in india in ten days", dharun.dev, 13 november 2026.</p>
+        </div>
 
-        <hr class="dotted">
         <nav class="related" aria-label="related">
           <h2>read next</h2>
           <ul>
@@ -375,7 +409,10 @@
             <li><a href="/homelab">the homelab, its spec and its incidents</a></li>
           </ul>
         </nav>
-        <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        <div class="tile b-credit">
+          <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
+        </div>
+
       </div>
 
       <div id="footer">

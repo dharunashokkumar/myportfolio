@@ -113,6 +113,7 @@
     <link rel="stylesheet" type="text/css" href="css/modules.css">
     <link rel="stylesheet" type="text/css" href="css/resume.css">
     <link rel="stylesheet" href="css/editorial.css">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -122,9 +123,9 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="resume-page">
       <div id="header">
-        <h1>
+        <p class="site-name">
           <a href="https://dharun.dev">Dharun Ashokkumar</a>
-        </h1>
+        </p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -140,12 +141,17 @@
       <div id="content">
         <div class="cv">
 
-          <h1>resume</h1>
-          <p class="cv-intro">this is the longer, browsable version. i'm a student and <span class="highlight">open-source contributor</span>, currently doing my btech in computer science at <span class="lpu-inline-badge"><img src="img/lpulogo.webp" alt="" class="lpu-inline-logo" aria-hidden="true" width="64" height="64" /><a href="https://www.lpu.in/" target="_blank" class="lpu-inline-link">lovely professional university</a></span>, punjab. i build backend services and run the infrastructure under them: a public api, a lab platform, and the proxmox server at home they both run on. most of what i know came from building those and breaking a few of them first. the one-page pdf is at the bottom; the expanded story is in the sections below.</p>
-          <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/resume-clipboard.svg" alt="" width="480" height="360" decoding="async">
+          <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>resume</h1>
+            <p class="cv-intro">this is the longer, browsable version. i'm a student and <span class="highlight">open-source contributor</span>, currently doing my btech in computer science at <span class="lpu-inline-badge"><img src="img/lpulogo.webp" alt="" class="lpu-inline-logo" aria-hidden="true" width="64" height="64" /><a href="https://www.lpu.in/" target="_blank" class="lpu-inline-link">lovely professional university</a></span>, punjab. i build backend services and run the infrastructure under them: a public api, a lab platform, and the proxmox server at home they both run on. most of what i know came from building those and breaking a few of them first. the one-page pdf is at the bottom; the expanded story is in the sections below.</p>
+          </div>
+          <div class="tile b-art t-blue">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/resume-clipboard.svg" alt="a marker sketch of a clipboard with a resume" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-          <!-- capabilities -->
-          <details class="cv-section">
+        <details class="cv-section">
             <summary class="cv-summary">
               <h2 class="cv-label">capabilities</h2>
             </summary>
@@ -184,9 +190,7 @@
               </div>
             </div>
           </details>
-
-          <!-- experience -->
-          <details class="cv-section">
+        <details class="cv-section">
             <summary class="cv-summary">
               <h2 class="cv-label">experience</h2>
             </summary>
@@ -217,9 +221,7 @@
               </div>
             </div>
           </details>
-
-          <!-- selected works -->
-          <details class="cv-section">
+        <details class="cv-section">
             <summary class="cv-summary">
               <h2 class="cv-label">selected works</h2>
             </summary>
@@ -283,9 +285,7 @@
               <p class="cv-intro" style="margin: 1.7rem 0 0;">more, with write-ups, lives on the <span class="highlight"><a href="projects">projects</a></span> page.</p>
             </div>
           </details>
-
-          <!-- education & honors -->
-          <details class="cv-section">
+        <details class="cv-section">
             <summary class="cv-summary">
               <h2 class="cv-label">education &amp; honors</h2>
             </summary>
@@ -320,9 +320,7 @@
               </div>
             </div>
           </details>
-
-          <!-- journey -->
-          <details class="cv-section">
+        <details class="cv-section">
             <summary class="cv-summary">
               <h2 class="cv-label">journey</h2>
             </summary>
@@ -371,9 +369,7 @@
               </div>
             </div>
           </details>
-
-          <!-- vision -->
-          <details class="cv-section">
+        <details class="cv-section">
             <summary class="cv-summary">
               <h2 class="cv-label">vision</h2>
             </summary>
@@ -381,9 +377,7 @@
               <p class="cv-vision">build technology that actually helps people — tools and infrastructure that let others build their own ideas. keep learning, keep building, and keep helping people along the way.</p>
             </div>
           </details>
-
-          <!-- document & download -->
-          <details class="cv-section">
+        <details class="cv-section">
             <summary class="cv-summary">
               <h2 class="cv-label">document &amp; download</h2>
             </summary>
@@ -406,9 +400,7 @@
               </div>
             </div>
           </details>
-
-          <!-- closing -->
-          <div class="cv-cta">
+        <div class="cv-cta">
             <p>want to build something together? <a class="highlight" href="mailto:me@dharun.dev?subject=hello.">say hello</a>.</p>
             <div class="social-links">
               <a href="https://github.com/dharunashokkumar" title="Dharun Ashokkumar on GitHub" target="_blank" rel="me noopener">
@@ -436,6 +428,7 @@
               <a href="files/dharun-ashokkumar-resume.pdf" download>download the one-page pdf &darr;</a>
             </div>
           </div>
+
 
         </div>
       </div>

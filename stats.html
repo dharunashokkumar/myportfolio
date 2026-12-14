@@ -91,6 +91,7 @@
     </script>
     <link rel="stylesheet" href="css/editorial.css">
     <link rel="stylesheet" href="css/marker-chart.css?v=2">
+    <link rel="stylesheet" href="css/bento.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -100,7 +101,7 @@
     <a class="skip-link" href="#content">skip to content</a>
     <div id="container" class="post">
       <div id="header">
-        <h1><a href="https://dharun.dev">Dharun Ashokkumar</a></h1>
+        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
         <nav>
           <ul>
             <li><a href="/">home</a></li>
@@ -114,14 +115,21 @@
       </div>
 
       <main id="content" class="short-page" data-stats>
-        <h1>the numbers</h1>
-        <p class="page-meta">updated live · <span data-stats-fetched>drawn from my grafana and github, every 15 minutes.</span></p>
-        <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/stats-board.svg" alt="" width="480" height="360" decoding="async">
+        <header class="b-hero has-art">
+          <div class="tile b-title">
+            <h1>the numbers</h1>
+            <p class="page-meta">updated live · <span data-stats-fetched>drawn from my grafana and github, every 15 minutes.</span></p>
+            <p>these are the numbers i'd look at anyway, drawn in the same marker as the pictures on this site. the home server and india api numbers come from <a href="/homelab">my home server's</a> own grafana. the github ones come from github. nothing here is a screenshot: the charts are drawn in your browser from <a href="/api/stats">/api/stats</a> each time you open the page. each part also lives on its own page: <a href="/homelab#live">the home server</a>, <a href="/projects/india-api#usage">india api</a> and <a href="/opensource">open source</a>.</p>
+            <noscript><p class="mc-off">the charts are drawn by javascript, so with it off you'll only see the empty frames. the same numbers are at <a href="/api/stats">/api/stats</a> as json.</p></noscript>
+          </div>
+          <div class="tile b-art t-purple">
+            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/stats-board.svg" alt="a marker sketch of a board of small charts" width="480" height="360" decoding="async">
+          </div>
+        </header>
 
-        <p>these are the numbers i'd look at anyway, drawn in the same marker as the pictures on this site. the home server and india api numbers come from <a href="/homelab">my home server's</a> own grafana. the github ones come from github. nothing here is a screenshot: the charts are drawn in your browser from <a href="/api/stats">/api/stats</a> each time you open the page. each part also lives on its own page: <a href="/homelab#live">the home server</a>, <a href="/projects/india-api#usage">india api</a> and <a href="/opensource">open source</a>.</p>
-        <noscript><p class="mc-off">the charts are drawn by javascript, so with it off you'll only see the empty frames. the same numbers are at <a href="/api/stats">/api/stats</a> as json.</p></noscript>
-
-        <h2 id="homelab">the home server</h2>
+        <div class="b-grid">
+          <section class="tile wide">
+<h2 id="homelab">the home server</h2>
         <p class="mc-off" data-off="homelab" hidden></p>
         <ul class="mc-tiles">
           <li class="mc-tile" data-tile="uptime"><span class="mc-v">…</span><span class="mc-l">up since the last power cut or reboot</span></li>
@@ -141,8 +149,9 @@
           <figcaption><strong>network</strong>, last 7 days, in megabits a second: in (the line with the purple under it) and out (peach).</figcaption>
           <div class="mc" data-mc="net"></div>
         </figure>
-
-        <h2 id="api">india api</h2>
+          </section>
+          <section class="tile wide">
+<h2 id="api">india api</h2>
         <p><a href="/projects/india-api">india api</a> is the free api for indian data at <a href="https://api.dharun.dev">api.dharun.dev</a>, served from the same machine. uptime checks are left out of every number here.</p>
         <p class="mc-off" data-off="api" hidden></p>
         <ul class="mc-tiles">
@@ -171,8 +180,9 @@
           <figcaption><strong>how fast it answers</strong>, last 7 days: the typical request (green) and the slowest one in twenty (grey).</figcaption>
           <div class="mc" data-mc="api-speed"></div>
         </figure>
-
-        <h2 id="github">github</h2>
+          </section>
+          <section class="tile wide">
+<h2 id="github">github</h2>
         <p class="mc-off" data-off="github" hidden></p>
         <ul class="mc-tiles">
           <li class="mc-tile" data-tile="gh-total"><span class="mc-v">…</span><span class="mc-l" data-gh-span>contributions in the last year</span></li>
@@ -196,10 +206,12 @@
           <figcaption><strong>last pushed</strong>: the six repositories i touched most recently.</figcaption>
           <div class="mc" data-mc="gh-recent"></div>
         </figure>
-
-        <h2 id="how">how it's made</h2>
+          </section>
+          <section class="tile">
+<h2 id="how">how it's made</h2>
         <p>a small cloudflare function asks grafana for a fixed list of queries, with a token that can only read. nothing in the request reaches those queries, and only totals come back: no addresses, no keys, no query strings. it asks github too, then keeps the answer for 15 minutes. the drawing is under 400 lines of plain javascript that wobbles each line the way the marker sketches do, seeded so the same numbers draw the same way.</p>
-
+          </section>
+        </div>
         <nav class="related" aria-label="related">
           <h2>read next</h2>
           <ul>
@@ -208,6 +220,7 @@
             <li><a href="/science">folding@home and boinc on the same machine</a></li>
           </ul>
         </nav>
+
       </main>
       <div id="footer">
         <nav>
