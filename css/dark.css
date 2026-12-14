@@ -5,10 +5,11 @@
    system setting. js/theme.js adds the toggle to the header and saves the choice.
 
    the bento tokens are re-pointed at a warm dark grey: tiles a step lighter than
-   the page, tints the marker pastels pushed far down so they don't glow, text a
-   warm off-white. the marker drawings are inverted and turned back round the
-   colour wheel, so the dark ink becomes light ink and the pastels become their
-   quiet dark cousins. screen only: printing stays light. */
+   the page, text a warm off-white. the pastels are never darkened (dark pastels
+   read like a photo negative): tinted tiles stay neutral with a pastel edge, the
+   marker drawings sit exactly as drawn on a light pastel card, like a sticker on
+   a dark desk, and the live charts keep their pastel patches with light ink.
+   screen only: printing stays light. */
 
 @media screen {
 
@@ -20,12 +21,26 @@ html[data-theme="dark"] {
   --head: #f1eee8;
   --muted: #a8a399;
   --line: #3a3834;
-  --t-blue: #1f2c35;
-  --t-green: #222d22;
-  --t-purple: #2b2636;
-  --t-peach: #352a1f;
-  --t-yellow: #38321d;
+  /* tints: no dark colour fills. every tinted box is a neutral step up from the tile,
+     and the pastel shows as an edge (--e-*) or as a light card behind a drawing (--l-*) */
+  --t-blue: #302f2b;
+  --t-green: #302f2b;
+  --t-purple: #302f2b;
+  --t-peach: #302f2b;
+  --t-yellow: #302f2b;
   --t-grey: #302f2b;
+  --e-blue: rgba(156, 205, 232, .6);
+  --e-green: rgba(183, 223, 164, .6);
+  --e-purple: rgba(205, 182, 236, .6);
+  --e-peach: rgba(246, 189, 120, .6);
+  --e-yellow: rgba(247, 221, 114, .6);
+  --e-grey: rgba(209, 209, 209, .35);
+  --l-blue: #dcebf4;
+  --l-green: #e2f0da;
+  --l-purple: #ece3f8;
+  --l-peach: #fbe8d2;
+  --l-yellow: #fbefc0;
+  --l-grey: #efede8;
   --t-dark: #f1eee8;
   --hover: #3b3935;
   --edge: #46433e;
@@ -65,8 +80,15 @@ html[data-theme="dark"] body #container #content .t-dark :is(p, li, dd, dt, span
 html[data-theme="dark"] body #container #content .t-dark :is(h1, h2, h3) { color: #fff; }
 html[data-theme="dark"] body #container .tile.t-dark code { background: #45423d; color: #f2f2f2; }
 
-/* tinted tiles: the yellow one had dark brown text */
-html[data-theme="dark"] body #container #content :is(.t-yellow, .t-yellow p, .t-yellow li, .t-yellow .kick, .callout, .callout p, .callout a) { color: #ece0ae; }
+/* tinted tiles: neutral fill, the pastel as a thin edge */
+html[data-theme="dark"] body #container #content :is(.t-yellow, .t-yellow p, .t-yellow li, .callout, .callout p, .callout a) { color: var(--ink); }
+html[data-theme="dark"] body #container #content .t-yellow .kick { color: var(--muted); }
+html[data-theme="dark"] body #container #content :is(.t-blue, .t-green, .t-purple, .t-peach, .t-yellow, .t-grey, .callout, .project-status, .spec-grid .spec) { border: 1px solid var(--e-grey); }
+html[data-theme="dark"] body #container #content :is(.t-blue, .spec-grid .spec:nth-child(4n+1)) { border-color: var(--e-blue); }
+html[data-theme="dark"] body #container #content :is(.t-green, .project-status, .spec-grid .spec:nth-child(4n+2)) { border-color: var(--e-green); }
+html[data-theme="dark"] body #container #content :is(.t-purple, .spec-grid .spec:nth-child(4n+3)) { border-color: var(--e-purple); }
+html[data-theme="dark"] body #container #content :is(.t-peach, .spec-grid .spec:nth-child(4n+4)) { border-color: var(--e-peach); }
+html[data-theme="dark"] body #container #content :is(.t-yellow, .callout) { border-color: var(--e-yellow); }
 html[data-theme="dark"] body #container #content .callout { background: var(--t-yellow); }
 
 /* small panels that sat white-on-tint */
@@ -96,10 +118,40 @@ html[data-theme="dark"] body #container #content .bento .live-strip.is-loading .
 html[data-theme="dark"] body #container .skeleton { background: #34322f; }
 
 /* ---------- the drawings ---------- */
-/* marker sketches, icons and the live marker charts: dark ink becomes light ink, pastels go dark and quiet */
-html[data-theme="dark"] body #container :is(img.sketch, img.sk, img.card-sketch, img.row-icon, .icons img, .mc svg, .mc-tile svg) {
-  filter: invert(.9) hue-rotate(180deg) saturate(.85);
-}
+/* drawn exactly as in light mode, never recoloured. a sketch gets a light card of its own,
+   or its tile turns into that card (the hero art tiles, the project card thumbnails) */
+html[data-theme="dark"] body #container :is(img.sketch, img.sk, img.card-sketch) { background: var(--l-grey); border-radius: 10px; box-sizing: border-box; padding: .5rem; }
+html[data-theme="dark"] body #container #content .tile:is(.t-blue, .t-green, .t-purple, .t-peach, .t-yellow) > img.sk { background: none; padding: 0; }
+html[data-theme="dark"] body #container #content .tile.t-blue > img.sk { background: var(--l-blue); padding: .5rem; }
+html[data-theme="dark"] body #container #content .tile.t-green > img.sk { background: var(--l-green); padding: .5rem; }
+html[data-theme="dark"] body #container #content .tile.t-purple > img.sk { background: var(--l-purple); padding: .5rem; }
+html[data-theme="dark"] body #container #content .tile.t-peach > img.sk { background: var(--l-peach); padding: .5rem; }
+html[data-theme="dark"] body #container #content .tile.t-yellow > img.sk { background: var(--l-yellow); padding: .5rem; }
+html[data-theme="dark"] body #container #content .b-hero .b-art { border: 0; background: var(--l-grey); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-blue { background: var(--l-blue); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-green { background: var(--l-green); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-purple { background: var(--l-purple); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-peach { background: var(--l-peach); }
+html[data-theme="dark"] body #container #content .b-hero .b-art.t-yellow { background: var(--l-yellow); }
+html[data-theme="dark"] body #container #content .b-hero .b-art img.sketch { background: none; padding: 0; }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li a .thumbnail { background: var(--l-grey); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+1) a .thumbnail { background: var(--l-blue); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+2) a .thumbnail { background: var(--l-green); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+3) a .thumbnail { background: var(--l-purple); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+4) a .thumbnail { background: var(--l-peach); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li:nth-child(5n+5) a .thumbnail { background: var(--l-yellow); }
+html[data-theme="dark"] body #container #content ul.archive.thumblist li a .thumbnail img.card-sketch { background: none; padding: 0; }
+
+/* live charts: the pastel patches stay as they are; only the ink, the grid and the words turn light */
+html[data-theme="dark"] .mc svg [stroke="#2E2E2E"] { stroke: #e6e2da; }
+html[data-theme="dark"] .mc svg [stroke="#D1D1D1"] { stroke: #4a4741; }
+html[data-theme="dark"] .mc svg .mc-t { fill: var(--muted); }
+html[data-theme="dark"] .mc svg .mc-strong { fill: var(--head); }
+
+/* stat tiles: the same sticker idea, a light card with the drawn frame and dark words on it */
+html[data-theme="dark"] body #container #content .mc-tiles li.mc-tile:has(.mc-frame) { background: var(--l-grey); border-radius: 10px; }
+html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) .mc-v { color: #3a3a3a; }
+html[data-theme="dark"] body #container #content .mc-tile:has(.mc-frame) .mc-l { color: #555; }
 
 /* ---------- the toggle ---------- */
 
@@ -137,8 +189,8 @@ html body #container #header .theme-toggle .tt-label { font-size: .85rem; }
 }
 @media screen {
   html[data-theme="dark"] body #container #content .mc-tiles li.mc-tile:not(:has(.mc-frame)) { border-color: var(--edge); }
-  html[data-theme="dark"] body #container #content .mc-tile .mc-l { color: var(--muted); }
-  html[data-theme="dark"] body #container #content .mc-tile .mc-v { color: var(--head); }
+  html[data-theme="dark"] body #container #content .mc-tile:not(:has(.mc-frame)) .mc-l { color: var(--muted); }
+  html[data-theme="dark"] body #container #content .mc-tile:not(:has(.mc-frame)) .mc-v { color: var(--head); }
 }
 
 /* phones: the toggle sits on the site-name line, top right, instead of taking a row of its own */
