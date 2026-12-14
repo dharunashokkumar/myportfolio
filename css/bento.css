@@ -393,7 +393,7 @@ html body #container #content .c-grid .tile p { margin: 0; }
 html body #container #content .c-grid .c-where .chips { margin: .8rem 0 0; }
 html body #container #content .c-grid .c-more { margin-top: auto; padding-top: 1rem; font-size: .88rem; }
 html body #container #content .c-grid .rows { list-style: none; margin: .2rem 0 0; padding: 0; }
-html body #container #content .c-grid .rows li { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--line); list-style: none; font-size: .92rem; }
+html body #container #content .c-grid .rows li { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--line); list-style: none; font-size: .92rem; color: var(--ink); }
 html body #container #content .c-grid .rows li:last-child { border-bottom: 0; }
 html body #container #content .c-grid .rows b { display: block; font-size: .86rem; color: var(--head); }
 html body #container #content .c-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; padding-top: 1rem; }
