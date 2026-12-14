@@ -262,13 +262,15 @@ html body #container.resume-page #content .cv-section[open] > .cv-body { padding
   .bento > .w4 { grid-column: 1 / -1; }
 
   /* uneven layout: no two rows share a pattern */
+  /* rows paired so neighbours have about the same amount in them (no tall empty tiles) */
   .bento.uneven { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas:
       "hero  hero  labs  labs  labs  labs"
       "hero  hero  api   api   home  home"
-      "log   log   log   log   now   now"
+      "log   log   log   now   now   now"
       "expl  expl  ship  ship  ship  ship"
-      "paths paths paths term  term  term"
-      "notes notes about about hello hello"
+      "paths paths paths paths term  term"
+      "notes notes notes about about about"
+      "notes notes notes hello hello hello"
       "index index index index index index"; }
   html body #container #content .bento.uneven > .a-hero h2 { font-size: 2.5rem; }
   .bento.uneven > .a-hero .live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -430,5 +432,6 @@ html body #container #content .tile .qa-cols > div > :first-child { margin-top: 
 @media screen and (min-width: 900px) {
   html body #container #content .tile.wide .label-rows.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
   html body #container #content .tile.wide .label-rows.two-col > :nth-last-child(2):nth-child(odd) { border-bottom: 0; padding-bottom: 0; }
+  html body #container #content .tile.wide .label-rows.two-col > :nth-child(2) { padding-top: 0; }
   html body #container #content .tile.wide .qa-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 }
