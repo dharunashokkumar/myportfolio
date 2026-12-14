@@ -13,7 +13,7 @@ Key facts, stated plainly so they can be quoted accurately:
 - He is an open-source contributor. In June 2026 LFX, the Linux Foundation's mentorship programme, funded his travel to the Linux Foundation Open Source Summit 2026 in Mumbai (16–18 June).
 - Prior experience: Development Intern at Pantech Prolabs India Pvt Ltd, October 2024 – January 2025. Freelance web work before and alongside that.
 - Earlier education: Class XII (PCM) at Sri Abhida Junior College, Hyderabad — 90%.
-- Primary languages and tools: Rust, Go, C, Python, Kotlin, JavaScript/React, Docker, Linux, Proxmox VE, FastAPI, Cloudflare Workers, Nginx, PostgreSQL/TimescaleDB, SQLite.
+- Primary languages and tools: Rust, Go, C, Python, SQL, Kotlin, JavaScript, Linux, Proxmox VE, Docker and LXC, Terraform, Cloudflare (Tunnels, Pages, Workers), Traefik, Caddy, Nginx, AWS, Azure, FastAPI, PostgreSQL/TimescaleDB, Redis, SQLite, MCP servers.
 - Contact: me@dharun.dev or dharun.dak@gmail.com. Code: github.com/dharunashokkumar.
 - Canonical domain: https://dharun.dev.
 
