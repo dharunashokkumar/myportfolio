@@ -392,7 +392,10 @@ html body #container #content .c-grid .tile h3 { margin: .1rem 0 .4rem; font-siz
 html body #container #content .c-grid .tile p { margin: 0; }
 html body #container #content .c-grid .c-where .chips { margin: .8rem 0 0; }
 html body #container #content .c-grid .c-more { margin-top: auto; padding-top: 1rem; font-size: .88rem; }
-html body #container #content .c-grid .rows b { font-size: .86rem; }
+html body #container #content .c-grid .rows { list-style: none; margin: .2rem 0 0; padding: 0; }
+html body #container #content .c-grid .rows li { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--line); list-style: none; font-size: .92rem; }
+html body #container #content .c-grid .rows li:last-child { border-bottom: 0; }
+html body #container #content .c-grid .rows b { display: block; font-size: .86rem; color: var(--head); }
 html body #container #content .c-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; padding-top: 1rem; }
 html body #container #content .c-pay .btns { margin: 0; }
 html body #container #content .c-pay form { margin: 0; }
@@ -401,7 +404,7 @@ html body #container #content .c-pay form { margin: 0; }
   .c-grid > .c-help, .c-grid > .c-coffee { grid-column: 1 / -1; }
 }
 @media (min-width: 1040px) {
-  .c-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-areas: "gh gh li li x ig" "help help help where where where" "help help help coffee coffee coffee"; }
+  .c-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "gh li x ig" "help help where where" "help help coffee coffee"; }
   .c-grid > .c-gh { grid-area: gh; } .c-grid > .c-li { grid-area: li; } .c-grid > .c-x { grid-area: x; } .c-grid > .c-ig { grid-area: ig; }
   .c-grid > .c-help { grid-area: help; } .c-grid > .c-where { grid-area: where; } .c-grid > .c-coffee { grid-area: coffee; }
 }
