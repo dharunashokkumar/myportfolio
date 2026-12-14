@@ -140,8 +140,8 @@ html body #container #content .b-hero .inline-meta, html body #container #conten
 
 /* ---------- reading tile: long posts stay a single readable column ---------- */
 .b-read { margin: var(--gap) 0 0; padding: clamp(22px, 4.5vw, 56px) var(--pad); }
-html body #container #content .b-read > * { max-width: 40rem; margin-left: auto; margin-right: auto; }
-html body #container #content .b-read > :is(figure, .spec-grid, .feat-list, .demo, section, table, pre, .term, .callout, .contact-grid, .media, div) { max-width: 46rem; }
+html body #container #content .tile.b-read > * { max-width: 40rem; margin-left: auto; margin-right: auto; }
+html body #container #content .tile.b-read > :is(figure, .spec-grid, .feat-list, .demo, section, table, pre, .term, .callout, .contact-grid, .media, div) { max-width: 46rem; }
 html body #container #content .b-read > :first-child { margin-top: 0; }
 html body #container #content .b-read > :last-child { margin-bottom: 0; }
 html body #container #content .b-read h2 { color: var(--head); }
