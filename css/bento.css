@@ -408,3 +408,11 @@ html body #container #content .c-pay form { margin: 0; }
   .c-grid > .c-gh { grid-area: gh; } .c-grid > .c-li { grid-area: li; } .c-grid > .c-x { grid-area: x; } .c-grid > .c-ig { grid-area: ig; }
   .c-grid > .c-help { grid-area: help; } .c-grid > .c-where { grid-area: where; } .c-grid > .c-coffee { grid-area: coffee; }
 }
+
+/* packed grids (js/pack.js): thin rows, each tile spans its own height, so short tiles
+   don't stretch to a tall neighbour. the gap between rows becomes each tile's own bottom margin */
+@media screen {
+  html body #container #content .b-grid.is-packed { grid-auto-rows: 4px; row-gap: 0; align-items: start; }
+  html body #container #content .b-grid.is-packed > * { margin-bottom: var(--gap); }
+  html body #container #content .b-grid.is-packed { margin-bottom: calc(-1 * var(--gap)); }
+}
