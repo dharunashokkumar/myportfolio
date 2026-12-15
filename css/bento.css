@@ -466,3 +466,6 @@ html body #container #content .tile.b-read { display: flow-root; }
 html body #container #content .tile.b-read > :is(ul, ol):not(.mc-tiles, .demo-steps) { padding-left: 1.3rem; }
 html body #container #content .tile.b-read table.plain :is(th, td):first-child { padding-left: 0; min-width: 4.6rem; }
 html body #container #content .tile.b-read table.plain :is(th, td):last-child { padding-right: 0; }
+/* a number that couldn't load: a short, centred tile instead of a tall empty one, on every page */
+html body #container #content .mc-tiles li.mc-tile:has(> .mc-v[title="not loaded"]) { min-height: 0; padding: .75rem .9rem; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+html body #container #content .mc-tile > .mc-v[title="not loaded"] { font-size: 1.15rem; line-height: 1.2; color: var(--muted); }
