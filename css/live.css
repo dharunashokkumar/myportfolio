@@ -108,6 +108,7 @@ html body #container li.open .gl-msg { color: var(--head); font-weight: 700; }
   .tr-row .tr-track { grid-column: 1 / -1; grid-row: 2; }
   html body #container .pw-stage { grid-template-columns: 1fr; grid-template-areas: "clock" "lanes" "phone"; }
   .pw-art { display: none; }
+  html body #container .pw-phone { min-height: 0; }
   html body #container .gl-row { grid-template-columns: auto 1fr; gap: .1rem .6rem; }
   html body #container .gl-hash { display: none; }
   html body #container .gl-date { grid-column: 2; grid-row: 1; padding-top: .3rem; }
