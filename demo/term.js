@@ -45,12 +45,13 @@
   form.append(label, input);
   root.append(bar, out, form);
 
+  let pin = null; // the newest command line: long answers scroll so it stays at the top
   function line(text = '', cls) {
     const d = document.createElement('div');
     if (cls) d.className = cls;
     d.textContent = text;
     out.appendChild(d);
-    out.scrollTop = out.scrollHeight;
+    out.scrollTop = pin ? pin.offsetTop - 6 : out.scrollHeight;
     return d;
   }
   function linkLine(before, text, href, after = '') {
@@ -67,6 +68,8 @@
     p.className = 'ht-p';
     p.textContent = PROMPT + ' ';
     d.append(p, document.createTextNode(cmd));
+    pin = d;
+    out.scrollTop = d.offsetTop - 6;
     return d;
   }
   async function typeCmd(cmd) {
@@ -113,10 +116,14 @@
         for (const [k, v] of Object.entries(pick)) {
           if (Object.keys(shown).length >= 7) break;
           if (v == null || typeof v === 'object' && !Array.isArray(v)) continue;
-          shown[k] = Array.isArray(v) ? v.slice(0, 3) : v;
+          if (Array.isArray(v) && v.some((x) => x && typeof x === 'object')) {
+            const names = v.slice(0, 2).map((x) => (x && (x.name || x.title || x.id)) || '…');
+            if (v.length > 2) names.push(`+ ${v.length - 2} more`);
+            shown[k] = names;
+          } else shown[k] = Array.isArray(v) ? v.slice(0, 3) : v;
         }
       }
-      line(JSON.stringify(Object.keys(shown).length ? shown : body, null, 2).slice(0, 900), 'ht-json');
+      line(JSON.stringify(Object.keys(shown).length ? shown : body, null, 2), 'ht-json');
       if (Array.isArray(data) && data.length > 1) line(`… and ${data.length - 1} more`, 'ht-dim');
     } catch (e) {
       line('no answer this time. india api may be busy or my home line may be down.', 'ht-dim');

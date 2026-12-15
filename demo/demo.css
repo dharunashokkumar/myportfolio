@@ -35,7 +35,7 @@ html body #container .tr-curl { max-height: none; }
 html body #container .hero-term { margin: 1rem 0 1.2rem; background: #262626; color: #ddd; border-radius: 10px; overflow: hidden; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.55; text-transform: none; }
 html body #container .hero-term[hidden] { display: none; }
 .ht-bar { padding: .45rem .9rem; border-bottom: 1px solid #3a3a3a; color: #999; font-size: .75rem; }
-.ht-out { height: 17rem; overflow: auto; padding: .7rem .9rem .2rem; white-space: pre-wrap; word-break: break-word; }
+.ht-out { position: relative; height: 17rem; overflow: auto; padding: .7rem .9rem .2rem; white-space: pre-wrap; word-break: break-word; }
 .ht-out > div { min-height: 1.2em; }
 .ht-p { color: #B7DFA4; }
 .ht-dim { color: #9a9a9a; }

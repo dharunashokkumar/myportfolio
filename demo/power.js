@@ -82,7 +82,7 @@
     phone.appendChild(n);
     while (phone.querySelectorAll('.pw-push').length > 2) phone.querySelector('.pw-push').remove();
   }
-  const fmt = (s) => (s >= 60 ? `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, '0')} s` : `${Math.round(s)} s`);
+  const fmt = (s) => (s >= 60 ? `${Math.floor(s / 60)}\u00a0min ${String(Math.round(s % 60)).padStart(2, '0')}\u00a0s` : `${Math.round(s)}\u00a0s`);
 
   let busy = false;
   async function play(which) {
@@ -93,7 +93,7 @@
     phone.querySelectorAll('.pw-push').forEach((p) => p.remove());
     // the cut
     stage.classList.add('dark');
-    r.dots.forEach((d) => d.classList.remove('up'));
+    rows.forEach((x) => x.dots.forEach((d) => d.classList.remove('up')));
     clock.textContent = 'power cut · 0 of 22 guests';
     push('home server: down');
     await SK.wait(1400);
@@ -119,7 +119,6 @@
     stage.classList.remove('booting');
     push(`home server: back, after ${fmt(total)}`);
     r.t.textContent = r.l.note;
-    rows.forEach((x) => x.row.classList.remove('dim'));
     busy = false;
   }
   cut.addEventListener('click', () => play('now'));

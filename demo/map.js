@@ -109,7 +109,7 @@
       g.addEventListener('click', () => pick(g.dataset.k));
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.k); } });
     });
-    dot = SK.el('circle', { r: 7, cx: -20, cy: -20, class: 'tr-dot' }, svg);
+    dot = SK.el('circle', { r: 7, cx: -20, cy: -20, class: 'tr-dot', opacity: 0 }, svg);
     if (current) mark(current);
     paintLive();
   }
@@ -136,6 +136,7 @@
   pick('host');
 
   async function travel(route) {
+    dot.setAttribute('opacity', 1);
     for (let i = 1; i < route.length; i++) {
       const [x0, y0] = route[i - 1], [x1, y1] = route[i];
       const n = SK.calm() ? 1 : Math.max(8, Math.round(Math.hypot(x1 - x0, y1 - y0) / 6));
@@ -155,6 +156,7 @@
     pick('tun');
     await travel(r.slice(1 + 1));
     pick('api');
+    dot.setAttribute('opacity', 0);
   });
   follow2.addEventListener('click', async () => {
     const r = narrow
@@ -163,6 +165,7 @@
     pick('cf');
     await travel(r);
     pick('front');
+    dot.setAttribute('opacity', 0);
     await SK.wait(500);
     const lh = svg.querySelector('.map-part[data-k="labhost"]');
     lh.classList.add('waking');
@@ -170,6 +173,7 @@
     await SK.wait(400);
     lh.classList.remove('waking');
     pick('labhost');
+    dot.setAttribute('opacity', 0);
   });
 
   draw();

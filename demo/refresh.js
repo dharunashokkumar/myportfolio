@@ -6,7 +6,7 @@
   const root = document.querySelector('[data-refresh]');
   if (!root) return;
   const IN_USE = 183214;
-  const fmt = (n) => n.toLocaleString('en-IN');
+  const fmt = (n) => n.toLocaleString('en-US');
   const stages = [
     ['due?', 'once an hour it asks: is ifsc due? it\'s weekly.'],
     ['fetched', 'into a temporary directory. nothing served is touched.'],
