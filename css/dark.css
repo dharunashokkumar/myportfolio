@@ -211,3 +211,55 @@ html body #container #header .theme-toggle .tt-label { font-size: .85rem; }
   html[data-theme="dark"] body #container .resume-page .cv-summary:hover :is(.cv-label, h2) { color: var(--head); }
   html[data-theme="dark"] body #container .resume-page .cv-summary:hover::after { color: var(--head); }
 }
+
+/* ================= ember: the third theme (december 2026) =================
+   html[data-theme="dark"][data-dark="ember"]. it keeps every chalk rule above and
+   changes only colours: a warm near-black ground, deep jewel tiles (plum, teal,
+   green, rose, amber) with no edge, cream text, and the drawings as gold lines.
+   the two dark themes were chosen together: chalk is cool and quiet, ember warm. */
+@media screen {
+html[data-theme="dark"][data-dark="ember"] {
+  --bg: #131010; --tile: #1e1917; --ink: #e2d5c1; --head: #f8eddb; --muted: #a8988a;
+  --line: #3a2e29; --edge: #3a2f2a; --hover: #2c2420; --hl: #5a3f1a;
+  --t-blue: #12343a; --t-green: #163428; --t-purple: #31203b; --t-peach: #3c1e25; --t-yellow: #3a2c13; --t-grey: #282120;
+  --e-blue: transparent; --e-green: transparent; --e-purple: transparent;
+  --e-peach: transparent; --e-yellow: transparent; --e-grey: transparent;
+  --t-dark: #f0e2c8;
+}
+html[data-theme="dark"][data-dark="ember"] body #container a { border-bottom-color: #8a7b6c; }
+html[data-theme="dark"][data-dark="ember"] body #container a:active { background: #3a2f2a; }
+html[data-theme="dark"][data-dark="ember"] body #container #header nav a#active_page,
+html[data-theme="dark"][data-dark="ember"] body #container .btns a.solid,
+html[data-theme="dark"][data-dark="ember"] body #container #content .b-hero .btn-ghost { color: #1b1512; }
+html[data-theme="dark"][data-dark="ember"] body #container #content .b-hero .btn-ghost svg { fill: #1b1512; }
+html[data-theme="dark"][data-dark="ember"] body #container :is(.btns a.solid:hover, #content .b-hero .btn-ghost:hover) { background: #e2d5c1; color: #1b1512; }
+html[data-theme="dark"][data-dark="ember"] body #container .t-dark { background: #0c0908; box-shadow: inset 0 0 0 1px var(--line); }
+html[data-theme="dark"][data-dark="ember"] body #container #content :is(.demo pre, pre.plain),
+html[data-theme="dark"][data-dark="ember"] body #container #content .b-read figure.arch svg { background: #0f0c0b; }
+html[data-theme="dark"][data-dark="ember"] body #container :is(button, select, input, textarea) { background: #0f0c0b; border-color: #5e4f45; }
+html[data-theme="dark"][data-dark="ember"] body :is(.skip-link, .shell, .riddle) { border-color: #5e4f45; }
+html[data-theme="dark"][data-dark="ember"] body :is(.riddle, .shell) :is(input, button) { background: #0f0c0b; border-color: #5e4f45; }
+html[data-theme="dark"][data-dark="ember"] body #container .wiki-table tr:nth-child(even) { background: #251f1c; }
+html[data-theme="dark"][data-dark="ember"] .mc-loading .mc:empty { background: #2c2420; }
+/* jewel tiles carry their own small panels a shade lighter */
+html[data-theme="dark"][data-dark="ember"] body #container #content :is(.live-grid div, .labs-feats li) { background: rgba(255, 240, 220, .07); }
+html[data-theme="dark"][data-dark="ember"] body #container #content .bento .hero .live-grid div { background: var(--t-green); }
+/* the drawings: gold line art */
+html[data-theme="dark"][data-dark="ember"] body #container :is(img.sketch, img.sk, img.card-sketch) { filter: invert(1) grayscale(1) sepia(1) saturate(1.6) hue-rotate(-10deg) brightness(1.02); opacity: 1; }
+/* live charts: cream ink, warm grid, jewel colours */
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [stroke="#2E2E2E"] { stroke: #f2e3c6; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [stroke="#D1D1D1"] { stroke: #3a2e29; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#9CCDE8"] { fill: #2c7a80; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#F6BD78"] { fill: #a64e3b; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#F7DD72"] { fill: #b8892c; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#B7DFA4"] { fill: #3d8558; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#CDB6EC"] { fill: #7a4a8c; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [fill="#D1D1D1"] { fill: #5e524a; }
+html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) :is([fill="#2F7CC4"], [fill="#D97757"], [fill="#2E8B57"], [fill="#7C5CBF"], [fill="#878787"]) { fill: #0c0908; }
+html[data-theme="dark"][data-dark="ember"] svg.mc-frame [fill="#9CCDE8"] { fill: #12343a; }
+html[data-theme="dark"][data-dark="ember"] svg.mc-frame [fill="#F6BD78"] { fill: #3c1e25; }
+html[data-theme="dark"][data-dark="ember"] svg.mc-frame [fill="#F7DD72"] { fill: #3a2c13; }
+html[data-theme="dark"][data-dark="ember"] svg.mc-frame [fill="#B7DFA4"] { fill: #163428; }
+html[data-theme="dark"][data-dark="ember"] svg.mc-frame [fill="#CDB6EC"] { fill: #31203b; }
+html[data-theme="dark"][data-dark="ember"] svg.mc-frame [fill="#D1D1D1"] { fill: #282120; }
+}

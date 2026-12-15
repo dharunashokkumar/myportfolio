@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>homelab: the server at home that runs d's labs · dharun ashokkumar</title>
@@ -53,7 +53,7 @@
       "name": "the homelab",
       "description": "the real home server behind d's labs: an i9-14900k on proxmox ve, about thirty guests, no ups, and a dated list of everything that broke.",
       "url": "https://dharun.dev/homelab",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-15",
       "inLanguage": "en-GB",
       "author": {
         "@id": "https://dharun.dev/#person"
@@ -86,8 +86,9 @@
     </script>
     <link rel="stylesheet" href="css/editorial.css">
     <link rel="stylesheet" href="css/marker-chart.css?v=3">
-    <link rel="stylesheet" href="css/bento.css?v=19">
-    <link rel="stylesheet" href="css/dark.css?v=9">
+    <link rel="stylesheet" href="css/bento.css?v=25">
+    <link rel="stylesheet" href="css/dark.css?v=11">
+    <link rel="stylesheet" href="css/live.css?v=4">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -128,6 +129,11 @@
         <p class="status-line" data-lab-status>this line fills in from the server's own grafana when javascript is on. the incidents below are the honest record either way.</p>
           </section>
           <section class="tile wide">
+<h2 id="power-cut">cut the power</h2>
+        <p>the server has no ups, so every power cut is a hard power-off, and it has to come back without me. try it.</p>
+        <div data-power><p>after a power cut, twenty-two guests come back in fifty-three seconds. before the fix in october 2026, a cold boot took up to thirteen minutes.</p></div>
+          </section>
+          <section class="tile wide">
 <h2 id="live">the last 7 days</h2>
         <p>drawn live from the server's own grafana, every 15 minutes. the same numbers, with india api and github beside them, are on <a href="/stats">the stats page</a>.</p>
         <p class="mc-off" data-off="homelab" hidden></p>
@@ -150,9 +156,9 @@
           <div class="mc" data-mc="net"></div>
         </figure>
           </section>
-          <section class="tile">
+          <section class="tile wide">
 <h2 id="machine">the machine</h2>
-        <dl class="label-rows">
+        <dl class="label-rows two-col">
           <div><dt>cpu</dt><dd>intel core i9-14900k, 8 performance and 16 efficiency cores. its built-in graphics mean no graphics card.</dd></div>
           <div><dt>board</dt><dd>gigabyte b760m ds3h, micro-atx. its power stage is the weak point, not the cpu.</dd></div>
           <div><dt>memory</dt><dd>32 gb ddr4-3200, two sticks.</dd></div>
@@ -165,10 +171,11 @@
           <div><dt>ups</dt><dd>none for the server, so every power cut is a hard power-off. the fibre router has a small battery of its own.</dd></div>
         </dl>
           </section>
-          <section class="tile">
-<h2 id="diagram">how traffic reaches it</h2>
-        <img class="sketch" loading="lazy" style="max-width:24rem;margin:1.2rem auto 1rem" src="img/sketch/homelab-traffic.svg" alt="the home server with its containers and virtual machines on top, a backup disk beside it, and a tunnel going up to the cloud" width="480" height="360" decoding="async">
-        <dl class="label-rows">
+          <section class="tile wide">
+<h2 id="diagram">how it fits together</h2>
+        <p>top to bottom, the way a request travels, and everything that runs inside. pick a part to read about it. no addresses, on purpose.</p>
+        <div data-map>
+<dl class="label-rows">
           <div><dt>cloudflare</dt><dd>between the internet and the house. tunnels go out from the house, so no inbound port is needed. a login sits in front of anything sensitive.</dd></div>
           <div><dt>proxmox ve</dt><dd>the host.</dd></div>
           <div><dt>containers</dt><dd>photos, files, passwords, documents, git, rss, apis, monitoring, backups.</dd></div>
@@ -176,19 +183,16 @@
           <div><dt>2 tb disk</dt><dd>nightly backups, plus a second restic copy of photos and files.</dd></div>
           <div><dt>admin</dt><dd>tailscale first, two independent fallbacks.</dd></div>
         </dl>
-        <p class="small-note">top to bottom, the way a request travels. no addresses, on purpose.</p>
-          </section>
-          <section class="tile t-purple">
-<h2 id="runs">what runs on it</h2>
-        <dl class="label-rows">
+<dl class="label-rows">
           <div><dt>d's labs</dt><dd>the <a href="/projects/ds-labs">lab platform</a>. student containers run on their own virtual machine that the front door powers on and off.</dd></div>
           <div><dt>india api</dt><dd><a href="/projects/india-api">free apis for indian data</a>, at api.dharun.dev. it deploys itself from github releases and rolls back on its own if a release fails its health check.</dd></div>
           <div><dt>personal</dt><dd>photos, files, passwords, a document archive with tamil and hindi ocr, a private git server, rss, automations and a code editor in the browser. the full list is on <a href="/uses">uses</a>.</dd></div>
           <div><dt>science</dt><dd>folding@home and boinc, switched on when i want them, at the lowest priority on the machine. <a href="/science">live folding stats and how it's set up</a>.</dd></div>
           <div><dt>monitoring</dt><dd>prometheus, grafana, loki and uptime kuma inside, and a small check from outside that pushes exactly two alerts on a power cut: down, and back.</dd></div>
         </dl>
+        </div>
           </section>
-          <section class="tile">
+          <section class="tile wide">
 <h2 id="rules">the rules it runs by</h2>
         <ul>
           <li>every change must be safe to make from two thousand kilometres away.</li>
@@ -242,7 +246,10 @@
     <script src="js/marker-chart.js" defer></script>
     <script src="js/stats.js?v=3" defer></script>
     <script src="js/shell.js" defer></script>
-    <script src="js/theme.js?v=1" defer></script>
+    <script src="js/theme.js?v=2" defer></script>
     <script src="js/pack.js?v=1" defer></script>
-  </body>
+  <script defer src="js/sk.js?v=1"></script>
+<script defer src="js/map.js?v=1"></script>
+<script defer src="js/power.js?v=1"></script>
+</body>
 </html>

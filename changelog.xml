@@ -5,12 +5,30 @@
   <link href="https://dharun.dev/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://dharun.dev/changelog" rel="alternate" type="text/html"/>
   <id>https://dharun.dev/changelog</id>
-  <updated>2026-12-14T00:00:00+00:00</updated>
+  <updated>2026-12-15T00:00:00+00:00</updated>
   <icon>https://dharun.dev/favicon/favicon.png</icon>
   <author>
     <name>Dharun Ashokkumar</name>
     <uri>https://dharun.dev</uri>
   </author>
+
+  <entry>
+    <title>site: a third theme, ember, beside light and chalk. the switch at the top moves between all three and remembers your choice.</title>
+    <link href="https://dharun.dev/colophon" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-15-38</id>
+    <updated>2026-12-15T00:00:00+00:00</updated>
+    <summary>a third theme, ember, beside light and chalk. the switch at the top moves between all three and remembers your choice.</summary>
+    <category term="site"/>
+  </entry>
+
+  <entry>
+    <title>site: things to try instead of read: send india api a real request and watch it travel, try to break a dataset refresh, click through the home server as a map, cut its power, and read the about page as a git log.</title>
+    <link href="https://dharun.dev/projects/india-api" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-15-37</id>
+    <updated>2026-12-15T00:00:00+00:00</updated>
+    <summary>things to try instead of read: send india api a real request and watch it travel, try to break a dataset refresh, click through the home server as a map, cut its power, and read the about page as a git log.</summary>
+    <category term="site"/>
+  </entry>
 
   <entry>
     <title>site: redrew the whole site as tiles: every page, with new drawings for the projects and the indexes.</title>

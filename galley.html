@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
   <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -25,8 +25,8 @@
     <link rel="stylesheet" type="text/css" href="css/components.css">
     <link rel="stylesheet" type="text/css" href="css/responsive.css">
     <link rel="stylesheet" type="text/css" href="css/modules.css">
-    <link rel="stylesheet" href="css/bento.css?v=19">
-    <link rel="stylesheet" href="css/dark.css?v=9">
+    <link rel="stylesheet" href="css/bento.css?v=25">
+    <link rel="stylesheet" href="css/dark.css?v=11">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -434,6 +434,6 @@
       </div><div id="footer">
 	<!-- start: navigation --><!-- end: navigation -->
 </div></div>
-    <script src="js/theme.js?v=1" defer></script>
+    <script src="js/theme.js?v=2" defer></script>
 </body>
 </html>
