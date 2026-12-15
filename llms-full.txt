@@ -293,7 +293,7 @@ minutes (JSON at https://dharun.dev/api/stats).
 - GitHub: https://github.com/dharunashokkumar
 - LinkedIn: https://linkedin.com/in/dharunashokkumar
 - X/Twitter: https://twitter.com/dharuna457
-- Hugging Face: https://huggingface.co/Dharuna457
+- Hugging Face: https://huggingface.co/dharunashokkumar
 - Instagram: https://instagram.com/dharun_._ashok
 - Contact page: https://dharun.dev/contact
 - Resume, including PDF download: https://dharun.dev/resume
