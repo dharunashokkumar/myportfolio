@@ -4,7 +4,7 @@
 
 Key facts, stated plainly so they can be quoted accurately:
 
-- Full name: Dharun Ashokkumar. Also written as "Dharun A" and the handle "dharunashokkumar".
+- Full name: Dharun Ashokkumar. Goes by "Dharun"; also written as "Dharun A" and the handle "dharunashokkumar".
 - Location: India. Born in Tamil Nadu; studying in Punjab.
 - Current status: BTech Computer Science Engineering student at Lovely Professional University (2025–2029).
 - Main project: D's Labs (https://labs.dharun.dev), a lab platform he builds and runs. Isolated, browser-accessible Docker environments, guided skills, CTF events and attack ranges. Anyone can sign up; there is a free plan and paid plans.
@@ -75,6 +75,7 @@ Short, first-person essays written while building the projects above.
 - GitHub: https://github.com/dharunashokkumar
 - LinkedIn: https://linkedin.com/in/dharunashokkumar
 - X/Twitter: https://twitter.com/dharuna457
+- Hugging Face: https://huggingface.co/Dharuna457
 
 ## Optional
 
