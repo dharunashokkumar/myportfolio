@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>dharun ashokkumar · backend, infrastructure and d's labs</title>
@@ -222,7 +222,7 @@
 
     <link rel="stylesheet" href="css/editorial.css">
     <link rel="stylesheet" href="css/bento.css?v=19">
-    <link rel="stylesheet" href="css/dark.css?v=9">
+    <link rel="stylesheet" href="css/dark.css?v=10">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -370,9 +370,9 @@
               <span class="kick">one line per thing shipped</span>
               <h2 id="shipped-title">recently shipped</h2>
               <ul class="changelog">
+                <li><time datetime="2026-12-15">2026-12-15</time><span class="area">site</span><span class="what"><a href="colophon">a third theme, ember, beside light and chalk. the switch at the top moves between all three and remembers your choice.</a></span></li>
+                <li><time datetime="2026-12-15">2026-12-15</time><span class="area">site</span><span class="what"><a href="projects/india-api">things to try instead of read: send india api a real request and watch it travel, try to break a dataset refresh, click through the home server as a map, cut its power, and read the about page as a git log.</a></span></li>
                 <li><time datetime="2026-12-14">2026-12-14</time><span class="area">site</span><span class="what"><a href="colophon">redrew the whole site as tiles: every page, with new drawings for the projects and the indexes.</a></span></li>
-                <li><time datetime="2026-12-14">2026-12-14</time><span class="area">site</span><span class="what"><a href="resume">a new one-page resume pdf, and new selected works on the resume: india api, d's labs, the home server, logsutra.</a></span></li>
-                <li><time datetime="2026-12-14">2026-12-14</time><span class="area">projects</span><span class="what"><a href="projects/logsutra">wrote up logsutra: a log pre-processing gateway in rust, built by a team of three.</a></span></li>
               </ul>
               <p class="push"><a href="changelog">the whole changelog →</a></p>
             </section>
@@ -457,6 +457,6 @@
     <script src="js/riddle.js" defer></script>
     <script src="js/home-live.js?v=2" defer></script>
     <script src="js/shell.js" defer></script>
-    <script src="js/theme.js?v=1" defer></script>
+    <script src="js/theme.js?v=2" defer></script>
     </body>
 </html>

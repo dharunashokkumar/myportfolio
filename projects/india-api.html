@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>india api: free apis for indian data · dharun ashokkumar</title>
@@ -85,7 +85,7 @@
       "name": "india api",
       "url": "https://dharun.dev/projects/india-api",
       "datePublished": "2026-12-01",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-15",
       "about": { "@id": "https://dharun.dev/projects/india-api#api" },
       "author": { "@id": "https://dharun.dev/#person" },
       "inLanguage": "en-GB"
@@ -121,7 +121,8 @@
     <link rel="stylesheet" href="../css/editorial.css">
     <link rel="stylesheet" href="../css/marker-chart.css?v=3">
     <link rel="stylesheet" href="../css/bento.css?v=19">
-    <link rel="stylesheet" href="../css/dark.css?v=9">
+    <link rel="stylesheet" href="../css/dark.css?v=10">
+    <link rel="stylesheet" href="../css/live.css?v=1">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -176,7 +177,8 @@
 
         <div class="tile b-read">
 <h2 id="try">ask it something</h2>
-        <p>no key, no sign-up, open cors. is 16 january 2026 a working day for a bank in tamil nadu?</p>
+        <p>no key, no sign-up, open cors. pick a question and send it: it's a real call, from your browser to a server at my family's home and back.</p>
+        <div data-trace>
         <pre class="plain">curl -G https://api.dharun.dev/v1/working-days/2026-01-16 \
      -d calendar=bank -d state=TN
 
@@ -196,11 +198,15 @@
 }</pre>
         <p>the answer is real, with a few fields cut to fit. every json answer is <code>{ data, meta }</code>, and when it came from a dataset, <code>meta.source</code> names the dataset, its licence and when it was fetched. you can check my work.</p>
         </div>
+        </div>
 
         <div class="tile b-read">
 <h2 id="refresh">how a dataset stays fresh</h2>
-        <img class="sketch" loading="lazy" style="max-width:24rem;margin:1.2rem auto 1rem" src="../img/sketch/india-api-refresh.svg" alt="sources waiting at a gate, two copies of a dataset behind it, and one api handing out one answer. a refused sheet lies crumpled outside the gate" width="480" height="360" decoding="async">
+        
         <p>each dataset is its own read-only sqlite file. there can be two copies: the seed that ships inside a release, and the one the server fetched for itself. the newer one is served.</p>
+        
+        <p>try to break it. pick how many bank branches this week's source has, and run the refresh the way the server does.</p>
+        <div data-refresh>
         <dl class="label-rows">
           <div><dt>1. due?</dt><dd>once an hour, each dataset decides whether it's time. gold rates are checked every two hours, fund navs every four, ifsc weekly, rto codes monthly.</dd></div>
           <div><dt>2. fetched</dt><dd>the source lands in a temporary directory. nothing being served is touched.</dd></div>
@@ -208,6 +214,7 @@
           <div><dt>4. checked</dt><dd>the new file is compared with the one in use. if a weekly refresh loses more than five percent of the country's bank branches, the source broke; the branches didn't close. it's refused, and the old copy keeps serving.</dd></div>
           <div><dt>5. swapped</dt><dd>the server notices the new file, opens it and swaps a pointer. no restart. the old file is closed a minute later.</dd></div>
         </dl>
+        </div>
         </div>
 
         <div class="tile b-read">
@@ -303,6 +310,9 @@
     <script src="../js/marker-chart.js" defer></script>
     <script src="../js/stats.js?v=3" defer></script>
     <script src="../js/shell.js" defer></script>
-    <script src="../js/theme.js?v=1" defer></script>
-  </body>
+    <script src="../js/theme.js?v=2" defer></script>
+  <script defer src="../js/sk.js?v=1"></script>
+<script defer src="../js/trace.js?v=1"></script>
+<script defer src="../js/refresh.js?v=1"></script>
+</body>
 </html>

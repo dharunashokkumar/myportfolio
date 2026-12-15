@@ -1,4 +1,4 @@
-/* Idea 2: send a real request to india api and watch the path it takes. The route is the
+/* send a real request to india api and watch the path it takes. The route is the
    real one (browser, cloudflare, the tunnel, the server at home, the go program, a sqlite
    file). The dot is paced; the numbers under it are measured by the reader's browser. */
 (() => {

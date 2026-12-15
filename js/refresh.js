@@ -1,4 +1,4 @@
-/* Idea 3: the dataset refresh as something you can try to break. It runs the real rule
+/* the dataset refresh as something you can try to break. It runs the real rule
    from the india api page (a weekly ifsc refresh that loses more than five percent of the
    branches is refused) against a number you choose. A simulation, labelled as one. */
 (() => {

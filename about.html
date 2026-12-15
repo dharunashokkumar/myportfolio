@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>from arduino to infrastructure · dharun ashokkumar</title>
@@ -102,7 +102,8 @@
     </script>
     <link rel="stylesheet" href="css/editorial.css">
     <link rel="stylesheet" href="css/bento.css?v=19">
-    <link rel="stylesheet" href="css/dark.css?v=9">
+    <link rel="stylesheet" href="css/dark.css?v=10">
+    <link rel="stylesheet" href="css/live.css?v=1">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
@@ -138,6 +139,12 @@
 
         <div class="b-grid">
           <section class="tile wide">
+<h2 id="log">git log</h2>
+        <p>everything below happened, and every date is on this site somewhere. only the hashes are made up. open a commit to read more.</p>
+        <div data-gitlog></div>
+          </section>
+          <div class="b-grid gl-src" data-gitlog-src style="grid-column:1/-1">
+          <section class="tile wide">
 <figure>
           <img loading="lazy" src="img/main.webp" alt="watercolor figure with a cardboard box on their head" width="1024" height="1024">
           <figcaption>still figuring things out. usually by building them.</figcaption>
@@ -172,6 +179,7 @@
 <h2 id="lfx-trip">a trip out of the terminal</h2>
         <p>i'm an open-source contributor. in june 2026, lfx funded my travel to the linux foundation's open source summit in mumbai. i wrote about the experience in <a href="reflections/lfx-mumbai-2026">my mumbai reflection</a>.</p>
           </section>
+          </div>
           <section class="tile t-peach">
 <h2 id="technical-profile">the tools i reach for</h2>
         <p>rust, go, and c for systems and tooling. python for data and market work. fastapi, postgresql, and redis for backends. linux, proxmox, docker, and lxc for the infrastructure underneath, with terraform, cloudflare, traefik, and caddy around it. raspberry pi when the project needs to leave the screen.</p>
@@ -204,7 +212,9 @@
 
     <script src="js/shell.js" defer></script>
 
-    <script src="js/theme.js?v=1" defer></script>
+    <script src="js/theme.js?v=2" defer></script>
     <script src="js/pack.js?v=1" defer></script>
-  </body>
+  <script defer src="js/sk.js?v=1"></script>
+<script defer src="js/gitlog.js?v=1"></script>
+</body>
 </html>

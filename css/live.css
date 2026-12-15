@@ -1,10 +1,9 @@
-/* Demo ideas, December 2026. Only the pages under /demo link this. Same tokens as
-   bento.css and dark.css, so light and chalk dark both work. */
-
-/* ---- the switcher ---- */
-html body .demo-switch { position: fixed; left: 12px; bottom: 12px; z-index: 8000; display: flex; align-items: center; gap: .5rem; max-width: calc(100vw - 24px); padding: .35rem .45rem; background: var(--tile); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; font-size: .78rem; line-height: 1.3; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-html body .demo-switch a { padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 8px; color: var(--head); text-decoration: none; border-bottom: 1px solid var(--line); }
-html body .demo-switch span { flex: 1; }
+/* live.css: the parts of a page that a script draws and the reader can try (december 2026).
+   linked only from the india api page (send a real request, try to break a refresh), the
+   homelab page (the server as a map, cut the power) and the about page (git log), after
+   dark.css, because its dark rules for chalk and ember must win over dark.css. the scripts
+   are js/sk.js plus one per part; without javascript each part leaves the page's own text.
+   same tokens as bento.css and dark.css. */
 
 /* ---- drawn by script ---- */
 .tr-map { margin: 1rem 0; }
@@ -31,22 +30,7 @@ html body #container .tr-own input, html body #container .rf-ctl input[type="tex
 html body #container :is(.tr-curl, .tr-json, .rf-log) { margin: .6rem 0 0; padding: .7rem .9rem; background: #f6f6f3; border: 1px solid var(--line); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.55; color: var(--head); text-transform: none; white-space: pre-wrap; word-break: break-word; max-height: 22rem; overflow: auto; }
 html body #container .tr-curl { max-height: none; }
 
-/* ---- 1. terminal ---- */
-html body #container .hero-term { margin: 1rem 0 1.2rem; background: #262626; color: #ddd; border-radius: 10px; overflow: hidden; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.55; text-transform: none; }
-html body #container .hero-term[hidden] { display: none; }
-.ht-bar { padding: .45rem .9rem; border-bottom: 1px solid #3a3a3a; color: #999; font-size: .75rem; }
-.ht-out { position: relative; height: 17rem; overflow: auto; padding: .7rem .9rem .2rem; white-space: pre-wrap; word-break: break-word; }
-.ht-out > div { min-height: 1.2em; }
-.ht-p { color: #B7DFA4; }
-.ht-dim { color: #9a9a9a; }
-.ht-json { color: #cfe3ef; }
-html body #container .hero-term a { color: #fff; border-bottom: 1px dotted #888; text-decoration: none; }
-html body #container .hero-term a.ht-name { color: #9CCDE8; border: 0; }
-.ht-form { display: flex; align-items: center; gap: .5rem; padding: .3rem .9rem .7rem; }
-.ht-form label { color: #B7DFA4; white-space: nowrap; }
-html body #container .ht-form input { flex: 1; min-width: 0; font: inherit; color: #fff; background: transparent; border: 0; outline: 0; padding: .3rem 0; caret-color: #B7DFA4; }
-
-/* ---- 2. request trace ---- */
+/* ---- request trace (india api) ---- */
 .tr-hop { opacity: .4; transition: opacity .3s; }
 .tr-hop.on { opacity: 1; }
 .tr-path { stroke-width: 2; stroke-dasharray: 2 9; }
@@ -58,7 +42,7 @@ html body #container .tr-head { font-weight: 700; color: var(--head); margin: 0 
 .tr-fill { display: block; height: 100%; }
 .f-blue { background: #9CCDE8; } .f-green { background: #B7DFA4; } .f-grey { background: #D1D1D1; }
 
-/* ---- 3. refresh gate ---- */
+/* ---- refresh gate (india api) ---- */
 html body #container .rf-ctl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; align-items: center; font-size: .9rem; }
 html body #container .rf-ctl b { color: var(--head); justify-self: end; }
 html body #container .rf-ctl input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: #555; }
@@ -70,7 +54,7 @@ html body #container .rf-ctl .rf-btns { grid-column: 1 / -1; }
 .rf-pointer { stroke-width: 2.5; }
 html body #container .rf-log { min-height: 8.5rem; }
 
-/* ---- 4. server map ---- */
+/* ---- server map (homelab) ---- */
 .map-part { cursor: pointer; outline: none; }
 .map-part:hover .sk-ink, .map-part:focus-visible .sk-ink { stroke-width: 3.5; }
 .map-part.on .sk-ink { stroke-width: 4.5; }
@@ -80,7 +64,7 @@ html body #container .map-panel { border-left: 4px solid var(--line); padding: .
 html body #container .map-panel h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
 html body #container .map-panel p { margin: 0; }
 
-/* ---- 5. power cut ---- */
+/* ---- power cut (homelab) ---- */
 html body #container .pw-stage { display: grid; grid-template-columns: 11rem 1fr 13rem; grid-template-areas: "art clock phone" "art lanes phone"; gap: .4rem 1.2rem; align-items: start; padding: 1rem; background: var(--t-grey); border-radius: 10px; transition: background .6s; }
 .pw-art { grid-area: art; width: 100%; height: auto; transition: filter .6s, opacity .6s; }
 html body #container .pw-clock { grid-area: clock; margin: 0; font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
@@ -101,7 +85,7 @@ html body #container .pw-stage.dark :is(.pw-clock, .pw-title, .pw-time) { color:
 html body #container .pw-stage.dark .pw-art { filter: brightness(.25); }
 html body #container .pw-stage.dark .pw-dot { border-color: #555; }
 
-/* ---- 6. git log ---- */
+/* ---- git log (about) ---- */
 html body #container .gl-cmd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; text-transform: none; color: var(--muted); margin: 0 0 .4rem; }
 html body #container .gl-filter button { display: inline-flex; align-items: center; gap: .4rem; }
 .gl-sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #2e2e2e; }
@@ -145,7 +129,6 @@ html[data-theme="dark"] .p-bg-green { background: #7fa073; } html[data-theme="da
 html[data-theme="dark"] .tr-dot { fill: #eef1ec; }
 html[data-theme="dark"] .tr-dot.back { fill: #9fc890; }
 html[data-theme="dark"] body #container :is(.tr-curl, .tr-json, .rf-log) { background: #121716; }
-html[data-theme="dark"] body #container .hero-term { background: #0f1312; box-shadow: inset 0 0 0 1px var(--line); }
 html[data-theme="dark"] body #container :is(.tr-picks, .rf-btns, .gl-filter, .tr-own) button:hover { background: var(--hover); }
 html[data-theme="dark"] .f-blue { background: #6f95a8; } html[data-theme="dark"] .f-green { background: #7fa073; } html[data-theme="dark"] .f-grey { background: #6d7773; }
 html[data-theme="dark"] body #container .rf-ctl input[type="range"] { accent-color: #d3d9d4; }
@@ -160,3 +143,27 @@ html[data-theme="dark"] .s-grey { stroke: #6d7773; } html[data-theme="dark"] .s-
 html[data-theme="dark"] .s-green { stroke: #7fa073; } html[data-theme="dark"] .s-peach { stroke: #b48a5e; }
 html[data-theme="dark"] .gl-c.p-blue { fill: #6f95a8; } html[data-theme="dark"] .gl-c.p-green { fill: #7fa073; }
 html[data-theme="dark"] .gl-c.p-peach { fill: #b48a5e; } html[data-theme="dark"] .gl-c.p-grey { fill: #6d7773; }
+
+/* ---- ember: cream ink, jewel patches, gold where chalk is white ---- */
+html[data-theme="dark"][data-dark="ember"] :is(.sk-ink, .sk-fine) { stroke: #f2e3c6; }
+html[data-theme="dark"][data-dark="ember"] .p-blue { fill: #12343a; } html[data-theme="dark"][data-dark="ember"] .p-peach { fill: #3c1e25; }
+html[data-theme="dark"][data-dark="ember"] .p-yellow { fill: #3a2c13; } html[data-theme="dark"][data-dark="ember"] .p-green { fill: #163428; }
+html[data-theme="dark"][data-dark="ember"] .p-purple { fill: #31203b; } html[data-theme="dark"][data-dark="ember"] .p-grey { fill: #282120; }
+html[data-theme="dark"][data-dark="ember"] .p-bg-blue { background: #2c7a80; } html[data-theme="dark"][data-dark="ember"] .p-bg-peach { background: #a64e3b; }
+html[data-theme="dark"][data-dark="ember"] .p-bg-green { background: #3d8558; } html[data-theme="dark"][data-dark="ember"] .p-bg-grey { background: #5e524a; }
+html[data-theme="dark"][data-dark="ember"] .tr-dot { fill: #e8c27a; }
+html[data-theme="dark"][data-dark="ember"] .tr-dot.back { fill: #6fbf8a; }
+html[data-theme="dark"][data-dark="ember"] body #container :is(.tr-curl, .tr-json, .rf-log) { background: #0f0c0b; }
+html[data-theme="dark"][data-dark="ember"] .f-blue { background: #2c7a80; } html[data-theme="dark"][data-dark="ember"] .f-green { background: #3d8558; } html[data-theme="dark"][data-dark="ember"] .f-grey { background: #5e524a; }
+html[data-theme="dark"][data-dark="ember"] body #container .rf-ctl input[type="range"] { accent-color: #e8c27a; }
+html[data-theme="dark"][data-dark="ember"] .rf-stage.bad .sk-ink, html[data-theme="dark"][data-dark="ember"] .rf-cross { stroke: #e0876a; }
+html[data-theme="dark"][data-dark="ember"] .pw-art { filter: invert(1) grayscale(1) sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(1.05); opacity: 1; }
+html[data-theme="dark"][data-dark="ember"] body #container .pw-stage.dark { background: #0a0807; }
+html[data-theme="dark"][data-dark="ember"] body #container .pw-stage.dark .pw-art { filter: invert(1) grayscale(1) sepia(1) brightness(.3); }
+html[data-theme="dark"][data-dark="ember"] .pw-dot { border-color: #f2e3c6; }
+html[data-theme="dark"][data-dark="ember"] .pw-dot.up { background: #3d8558; }
+html[data-theme="dark"][data-dark="ember"] .gl-c, html[data-theme="dark"][data-dark="ember"] .gl-sw { stroke: #f2e3c6; border-color: #f2e3c6; }
+html[data-theme="dark"][data-dark="ember"] .s-grey { stroke: #5e524a; } html[data-theme="dark"][data-dark="ember"] .s-blue { stroke: #2c7a80; }
+html[data-theme="dark"][data-dark="ember"] .s-green { stroke: #3d8558; } html[data-theme="dark"][data-dark="ember"] .s-peach { stroke: #a64e3b; }
+html[data-theme="dark"][data-dark="ember"] .gl-c.p-blue { fill: #2c7a80; } html[data-theme="dark"][data-dark="ember"] .gl-c.p-green { fill: #3d8558; }
+html[data-theme="dark"][data-dark="ember"] .gl-c.p-peach { fill: #a64e3b; } html[data-theme="dark"][data-dark="ember"] .gl-c.p-grey { fill: #5e524a; }

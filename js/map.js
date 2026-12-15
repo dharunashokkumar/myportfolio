@@ -1,4 +1,4 @@
-/* Idea 4: the homelab as a live map. The boxes are the real layout from this page (no
+/* the homelab as a live map. The boxes are the real layout from this page (no
    addresses); the numbers on the host come from /api/stats. Pick a box to read it. */
 (() => {
   'use strict';

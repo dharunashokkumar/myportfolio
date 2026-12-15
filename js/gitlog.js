@@ -1,4 +1,4 @@
-/* Idea 6: the about page as `git log --graph`. Every commit is a real, dated thing from
+/* the about page as `git log --graph`. Every commit is a real, dated thing from
    this site (the changelog, the about page, the incidents list). Open one to read the
    paragraph it came from. The paragraphs stay in the page for readers without JavaScript. */
 (() => {

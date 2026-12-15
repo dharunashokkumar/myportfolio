@@ -1,4 +1,4 @@
-/* Small helpers for the demo drawings: seeded wobble, so a line drawn by script looks
+/* Small helpers for the drawings made by script: seeded wobble, so a line drawn by script looks
    like the marker sketches (same idea as js/marker-chart.js). SVG is built with
    createElementNS; text always goes in with textContent. */
 (() => {

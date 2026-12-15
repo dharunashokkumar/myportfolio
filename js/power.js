@@ -1,4 +1,4 @@
-/* Idea 5: cut the power and watch the server come back. The two totals are measured
+/* cut the power and watch the server come back. The two totals are measured
    (october 2026, from the incidents list): up to thirteen minutes before the fix, 53
    seconds for 22 guests after it. The guests are spaced evenly between those totals. */
 (() => {
