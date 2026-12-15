@@ -245,7 +245,7 @@ html[data-theme="dark"][data-dark="ember"] .mc-loading .mc:empty { background: #
 html[data-theme="dark"][data-dark="ember"] body #container #content :is(.live-grid div, .labs-feats li) { background: rgba(255, 240, 220, .07); }
 html[data-theme="dark"][data-dark="ember"] body #container #content .bento .hero .live-grid div { background: var(--t-green); }
 /* the drawings: gold line art */
-html[data-theme="dark"][data-dark="ember"] body #container :is(img.sketch, img.sk, img.card-sketch) { filter: invert(1) grayscale(1) sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(1.05); opacity: 1; }
+html[data-theme="dark"][data-dark="ember"] body #container :is(img.sketch, img.sk, img.card-sketch) { filter: invert(1) grayscale(1) sepia(1) saturate(1.6) hue-rotate(-10deg) brightness(1.02); opacity: 1; }
 /* live charts: cream ink, warm grid, jewel colours */
 html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [stroke="#2E2E2E"] { stroke: #f2e3c6; }
 html[data-theme="dark"][data-dark="ember"] :is(.mc svg, svg.mc-frame) [stroke="#D1D1D1"] { stroke: #3a2e29; }
