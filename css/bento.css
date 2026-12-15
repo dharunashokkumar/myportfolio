@@ -461,3 +461,8 @@ html body #container #content .tile.b-read .mc-tile .mc-v[title="not loaded"] { 
 html body #container #content .tile.b-read > :is(h2, h3, table, figure, .mc-tiles, pre, hr, div, section) { clear: both; }
 /* the same breathing room on every side of a reading card */
 html body #container #content .tile.b-read { padding: clamp(20px, 3vw, 40px); }
+/* a margin note never hangs below its card; list numbers and table cells keep the text's left edge */
+html body #container #content .tile.b-read { display: flow-root; }
+html body #container #content .tile.b-read > :is(ul, ol) { padding-left: 1.3rem; }
+html body #container #content .tile.b-read table.plain :is(th, td):first-child { padding-left: 0; min-width: 4.6rem; }
+html body #container #content .tile.b-read table.plain :is(th, td):last-child { padding-right: 0; }
