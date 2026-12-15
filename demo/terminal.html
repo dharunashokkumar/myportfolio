@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
+    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>demo: a terminal you can type in · dharun ashokkumar</title>
+
+    <meta name="description" content="i build backend and infrastructure software in rust, go and c, and run d's labs: browser lab environments served from a server at home.">
+    <meta name="author" content="Dharun Ashokkumar">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://dharun.dev/">
+
+    <!-- Theme & Mobile -->
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="icon" href="/favicon/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
+
+    <!-- Stylesheets are linked individually and in cascade order. They used to be
+         one link to css/main.css, which @import-ed the five partials; @import is
+         invisible to the preload scanner, so each file was only discovered after
+         its parent parsed - five serial round trips of render-blocking CSS to
+         deliver ~10 KB. Link order is cascade order, so this is equivalent.
+         Keep this order. -->
+    <link rel="preload" href="../fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" type="text/css" href="../css/fonts.css">
+    <link rel="stylesheet" type="text/css" href="../css/base.css">
+    <link rel="stylesheet" type="text/css" href="../css/layout.css">
+    <link rel="stylesheet" type="text/css" href="../css/components.css">
+    <link rel="stylesheet" type="text/css" href="../css/responsive.css">
+    <link rel="stylesheet" type="text/css" href="../css/modules.css">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dharun Ashokkumar" />
+    <meta property="og:title" content="dharun ashokkumar · backend, infrastructure and d's labs">
+    <meta property="og:description" content="i build backend and infrastructure software in rust, go and c, and run d's labs: browser lab environments served from a server at home.">
+    <meta property="og:url" content="https://dharun.dev/">
+    <meta property="og:image" content="https://dharun.dev/img/main.webp" />
+    <meta property="og:image:alt" content="watercolour of a figure with a cardboard box on their head">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:locale" content="en_GB">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dharuna457">
+    <meta name="twitter:creator" content="@dharuna457">
+    <meta name="twitter:title" content="dharun ashokkumar · backend, infrastructure and d's labs">
+    <meta name="twitter:description" content="i build backend and infrastructure software in rust, go and c, and run d's labs: browser lab environments served from a server at home.">
+    <meta name="twitter:image" content="https://dharun.dev/img/main.webp">
+
+    <!-- Additional SEO Meta -->
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <link rel="me" href="https://github.com/dharunashokkumar">
+    <link rel="me" href="https://linkedin.com/in/dharunashokkumar">
+    <link rel="me" href="https://instagram.com/dharun_._ashok">
+    <link rel="author" href="https://dharun.dev">
+    <link rel="sitemap" href="https://dharun.dev/sitemap.xml">
+    <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar — reflections and explainers" href="https://dharun.dev/feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar — changelog" href="https://dharun.dev/changelog.xml">
+    <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
+
+    <!-- Schema.org: Person. the one full Person node on the site; every other page refers to it by @id. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://dharun.dev/#person",
+      "name": "Dharun Ashokkumar",
+      "givenName": "Dharun",
+      "familyName": "Ashokkumar",
+      "alternateName": [
+        "Dharun A",
+        "dharunashokkumar"
+      ],
+      "url": "https://dharun.dev",
+      "image": "https://dharun.dev/img/main.webp",
+      "description": "dharun ashokkumar builds backend and infrastructure software in rust, go and c, and runs d's labs: browser lab environments served from a server at home.",
+      "jobTitle": "Backend and infrastructure developer",
+      "email": [
+        "me@dharun.dev",
+        "dharun.dak@gmail.com"
+      ],
+      "nationality": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Lovely Professional University",
+        "url": "https://www.lpu.in",
+        "location": {
+          "@type": "Place",
+          "name": "Punjab, India"
+        }
+      },
+      "sameAs": [
+        "https://github.com/dharunashokkumar",
+        "https://linkedin.com/in/dharunashokkumar",
+        "https://instagram.com/dharun_._ashok",
+        "https://twitter.com/dharuna457"
+      ],
+      "knowsAbout": [
+        "Rust",
+        "Go",
+        "C",
+        "C++",
+        "Python",
+        "Kotlin",
+        "Bash",
+        "SQL",
+        "FastAPI",
+        "REST",
+        "WebSocket",
+        "WebRTC",
+        "Linux system administration",
+        "Docker",
+        "Nginx",
+        "Cloudflare Workers",
+        "Self-hosting",
+        "Proxmox VE",
+        "LXC",
+        "Terraform",
+        "Cloudflare Tunnels",
+        "Cloudflare Pages",
+        "Traefik",
+        "Caddy",
+        "AWS",
+        "Azure",
+        "MCP servers",
+        "Monitoring",
+        "Backups",
+        "QEMU/KVM",
+        "Incus/LXD",
+        "libvirt",
+        "PostgreSQL",
+        "TimescaleDB",
+        "SQLite",
+        "MongoDB",
+        "Redis",
+        "Event sourcing",
+        "Clearing and settlement",
+        "Cybersecurity",
+        "Linux hardening",
+        "Amateur radio",
+        "Backend development",
+        "Infrastructure",
+        "Prometheus",
+        "Grafana",
+        "Loki",
+        "Tailscale",
+        "Log processing",
+        "Observability",
+        "Performance optimisation"
+      ],
+      "knowsLanguage": [
+        "English",
+        "Hindi",
+        "Telugu"
+      ],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Backend and infrastructure developer",
+        "skills": "Rust, Go, C, Python, SQL, Bash, FastAPI, PostgreSQL, Redis, MCP servers, Linux, Proxmox VE, Docker, LXC, Terraform, Cloudflare, Tailscale, AWS, Azure, Prometheus, Grafana, Loki, self-hosting"
+      },
+      "owns": {
+        "@id": "https://dharun.dev/projects/ds-labs#app"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://dharun.dev/"
+      }
+    }
+    </script>
+
+    <!-- Schema.org: ProfilePage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": "https://dharun.dev/#profile",
+      "url": "https://dharun.dev/",
+      "name": "dharun ashokkumar: backend, infrastructure and d's labs",
+      "description": "i build backend and infrastructure software in rust, go and c, and run d's labs: browser lab environments served from a server at home.",
+      "inLanguage": "en-GB",
+      "dateModified": "2026-12-14",
+      "mainEntity": {
+        "@id": "https://dharun.dev/#person"
+      },
+      "isPartOf": {
+        "@id": "https://dharun.dev/#website"
+      }
+    }
+    </script>
+
+    <!-- Schema.org: WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://dharun.dev/#website",
+      "name": "Dharun Ashokkumar",
+      "alternateName": "dharun.dev",
+      "url": "https://dharun.dev",
+      "description": "personal site of dharun ashokkumar: projects, explainers, reflections and the home server that runs d's labs.",
+      "publisher": {
+        "@id": "https://dharun.dev/#person"
+      },
+      "inLanguage": "en-GB",
+      "copyrightHolder": {
+        "@id": "https://dharun.dev/#person"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="../css/editorial.css">
+    <link rel="stylesheet" href="../css/bento.css?v=19">
+    <link rel="stylesheet" href="../css/dark.css?v=9">
+    <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
+    <script type="speculationrules">
+    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
+    </script>
+  <meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="demo.css?v=1">
+</head>
+  <body class="editorial home">
+    <a class="skip-link" href="#content">skip to content</a>
+
+    <!-- hello, reader of the source.
+         this page is hand-written html: no framework, no build, no bundler. what you
+         see is what deploys. how it's made is on /colophon, who made it is in
+         /humans.txt, and `curl -L dharun.dev` gives you the same site as plain text.
+         the lock in the corner is a toy, and it says so in its own source. -->
+
+    <!-- the lock: a riddle, not security. the answer is printed on this site. -->
+    <a href="/vault" id="secret-lock" title="a locked door" aria-label="a locked door" data-riddle-open>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="#bbb" aria-hidden="true">
+        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/>
+      </svg>
+    </a>
+
+    <div id="container" class="home-page">
+        <div id="header">
+	        <h1>
+                <a href="https://dharun.dev">Dharun Ashokkumar</a>
+            </h1>
+            <nav>
+	            <ul>
+                    <li><a href="/" id="active_page">home</a></li>
+                    <li><a href="../projects">projects</a></li>
+                    <li><a href="../reflections">reflections</a></li>
+                    <li><a href="../resume">resume</a></li>
+                    <li><a href="../about">about</a></li>
+                    <li><a href="../contact">contact</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div id="content">
+
+          <div class="bento uneven">
+
+            <section class="tile a-hero hero" aria-labelledby="intro-title">
+              <div class="who">
+                <img src="../img/main.webp" alt="watercolour of a figure with a cardboard box on their head" width="1024" height="1024" fetchpriority="high">
+                <p class="eyebrow">hello, i'm dharun ashokkumar · india<br>backend and infrastructure</p>
+              </div>
+              <h2 id="intro-title">i build systems to understand how they work.</h2>
+              <div data-hero-plain>
+              <p>mostly backend services and the infrastructure under them, in rust, go and c. and i run <a href="../projects/ds-labs">d's labs</a>: browser lab environments, served from <a href="../homelab">a server at home</a>. the same box runs <a href="../projects/india-api">india api</a>: free apis for indian data.</p>
+              <p>i'm studying computer science at <a href="https://www.lpu.in/">lovely professional university</a>, and sharing the code and the lessons along the way.</p>
+              </div>
+              <div class="hero-term" data-hero-term hidden></div>
+              <div class="btns">
+                <a class="solid" href="#selected-work">see the work ↓</a>
+                <a href="https://labs.dharun.dev">open d's labs ↗</a>
+                <a href="mailto:me@dharun.dev">email me</a>
+              </div>
+              <div class="live-strip push" data-home-live aria-labelledby="live-title">
+                <p class="kick"><span class="live-dot off" data-live-dot></span><span id="live-title" data-live-when>the numbers, from the server</span> · <a href="../stats">all the charts →</a></p>
+                <div class="live-grid">
+                  <div><b data-live="guests">~30</b><span data-live-label="guests">guests on the home server</span></div>
+                  <div><b data-live="uptime">53 s</b><span data-live-label="uptime">back after a power cut</span></div>
+                  <div><b data-live="api">81</b><span data-live-label="api">free apis in india api</span></div>
+                  <div><b data-live="repos">15 min</b><span data-live-label="repos">how often these numbers refresh</span></div>
+                </div>
+              </div>
+              <p class="small-note proof">open to work: internships, freelance and open-source collaboration.<br>follow the work: <a href="../opensource#contributions">merged pull requests</a> · <a href="https://github.com/dharunashokkumar/open-clearing-engine">clearing-engine source</a> · <a href="../changelog">the changelog</a></p>
+            </section>
+
+            <article class="tile a-labs t-purple w2 labs-wide click" id="selected-work" aria-labelledby="w-labs">
+              <span class="kick">01 · my main project · live</span>
+              <h3 id="w-labs"><a href="../projects/ds-labs">d's labs</a></h3>
+              <span class="go" aria-hidden="true">↗</span>
+              <img class="sk" src="../img/sketch/dslabs-stack.svg" alt="a marker sketch of stacked lab environments on a server" width="480" height="360" decoding="async">
+              <p class="labs-lede">linux, security and devops labs in the browser, one click each, isolated from everyone else's. anyone can sign up.</p>
+              <ul class="labs-feats">
+                <li><b>labs</b>40 one-click environments, from kali to kafka.</li>
+                <li><b>skills</b>guided, timed courses, checked inside the container.</li>
+                <li><b>ctf</b>timed events with flags, hints and a scoreboard.</li>
+                <li><b>ranges</b>multi-machine attack scenarios, pivot included.</li>
+              </ul>
+              <div class="btns"><a class="solid" href="https://labs.dharun.dev">open d's labs ↗</a><a href="../projects/ds-labs">how it works →</a></div>
+            </article>
+
+            <article class="tile a-api t-blue click" aria-labelledby="w-api">
+              <span class="kick">02 · go + sqlite + mcp · live</span>
+              <h3 id="w-api"><a href="../projects/india-api">india api</a></h3>
+              <span class="go" aria-hidden="true">↗</span>
+              <span class="big">81</span>
+              <p>free apis for indian data: pincodes, bank branches, holidays, panchang, gst invoices, ocr. one shape of answer, and an mcp server so assistants can use them too. most need no key.</p>
+              <ul class="chips flow" aria-label="how a dataset refreshes itself, without a restart">
+                <li>due</li><li>fetched</li><li>built</li><li>checked</li><li>swapped</li>
+              </ul>
+              <p class="push"><a href="../projects/india-api#refresh">how a dataset refreshes itself →</a> · <a href="https://api.dharun.dev">open ↗</a> · <a href="https://github.com/dharunashokkumar/api.dharun.dev">source ↗</a></p>
+            </article>
+
+            <article class="tile a-home t-green click" aria-labelledby="w-home">
+              <span class="kick">03 · proxmox ve · i9-14900k · running</span>
+              <h3 id="w-home"><a href="../homelab">the home server</a></h3>
+              <span class="go" aria-hidden="true">↗</span>
+              <span class="big">53 s</span>
+              <p>to bring 22 guests back after a power cut. one proxmox box at my family's home runs d's labs, india api and about thirty other guests. it has no ups, so it's built to recover by itself. traffic comes in through a cloudflare tunnel, with a login in front of anything sensitive, and backups run nightly.</p>
+              <p class="push"><a href="../homelab#incidents">read the incidents →</a> · <a href="../explainers/home-server-public-service">how traffic reaches it →</a></p>
+            </article>
+
+            <article class="tile a-log w2 click" aria-labelledby="w-log">
+              <span class="kick">04 · rust · loki · postgres · team of three</span>
+              <h3 id="w-log"><a href="../projects/logsutra">logsutra</a></h3>
+              <span class="go" aria-hidden="true">↗</span>
+              <p>a gateway between log shippers and loki, from a 24-hour hackathon. it parses apache, openssh and hadoop logs, mines templates with drain and keeps them in postgres. i wrote the core and the infrastructure.</p>
+              <ul class="chips flow" aria-label="how a line travels, with nothing dropped for not parsing">
+                <li>ingest</li><li>decide</li><li>parse</li><li>store</li><li>ship</li>
+              </ul>
+              <p class="push"><a href="../projects/logsutra#how-a-line-travels">how a line travels →</a> · <a href="https://github.com/dharunashokkumar/logsutra">read the source ↗</a></p>
+            </article>
+
+            <section class="tile a-now t-yellow" aria-labelledby="now-title">
+              <span class="kick">from <a href="../now">/now</a> · updated <time datetime="2026-12-01">1 december 2026</time></span>
+              <h2 id="now-title">right now</h2>
+              <ul class="rows">
+                <li><b>building</b><a href="../projects/ds-labs">d's labs</a>, for real users: limits, cleanup, and what happens when a worker dies mid-start.</li>
+                <li><b>running</b><a href="../homelab">the home server</a>, from two thousand kilometres away.</li>
+                <li><b>also running</b><a href="../projects/india-api">india api</a>. its model endpoints need a free key from 15 december.</li>
+                <li><b>writing</b>one <a href="../explainers">explainer</a> a month.</li>
+              </ul>
+              <p class="push"><a href="../now">the rest of /now →</a></p>
+            </section>
+
+            <article class="tile a-expl t-peach click" aria-labelledby="w-explainer">
+              <span class="kick">explainer · the first one</span>
+              <h3 id="w-explainer"><a href="../explainers/home-server-public-service">how to run a public service from a home server</a></h3>
+              <span class="go" aria-hidden="true">→</span>
+              <img class="sk" src="../img/sketch/tunnel-path.svg" alt="a marker sketch of a house with a tunnel out to the internet" width="480" height="360" loading="lazy" decoding="async">
+              <p class="push">tunnel out, open nothing in, and make power cuts boring.</p>
+            </article>
+
+            <section class="tile a-notes w2" aria-labelledby="notes-title">
+              <h2 id="notes-title">notes from the work</h2>
+              <ul class="rows">
+                <li><a href="../explainers/home-server-public-service">how to run a public service from a home server</a><span class="small-note"> explainer. tunnel out, open nothing in, and make power cuts boring.</span></li>
+                <li><a href="../reflections/home-server">a home server that runs without me</a><span class="small-note"> seventeen days, no ups, and a seven-minute video of the build.</span></li>
+                <li><a href="../reflections/clearing-engine">why i built a clearing engine i'll probably never run in production</a><span class="small-note"> what replayability taught me about correctness.</span></li>
+              </ul>
+              <p class="push"><a href="../explainers">explainers →</a> · <a href="../reflections">reflections →</a></p>
+            </section>
+
+            <section class="tile a-ship w2" aria-labelledby="shipped-title">
+              <span class="kick">one line per thing shipped</span>
+              <h2 id="shipped-title">recently shipped</h2>
+              <ul class="changelog">
+                <li><time datetime="2026-12-14">2026-12-14</time><span class="area">site</span><span class="what"><a href="../colophon">redrew the whole site as tiles: every page, with new drawings for the projects and the indexes.</a></span></li>
+                <li><time datetime="2026-12-14">2026-12-14</time><span class="area">site</span><span class="what"><a href="../resume">a new one-page resume pdf, and new selected works on the resume: india api, d's labs, the home server, logsutra.</a></span></li>
+                <li><time datetime="2026-12-14">2026-12-14</time><span class="area">projects</span><span class="what"><a href="../projects/logsutra">wrote up logsutra: a log pre-processing gateway in rust, built by a team of three.</a></span></li>
+              </ul>
+              <p class="push"><a href="../changelog">the whole changelog →</a></p>
+            </section>
+
+            <section class="tile a-paths w2" aria-labelledby="paths-title">
+              <h2 id="paths-title">where to start</h2>
+              <p class="small-note">three routes through the site, by how long you have.</p>
+              <div class="routes">
+                <div><b>ten minutes</b><p>if you're hiring: <a href="../projects/ds-labs">d's labs</a> and <a href="../projects/india-api">india api</a>, then <a href="../opensource">merged pull requests</a>, then <a href="../resume">the resume</a>.</p></div>
+                <div><b>an hour</b><p>if you're an engineer: <a href="../projects/open-clearing-engine">the clearing engine</a> and <a href="../reflections/clearing-engine">why i built it</a>, <a href="../projects/india-api#refresh">how india api keeps its data fresh</a>, <a href="../explainers/home-server-public-service">the home-server explainer</a>, then <a href="../reflections/vmmanager-in-c">a vm manager in c, on purpose</a>.</p></div>
+                <div><b>no hurry</b><p>if you're curious: <a href="../reflections/home-server">the server that runs without me</a>, <a href="../homelab">what broke on it</a>, <a href="../colophon">how this site is made</a>, and the lock in the corner.</p></div>
+              </div>
+            </section>
+
+            <section class="tile a-term t-dark" aria-labelledby="term-title">
+              <span class="kick">also</span>
+              <h2 id="term-title">terminal mode</h2>
+              <p>every page here is also plain text. try <code>curl -L dharun.dev</code>, or open the shell on this page and type <code>help</code>.</p>
+              <div class="btns push"><a href="/txt/" data-shell-open>open the terminal</a></div>
+              <p class="small-note">ham radio callsign vu36da.</p>
+            </section>
+
+            <section class="tile a-index w4" aria-labelledby="index-title">
+              <h2 id="index-title">around the site</h2>
+              <nav class="site-index" aria-labelledby="index-title">
+                <ul class="icons">
+                  <li><a href="../projects"><img loading="lazy" src="../img/icon/code.svg" alt="" width="64" height="64">projects<span>write-ups of what i've built. most link to the source.</span></a></li>
+                  <li><a href="../explainers"><img loading="lazy" src="../img/icon/lab-panes.svg" alt="" width="64" height="64">explainers<span>one question a month, answered from a real project.</span></a></li>
+                  <li><a href="../reflections"><img loading="lazy" src="../img/icon/notebook.svg" alt="" width="64" height="64">reflections<span>notes written while learning in public.</span></a></li>
+                  <li><a href="../opensource"><img loading="lazy" src="../img/icon/chip.svg" alt="" width="64" height="64">open source<span>repositories and merged pull requests.</span></a></li>
+                  <li><a href="../homelab"><img loading="lazy" src="../img/icon/server.svg" alt="" width="64" height="64">homelab<span>the machine at home, and everything that broke.</span></a></li>
+                  <li><a href="../science"><img loading="lazy" src="../img/icon/flask.svg" alt="" width="64" height="64">science<span>folding@home and boinc on the home server, with live stats.</span></a></li>
+                  <li><a href="../stats"><img loading="lazy" src="../img/icon/chart.svg" alt="" width="64" height="64">stats<span>live charts from the home server, india api and github.</span></a></li>
+                  <li><a href="../now"><img loading="lazy" src="../img/icon/calendar.svg" alt="" width="64" height="64">now<span>what i'm on this month.</span></a></li>
+                  <li><a href="../uses"><img loading="lazy" src="../img/icon/keyboard.svg" alt="" width="64" height="64">uses<span>the hardware and software i actually use.</span></a></li>
+                  <li><a href="../changelog"><img loading="lazy" src="../img/icon/feed.svg" alt="" width="64" height="64">changelog<span>one line per thing shipped.</span></a></li>
+                  <li><a href="../colophon"><img loading="lazy" src="../img/icon/terminal.svg" alt="" width="64" height="64">colophon<span>how this site is made, and what it refuses to do.</span></a></li>
+                  <li><a href="../galley"><img loading="lazy" src="../img/icon/plant.svg" alt="" width="64" height="64">galley<span>small browser experiments. one idea each.</span></a></li>
+                  <li><a href="../resume"><img loading="lazy" src="../img/icon/document.svg" alt="" width="64" height="64">resume<span>the full document, with a pdf to download.</span></a></li>
+                </ul>
+              </nav>
+            </section>
+
+            <section class="tile a-about w2" aria-labelledby="about-title">
+              <h2 id="about-title">about me</h2>
+              <p>i started with arduino projects. somewhere along the way, the questions grew into whole systems.</p>
+              <p class="push"><a href="../about">more about me →</a></p>
+            </section>
+
+            <section class="tile a-hello w2 one-wide t-grey" aria-labelledby="hello-title">
+              <h2 id="hello-title">say hello</h2>
+              <p>have something interesting to build? write to <a href="mailto:me@dharun.dev">me@dharun.dev</a> or <a href="mailto:dharun.dak@gmail.com">dharun.dak@gmail.com</a>, or <a href="../resume">read my resume</a>.</p>
+            <div class="social-links">
+                <a href="https://github.com/dharunashokkumar" title="Dharun Ashokkumar on GitHub" target="_blank" rel="me noopener">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/dharunashokkumar/" title="Dharun Ashokkumar on LinkedIn" target="_blank" rel="me noopener">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.25-.129.599-.129.949v5.438h-3.554s.048-8.814 0-9.737h3.554v1.377c.43-.664 1.202-1.609 2.923-1.609 2.135 0 3.735 1.394 3.735 4.392v5.577zM5.337 8.855c-1.144 0-1.915-.762-1.915-1.715 0-.953.771-1.715 1.921-1.715 1.147 0 1.918.762 1.918 1.715 0 .953-.771 1.715-1.924 1.715zm1.581 11.597H3.754V9.671h3.164v10.781zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                    </svg>
+                </a>
+                <a href="mailto:me@dharun.dev?subject=hello." title="Email Dharun Ashokkumar">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+                <a href="https://instagram.com/dharun_._ashok" title="Dharun Ashokkumar on Instagram" target="_blank" rel="me noopener">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.322a1.44 1.44 0 112.881 0 1.44 1.44 0 01-2.881 0z"/>
+                    </svg>
+                </a>
+            </div>
+            </section>
+
+          </div>
+      </div><div id="footer">
+        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
+    </div>
+</div>
+    <script src="../js/riddle.js" defer></script>
+    <script src="../js/home-live.js?v=2" defer></script>
+    <script src="../js/shell.js" defer></script>
+    <script src="../js/theme.js?v=1" defer></script>
+    <script defer src="sk.js?v=1"></script>
+<script defer src="term.js?v=1"></script>
+<script defer src="switch.js?v=1"></script>
+</body>
+</html>
