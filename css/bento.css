@@ -459,3 +459,5 @@ html body #container #content .tile.b-read .mc-tile .mc-v[title="not loaded"] { 
   html body #container #content .tile.b-read .sidenote { float: right; clear: right; width: 13rem; margin: .35rem 0 .9rem 1.6rem; }
 }
 html body #container #content .tile.b-read > :is(h2, h3, table, figure, .mc-tiles, pre, hr, div, section) { clear: both; }
+/* the same breathing room on every side of a reading card */
+html body #container #content .tile.b-read { padding: clamp(20px, 3vw, 40px); }
