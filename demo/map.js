@@ -46,16 +46,16 @@
   function draw() {
     svg.textContent = '';
     narrow = wrap.clientWidth < 600;
-    const W = narrow ? 380 : 960, H = narrow ? 820 : 520;
+    const W = narrow ? 380 : 960, H = narrow ? 700 : 520;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     // layout: [x, y, w, h, fill]
     pos = narrow ? {
       net: [120, 14, 140, 44, 'grey'], cf: [120, 92, 140, 44, 'yellow'], tun: [150, 168, 80, 0],
-      host: [14, 230, 352, 470, null],
+      host: [14, 230, 352, 360, null],
       front: [32, 322, 150, 58, 'purple'], labhost: [198, 322, 150, 58, 'purple'],
       api: [32, 400, 150, 58, 'blue'], personal: [198, 400, 150, 58, 'peach'],
       mon: [32, 478, 150, 58, 'green'], sci: [198, 478, 150, 58, 'yellow'],
-      disk: [32, 740, 150, 56, 'grey'], admin: [198, 740, 150, 56, 'grey'],
+      disk: [32, 630, 150, 56, 'grey'], admin: [198, 630, 150, 56, 'grey'],
     } : {
       net: [40, 34, 150, 50, 'grey'], cf: [250, 34, 160, 50, 'yellow'], tun: [470, 50, 80, 0],
       host: [300, 150, 620, 340, null],
@@ -70,8 +70,8 @@
     if (narrow) {
       wire([[190, 58], [190, 92]], 'w1');
       wire([[190, 136], [190, 260]], 'w2', 'sk-ink map-wire tunnel');
-      wire([[107, 700], [107, 740]], 'w3', 'sk-fine');
-      wire([[273, 700], [273, 740]], 'w4', 'sk-fine dashed');
+      wire([[107, 590], [107, 630]], 'w3', 'sk-fine');
+      wire([[273, 590], [273, 630]], 'w4', 'sk-fine dashed');
     } else {
       wire([[190, 59], [250, 59]], 'w1');
       wire([[410, 59], [610, 59], [610, 180]], 'w2', 'sk-ink map-wire tunnel');
