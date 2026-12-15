@@ -24,7 +24,7 @@
 html body #container :is(.tr-picks, .rf-btns, .gl-filter) { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
 html body #container :is(.tr-picks, .rf-btns, .gl-filter, .tr-own) button { font: inherit; font-size: .85rem; line-height: 1.3; min-height: 40px; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 10px; background: var(--tile); color: var(--head); cursor: pointer; text-align: left; transition: background .3s; }
 html body #container :is(.tr-picks, .rf-btns, .gl-filter, .tr-own) button:not(.on):not(.solid):hover { background: var(--line); }
-html body #container :is(.tr-picks, .rf-btns, .gl-filter) button:is(.on, .solid) { background: var(--t-dark); color: var(--bg); border-color: var(--t-dark); font-weight: 700; }
+html body #container :is(.tr-picks, .rf-btns, .gl-filter) button:is(.on, .solid), html body #container :is(.tr-picks, .rf-btns, .gl-filter) button:is(.on, .solid):hover:not(:disabled) { background: var(--t-dark); color: var(--bg); border-color: var(--t-dark); font-weight: 700; }
 html body #container .tr-own { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .2rem 0 .4rem; font-size: .85rem; color: var(--muted); }
 html body #container .tr-own input, html body #container .rf-ctl input[type="text"] { font: inherit; width: 7.5rem; min-height: 40px; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 0; background: var(--tile); color: var(--head); }
 html body #container :is(.tr-curl, .tr-json, .rf-log) { margin: .6rem 0 0; padding: .7rem .9rem; background: #f6f6f3; border: 1px solid var(--line); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.55; color: var(--head); text-transform: none; white-space: pre-wrap; word-break: break-word; max-height: 22rem; overflow: auto; }
@@ -131,6 +131,7 @@ html[data-theme="dark"] .tr-dot { fill: #eef1ec; }
 html[data-theme="dark"] .tr-dot.back { fill: #9fc890; }
 html[data-theme="dark"] body #container :is(.tr-curl, .tr-json, .rf-log) { background: #121716; }
 html[data-theme="dark"] body #container :is(.tr-picks, .rf-btns, .gl-filter, .tr-own) button:not(.on):not(.solid):hover { background: var(--hover); }
+html[data-theme="dark"] body #container :is(.tr-picks, .rf-btns, .gl-filter) button:is(.on, .solid):hover:not(:disabled) { background: var(--t-dark); color: var(--bg); border-color: var(--t-dark); }
 html[data-theme="dark"] .f-blue { background: #6f95a8; } html[data-theme="dark"] .f-green { background: #7fa073; } html[data-theme="dark"] .f-grey { background: #6d7773; }
 html[data-theme="dark"] body #container .rf-ctl input[type="range"] { accent-color: #d3d9d4; }
 html[data-theme="dark"] .rf-stage.bad .sk-ink, html[data-theme="dark"] .rf-cross { stroke: #d9a07a; }
