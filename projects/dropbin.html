@@ -214,7 +214,7 @@
           <div><dt>the bar</dt><dd>room left, and nothing else: 9.71 gb free of 10.0 gb, 6 pins stored.</dd></div>
           <div><dt>keys</dt><dd>1 or 2 to choose, q to quit.</dd></div>
         </dl>
-        <p class="small-note">the dropbin menu at files.dharun.dev, as the terminal client draws it.</p>
+        <p class="small-note">the dropbin menu at dropbin.dharun.dev, as the terminal client draws it.</p>
 
         <div class="spec-grid">
           <div class="spec"><span class="spec-value">1 + 1</span><span class="spec-label">one worker, one bucket</span></div>
@@ -375,13 +375,13 @@ npx wrangler secret list                 <span class="cmt"># [] means it is stil
 
         <div class="term">
           <div class="term-bar"><span>sh</span><span class="term-host">macos · linux · wsl</span></div>
-<pre>curl -fsSL https://files.dharun.dev/install.sh | sh
+<pre>curl -fsSL https://dropbin.dharun.dev/install.sh | sh
 npm i -g dropbin                         <span class="cmt"># or, anywhere npm is</span></pre>
         </div>
 
         <div class="term">
           <div class="term-bar"><span>powershell</span><span class="term-host">windows</span></div>
-<pre>irm https://files.dharun.dev/install.ps1 | iex</pre>
+<pre>irm https://dropbin.dharun.dev/install.ps1 | iex</pre>
         </div>
 
         <p>all three land the same thing: a zero-dependency node package (18 or newer) installing <code>db</code>, with <code>dropbin</code> as a longer alias. fetched from a deployment, an installer bakes that host into the shim it writes, so the <code>db</code> it leaves behind already points at your instance — <code>DROP_HOST</code> still overrides it.</p>
@@ -418,16 +418,16 @@ db free                        <span class="cmt"># how much room is left</span><
         <p>for a one-off, or a machine without node: the worker hands you a shell client, already pointed at your host.</p>
         <div class="term">
           <div class="term-bar"><span>sh</span></div>
-<pre>bash &lt;(curl -s https://files.dharun.dev/cli)
-irm https://files.dharun.dev/cli.ps1 -OutFile drop.ps1 ; ./drop.ps1   <span class="cmt"># windows</span></pre>
+<pre>bash &lt;(curl -s https://dropbin.dharun.dev/cli)
+irm https://dropbin.dharun.dev/cli.ps1 -OutFile drop.ps1 ; ./drop.ps1   <span class="cmt"># windows</span></pre>
         </div>
         <p>or skip the clients entirely and use curl:</p>
         <div class="term">
           <div class="term-bar"><span>sh</span></div>
 <pre>export PASS=changeme
-curl -T ./holiday.png "https://:$PASS@files.dharun.dev/up/"   <span class="cmt"># upload</span>
-curl -OJ "https://files.dharun.dev/4821?p=$PASS"              <span class="cmt"># download</span>
-curl -X DELETE "https://files.dharun.dev/4821?p=$PASS"        <span class="cmt"># throw it away</span></pre>
+curl -T ./holiday.png "https://:$PASS@dropbin.dharun.dev/up/"   <span class="cmt"># upload</span>
+curl -OJ "https://dropbin.dharun.dev/4821?p=$PASS"              <span class="cmt"># download</span>
+curl -X DELETE "https://dropbin.dharun.dev/4821?p=$PASS"        <span class="cmt"># throw it away</span></pre>
         </div>
         <p><code>curl -T</code> only appends the local filename when the url ends in <code>/</code> and has no query string — hence the basic-auth form above. in powershell write <code>curl.exe</code>; bare <code>curl</code> is an alias for <code>Invoke-WebRequest</code>.</p>
         </div>
