@@ -12,6 +12,7 @@
     "/files/*",
     "/txt/*",
     "/galley/*",
+    "/world/*",
     "/design-system/*",
     "/projects/asset/*",
     "/reflections/asset/*",

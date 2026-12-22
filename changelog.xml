@@ -5,12 +5,21 @@
   <link href="https://dharun.dev/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://dharun.dev/changelog" rel="alternate" type="text/html"/>
   <id>https://dharun.dev/changelog</id>
-  <updated>2026-12-15T00:00:00+00:00</updated>
+  <updated>2026-12-23T00:00:00+00:00</updated>
   <icon>https://dharun.dev/favicon/favicon.png</icon>
   <author>
     <name>Dharun Ashokkumar</name>
     <uri>https://dharun.dev</uri>
   </author>
+
+  <entry>
+    <title>site: added box world: the same portfolio as a small open-world game. every project is a building you can walk up to, and there are seven silly games.</title>
+    <link href="https://dharun.dev/world/" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-23-40</id>
+    <updated>2026-12-23T00:00:00+00:00</updated>
+    <summary>added box world: the same portfolio as a small open-world game. every project is a building you can walk up to, and there are seven silly games.</summary>
+    <category term="site"/>
+  </entry>
 
   <entry>
     <title>site: the home page now says dharun and dharun a as well as my full name, and contact links my hugging face.</title>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
+    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>box world: my portfolio as a small game · dharun ashokkumar</title>
+    <meta name="description" content="box world is dharun ashokkumar's portfolio as a small open-world game. walk around an island made of boxes, read about the projects, play a few silly games.">
+    <link rel="canonical" href="https://dharun.dev/world/">
+    <meta name="theme-color" content="#f6f1e6">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="dharun ashokkumar">
+    <meta property="og:title" content="box world: my portfolio as a small game">
+    <meta property="og:description" content="the same portfolio, except you can walk around in it. an island made of boxes, with the projects as buildings and a few silly games.">
+    <meta property="og:url" content="https://dharun.dev/world/">
+    <meta property="og:image" content="https://dharun.dev/img/og/world.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="box world: an island made of boxes, and a figure with a cardboard box on its head">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="box world: my portfolio as a small game">
+    <meta name="twitter:description" content="the same portfolio, except you can walk around in it.">
+    <meta name="twitter:image" content="https://dharun.dev/img/og/world.png">
+    <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar: reflections and explainers" href="https://dharun.dev/feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar: changelog" href="https://dharun.dev/changelog.xml">
+    <link rel="alternate" type="text/plain" title="llms.txt" href="https://dharun.dev/llms.txt">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://dharun.dev/world/","url":"https://dharun.dev/world/","name":"box world: my portfolio as a small game","description":"dharun ashokkumar's portfolio as a small open-world game that runs in the browser.","inLanguage":"en-GB","image":"https://dharun.dev/img/og/world.png","isPartOf":{"@type":"WebSite","name":"dharun ashokkumar","url":"https://dharun.dev/"},"author":{"@id":"https://dharun.dev/#person"}}</script>
+    <link rel="icon" href="/favicon/favicon.png">
+    <link rel="preload" href="/fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="world.css">
+    <noscript><style>#plain { display: block !important; } #view, #ui, #boot-text { display: none; }</style></noscript>
+    <script nomodule>document.documentElement.className += ' no-world';</script>
+  </head>
+  <body>
+    <canvas id="view" aria-label="box world, a small island made of boxes. press m for the map, which lists every page as a plain link."></canvas>
+    <div id="ui"></div>
+    <p id="boot-text">unpacking the island</p>
+    <!-- the readable version: shown without javascript or webgl, and copied by ui.js into the map screen's list -->
+    <main id="plain">
+      <h1>box world</h1>
+      <p>this page is my portfolio as a small game you can walk around in. it needs javascript and webgl2, and one of them is missing here. nothing is lost: everything on the island is also an ordinary page.</p>
+      <p><a class="btn primary" href="/">go to the normal site</a></p>
+      <h2>projects</h2>
+      <ul data-list="projects">
+        <li><a href="/projects/ds-labs">d's labs</a> <span>browser labs, served from a server at home. my main project.</span></li>
+        <li><a href="/projects/india-api">india api</a> <span>free apis for indian data, in one go service.</span></li>
+        <li><a href="/projects/logsutra">logsutra</a> <span>a log pre-processing gateway in rust.</span></li>
+        <li><a href="/projects/open-clearing-engine">open clearing engine</a> <span>clearing and settlement in rust.</span></li>
+        <li><a href="/projects/vmmanager">vmmanager</a> <span>a gtk4 vm manager in c.</span></li>
+        <li><a href="/projects/termcall">termcall</a> <span>video calls in the terminal.</span></li>
+        <li><a href="/projects/dropbin">dropbin</a> <span>a file, a four-digit pin.</span></li>
+        <li><a href="/projects/indie-market-analyst">indie market analyst</a> <span>nse scanner and backtester.</span></li>
+        <li><a href="/projects/alt-data-platform-india">alt data platform</a> <span>point-in-time alternative data for indian equities.</span></li>
+        <li><a href="/projects/rler">rler</a> <span>a reinforcement-learning paper trader in rust.</span></li>
+        <li><a href="/projects/aisoul">aisoul</a> <span>an ai harness for android.</span></li>
+        <li><a href="/projects/cs-archive">cs archive</a> <span>a knowledge hub for cs students.</span></li>
+      </ul>
+      <h2>about me</h2>
+      <ul data-list="about me">
+        <li><a href="/resume">resume</a> <span>the full document, with a pdf to download.</span></li>
+        <li><a href="/about">about</a> <span>the long version.</span></li>
+        <li><a href="/contact">contact</a> <span>email and elsewhere.</span></li>
+        <li><a href="/now">now</a> <span>what i'm on this month.</span></li>
+        <li><a href="/opensource">open source</a> <span>repositories and merged pull requests.</span></li>
+      </ul>
+      <h2>to read</h2>
+      <ul data-list="to read">
+        <li><a href="/homelab">homelab</a> <span>the machine at home, and everything that broke.</span></li>
+        <li><a href="/reflections">reflections</a> <span>notes written while learning in public.</span></li>
+        <li><a href="/explainers">explainers</a> <span>one question a month, from a real project.</span></li>
+        <li><a href="/science">science</a> <span>folding@home and boinc on the home server.</span></li>
+        <li><a href="/stats">stats</a> <span>live charts from the server and the api.</span></li>
+        <li><a href="/uses">uses</a> <span>the hardware and software i actually use.</span></li>
+        <li><a href="/changelog">changelog</a> <span>one line per thing shipped.</span></li>
+        <li><a href="/colophon">colophon</a> <span>how this site is made.</span></li>
+        <li><a href="/galley">galley</a> <span>small browser experiments.</span></li>
+      </ul>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

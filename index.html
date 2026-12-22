@@ -222,7 +222,7 @@
     <link rel="stylesheet" href="css/dark.css?v=11">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
-    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
+    {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
   <body class="editorial home">
@@ -254,6 +254,7 @@
                     <li><a href="resume">resume</a></li>
                     <li><a href="about">about</a></li>
                     <li><a href="contact">contact</a></li>
+                    <li><a href="/world/">box world</a></li>
                 </ul>
             </nav>
         </div>
@@ -367,9 +368,9 @@
               <span class="kick">one line per thing shipped</span>
               <h2 id="shipped-title">recently shipped</h2>
               <ul class="changelog">
+                <li><time datetime="2026-12-23">2026-12-23</time><span class="area">site</span><span class="what"><a href="world/">added box world: the same portfolio as a small open-world game. every project is a building you can walk up to, and there are seven silly games.</a></span></li>
                 <li><time datetime="2026-12-15">2026-12-15</time><span class="area">site</span><span class="what"><a href="contact">the home page now says dharun and dharun a as well as my full name, and contact links my hugging face.</a></span></li>
                 <li><time datetime="2026-12-15">2026-12-15</time><span class="area">site</span><span class="what"><a href="colophon">a third theme, ember, beside light and chalk. the switch at the top moves between all three and remembers your choice.</a></span></li>
-                <li><time datetime="2026-12-15">2026-12-15</time><span class="area">site</span><span class="what"><a href="projects/india-api">things to try instead of read: send india api a real request and watch it travel, try to break a dataset refresh, click through the home server as a map, cut its power, and read the about page as a git log.</a></span></li>
               </ul>
               <p class="push"><a href="changelog">the whole changelog →</a></p>
             </section>

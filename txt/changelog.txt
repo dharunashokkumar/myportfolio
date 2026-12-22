@@ -1,6 +1,10 @@
 changelog · dharun.dev
 ======================
 
+2026-12-23  site        added box world: the same portfolio as a small
+                         open-world game. every project is a building
+                         you can walk up to, and there are seven silly
+                         games. /world/
 2026-12-14  site        redrew the whole site as tiles: every page,
                          with new drawings for the projects and the
                          indexes.
