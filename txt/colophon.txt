@@ -8,12 +8,13 @@ meant to be read.
 type: merriweather, self-hosted. lowercase. one dark theme: one sheet,
 one light ink and one coloured ink. there are seven coloured inks, and
 a refresh picks a new one. the drawings are made to look stamped, like
-an old science book printed with a single ink.
+an old science book printed with a single ink. the film on the home page
+is the same drawings, set moving.
 
 what a page weighs (gzip -9, from the repository)
 
 page               html       css       js     drawing   with font
-home             7.8 kb   11.5 kb   6.2 kb     62.4 kb    183.1 kb
+home             8.1 kb   11.7 kb   6.6 kb     62.4 kb    184.1 kb
 d's labs         5.9 kb    7.1 kb   4.6 kb    107.3 kb    220.3 kb
 an explainer     5.9 kb    7.1 kb   3.9 kb     44.9 kb    157.1 kb
 a reflection     3.3 kb    7.1 kb   3.9 kb     61.0 kb    170.7 kb

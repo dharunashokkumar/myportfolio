@@ -87,6 +87,10 @@
 /img/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# the film. a new cut gets a new filename.
+/media/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
 # 103 Early Hints: Cloudflare turns these Link headers into early hints, so the
 # browser starts on the font and the two shared stylesheets while the HTML is
 # still in flight. Same order and same ?v= as the <link> tags.

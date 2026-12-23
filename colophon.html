@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="css/type.css?v=1">
     <link rel="stylesheet" href="css/ink.css?v=2">
     <link rel="stylesheet" href="css/read.css?v=2">
-    <link rel="stylesheet" href="css/pages.css?v=2">
+    <link rel="stylesheet" href="css/pages.css?v=3">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dharun">
@@ -93,7 +93,7 @@
 <div class="glyphs" aria-hidden="true"><p class="wrap">abcdefghijklmnopqrstuvwxyz</p><p class="wrap">abcdefghijklmnopqrstuvwxyz</p><p class="wrap">0123456789 &amp; ? ! → ↗ ↓ ·</p></div>
 <div class="columns wrap">
 <section class="text"><h2>type and colour</h2><p>everything is set in merriweather, by sorkin type, self-hosted: two cuts, latin and latin-ext, roman and italic. everything is lowercase.</p><p>there is one theme, a dark one: one sheet, one light ink, and one coloured ink. there are seven coloured inks, and a refresh picks a new one. the dots above the page are for choosing your own, like the test strip a printer leaves at the edge of a newspaper.</p><div class="swatches" role="group" aria-label="change the ink"><button type="button" data-set-ink="cobalt" style="--c:var(--cobalt)">cobalt</button><button type="button" data-set-ink="ember" style="--c:var(--ember)">ember</button><button type="button" data-set-ink="moss" style="--c:var(--moss)">moss</button><button type="button" data-set-ink="lagoon" style="--c:var(--lagoon)">lagoon</button><button type="button" data-set-ink="rose" style="--c:var(--rose)">rose</button><button type="button" data-set-ink="violet" style="--c:var(--violet)">violet</button><button type="button" data-set-ink="marigold" style="--c:var(--marigold)">marigold</button></div></section>
-<section class="text"><h2>the drawings</h2><p>they're made to look stamped, like an old science book printed with a single ink: rough shapes with worn edges, a silhouette that flips where it crosses the colour, and a thin textbook diagram beside it. a short python script draws them. each picture is one file with holes where the coloured ink goes, so the page can change the ink without loading anything new.</p></section>
+<section class="text"><h2>the drawings</h2><p>they're made to look stamped, like an old science book printed with a single ink: rough shapes with worn edges, a silhouette that flips where it crosses the colour, and a thin textbook diagram beside it. a short python script draws them. each picture is one file with holes where the coloured ink goes, so the page can change the ink without loading anything new. <a href="/#film">the film on the home page</a> is the same drawings, set moving.</p></section>
 <section class="text"><h2>how it's built</h2><p>hand-written html, css and a little javascript. no framework, no build step, no bundler, no package manager, no dependencies. the repository is the website: what's in the folder is what deploys, through cloudflare pages. view source; it's meant to be read.</p><p>the stylesheets are a few small files linked in order: one for the type, one that every page shares, and one or two for the page itself. never <code>@import</code>ed, because <code>@import</code> hides each file from the browser until its parent has loaded. the server also sends them as early hints, so the browser starts fetching before the html arrives.</p></section>
 <section class="text"><h2>what it refuses to do</h2><ul>
           <li>track you across sites. analytics is <a href="https://umami.is">umami</a>, self-hosted at stats.dharun.dev: no cookies, no personal data, nothing shared with a third party. it counts page views and never sees the query string.</li>
@@ -113,7 +113,7 @@
         <p>measured from the files in the repository, gzipped at level 9. cloudflare may send brotli, which is a little smaller. the font is cached for a year after the first visit.</p>
         <div class="scroll"><table>
           <thead><tr><th scope="col">page</th><th scope="col" class="num">html</th><th scope="col" class="num">css</th><th scope="col" class="num">js</th><th scope="col" class="num">top drawing</th><th scope="col" class="num">with font</th></tr></thead>
-          <tbody><tr><th scope="row">home</th><td class="num">7.8 kb</td><td class="num">11.5 kb</td><td class="num">6.2 kb</td><td class="num">62.4 kb</td><td class="num">183.1 kb</td></tr>
+          <tbody><tr><th scope="row">home</th><td class="num">8.1 kb</td><td class="num">11.7 kb</td><td class="num">6.6 kb</td><td class="num">62.4 kb</td><td class="num">184.1 kb</td></tr>
 <tr><th scope="row">d's labs</th><td class="num">5.9 kb</td><td class="num">7.1 kb</td><td class="num">4.6 kb</td><td class="num">107.3 kb</td><td class="num">220.3 kb</td></tr>
 <tr><th scope="row">an explainer</th><td class="num">5.9 kb</td><td class="num">7.1 kb</td><td class="num">3.9 kb</td><td class="num">44.9 kb</td><td class="num">157.1 kb</td></tr>
 <tr><th scope="row">a reflection</th><td class="num">3.3 kb</td><td class="num">7.1 kb</td><td class="num">3.9 kb</td><td class="num">61.0 kb</td><td class="num">170.7 kb</td></tr>
