@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>resume: backend and infrastructure · dharun ashokkumar</title>
@@ -21,7 +21,7 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#555555">
+    <meta name="theme-color" content="#111214">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
@@ -106,349 +106,43 @@
     }
     </script>
 
-    <!-- Stylesheets are linked individually and in cascade order. They used to be
-         one link to css/main.css, which @import-ed the five partials; @import is
-         invisible to the preload scanner, so each file was only discovered after
-         its parent parsed - five serial round trips of render-blocking CSS to
-         deliver ~10 KB. Link order is cascade order, so this is equivalent.
-         Keep this order. -->
     <link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="css/base.css">
-    <link rel="stylesheet" type="text/css" href="css/layout.css">
-    <link rel="stylesheet" type="text/css" href="css/components.css">
-    <link rel="stylesheet" type="text/css" href="css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="css/modules.css">
-    <link rel="stylesheet" type="text/css" href="css/resume.css">
-    <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/bento.css?v=25">
-    <link rel="stylesheet" href="css/dark.css?v=11">
+    <link rel="stylesheet" href="css/type.css?v=1">
+    <link rel="stylesheet" href="css/ink.css?v=1">
+    <link rel="stylesheet" href="css/read.css?v=1">
+    <link rel="stylesheet" href="css/pages.css?v=1">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="resume-page">
-      <div id="header">
-        <p class="site-name">
-          <a href="https://dharun.dev">Dharun Ashokkumar</a>
-        </p>
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="projects">projects</a></li>
-            <li><a href="reflections">reflections</a></li>
-            <li><a href="resume" id="active_page">resume</a></li>
-            <li><a href="about">about</a></li>
-            <li><a href="contact">contact</a></li>
-            <li><a href="/world/">box world</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div id="content">
-        <div class="cv">
-
-          <header class="b-hero has-art">
-          <div class="tile b-title">
-            <h1>resume</h1>
-            <p class="cv-intro">this is the longer, browsable version. i'm a student and <span class="highlight">open-source contributor</span>, currently doing my btech in computer science at <span class="lpu-inline-badge"><img src="img/lpulogo.webp" alt="" class="lpu-inline-logo" aria-hidden="true" width="64" height="64" /><a href="https://www.lpu.in/" target="_blank" class="lpu-inline-link">lovely professional university</a></span>, punjab. i build backend services and run the infrastructure under them: a public api, a lab platform, and the proxmox server at home they both run on. most of what i know came from building those and breaking a few of them first. the one-page pdf is at the bottom; the expanded story is in the sections below.</p>
-          </div>
-          <div class="tile b-art t-blue">
-            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/resume-clipboard.svg" alt="a marker sketch of a clipboard with a resume" width="480" height="360" decoding="async">
-          </div>
-        </header>
-
-        <details class="cv-section">
-            <summary class="cv-summary">
-              <h2 class="cv-label">capabilities</h2>
-            </summary>
-            <div class="cv-body">
-              <div class="cv-row">
-                <h3>languages</h3>
-                <div class="tag-row">
-                  <span class="tag">rust</span><span class="tag">go</span><span class="tag">python</span><span class="tag">c / c++</span><span class="tag">sql</span><span class="tag">bash</span>
-                </div>
-              </div>
-
-              <div class="cv-row">
-                <h3>backend</h3>
-                <div class="tag-row">
-                  <span class="tag">fastapi</span><span class="tag">postgresql</span><span class="tag">mongodb</span><span class="tag">redis</span><span class="tag">rest apis</span><span class="tag">mcp servers</span>
-                </div>
-              </div>
-
-              <div class="cv-row">
-                <h3>infra</h3>
-                <div class="tag-row">
-                  <span class="tag">linux</span><span class="tag">proxmox</span><span class="tag">docker &amp; lxc</span><span class="tag">terraform</span><span class="tag">cloudflare tunnels, pages &amp; workers</span><span class="tag">traefik &amp; caddy</span><span class="tag">aws</span><span class="tag">azure</span>
-                </div>
-              </div>
-
-              <div class="cv-row">
-                <h3>ops</h3>
-                <div class="tag-row">
-                  <span class="tag">monitoring</span><span class="tag">backups</span><span class="tag">ci with auto-rollback</span><span class="tag">self-hosted public api</span>
-                </div>
-              </div>
-
-              <div class="cv-row">
-                <h3>also</h3>
-                <p>licensed amateur radio operator, callsign vu36da (asoc restricted). <a href="reflections/ham-radio-licence-india">how i got it</a>.</p>
-              </div>
-            </div>
-          </details>
-        <details class="cv-section">
-            <summary class="cv-summary">
-              <h2 class="cv-label">experience</h2>
-            </summary>
-            <div class="cv-body">
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>development intern</h3>
-                  <span class="cv-meta">oct 2024 — jan 2025</span>
-                </div>
-                <p class="cv-org">pantech prolabs india pvt ltd · remote</p>
-                <ul>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume" aria-current="page">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><header class="cv-top"><div class="say"><h1>resume</h1><p>this is the longer, browsable version. i'm a student and <span class="highlight">open-source contributor</span>, currently doing my btech in computer science at <span class="lpu-inline-badge"><img src="img/lpulogo.webp" alt="" class="lpu-inline-logo" aria-hidden="true" width="64" height="64" /><a href="https://www.lpu.in/" target="_blank" class="lpu-inline-link">lovely professional university</a></span>, punjab. i build backend services and run the infrastructure under them: a public api, a lab platform, and the proxmox server at home they both run on. most of what i know came from building those and breaking a few of them first. the one-page pdf is at the bottom; the expanded story is in the sections below.</p><div class="btns"><a class="pill" href="files/dharun-ashokkumar-resume.pdf" download>download the one-page pdf ↓</a><a class="pill line" href="files/dharun-ashokkumar-resume.pdf" target="_blank" rel="noopener">open in new tab ↗</a></div></div><img class="ink" src="img/ink/split.webp" alt="a figure with a cardboard box for a head and a wren on top, beside two meshing gears" width="1400" height="1250" fetchpriority="high" decoding="async"></header>
+<div class="cv wrap"><section><h2>capabilities</h2><div class="skills"><div><h3>languages</h3><p class="run"><span>rust</span><span>go</span><span>python</span><span>c / c++</span><span>sql</span><span>bash</span></p></div><div><h3>backend</h3><p class="run"><span>fastapi</span><span>postgresql</span><span>mongodb</span><span>redis</span><span>rest apis</span><span>mcp servers</span></p></div><div><h3>infra</h3><p class="run"><span>linux</span><span>proxmox</span><span>docker &amp; lxc</span><span>terraform</span><span>cloudflare tunnels, pages &amp; workers</span><span>traefik &amp; caddy</span><span>aws</span><span>azure</span></p></div><div><h3>ops</h3><p class="run"><span>monitoring</span><span>backups</span><span>ci with auto-rollback</span><span>self-hosted public api</span></p></div><div><h3>also</h3><p>licensed amateur radio operator, callsign vu36da (asoc restricted). <a href="/reflections/ham-radio-licence-india">how i got it</a>.</p></div></div></section>
+<section><h2>experience</h2><div class="jobs"><div><p class="when">oct 2024 — jan 2025</p><h3>development intern</h3><p class="org">pantech prolabs india pvt ltd · remote</p><ul>
                   <li>contributed to a production codebase, with code reviews and quality assurance</li>
                   <li>picked up professional development practices and team workflows</li>
                   <li>worked inside agile methodology and sprint planning</li>
-                </ul>
-              </div>
-
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>freelance developer</h3>
-                  <span class="cv-meta">2021 — 2024</span>
-                </div>
-                <p class="cv-org">various clients · remote</p>
-                <ul>
+                </ul></div><div><p class="when">2021 — 2024</p><h3>freelance developer</h3><p class="org">various clients · remote</p><ul>
                   <li>built and deployed websites and apps for local businesses</li>
                   <li>handled deployment, hosting, domains, and client communication</li>
-                </ul>
-              </div>
-            </div>
-          </details>
-        <details class="cv-section">
-            <summary class="cv-summary">
-              <h2 class="cv-label">selected works</h2>
-            </summary>
-            <div class="cv-body">
-              <div class="cv-row">
-                <h3>india api</h3>
-                <div class="tag-row">
-                  <span class="tag">go</span><span class="tag">sqlite</span><span class="tag">mcp</span><span class="tag">self-hosting</span>
-                </div>
-                <p>81 free apis for indian data behind one json shape, live at <a href="https://api.dharun.dev">api.dharun.dev</a>. one go service that refreshes its own datasets, deploys itself from github releases and rolls back on a failed health check. <a href="projects/india-api">the write-up</a>.</p>
-              </div>
-
-              <div class="cv-row">
-                <h3>d's labs</h3>
-                <div class="tag-row">
-                  <span class="tag">self-hosted</span><span class="tag">docker</span><span class="tag">live</span>
-                </div>
-                <p>one-click linux, security and devops labs in the browser, each user isolated from the rest, served from my home server. live at <a href="https://labs.dharun.dev">labs.dharun.dev</a>.</p>
-              </div>
-
-              <div class="cv-row">
-                <h3>the home server</h3>
-                <div class="tag-row">
-                  <span class="tag">proxmox ve</span><span class="tag">cloudflare tunnel</span><span class="tag">tailscale</span><span class="tag">prometheus &amp; grafana</span>
-                </div>
-                <p>an i9-14900k i built and run from two thousand kilometres away, with about thirty containers and vms on it, including both services above. public apps leave through a cloudflare tunnel, admin goes over tailscale, and prometheus, grafana, loki and uptime kuma watch it. nightly backups, and no ups, so it's built to come back from a power cut on its own. <a href="homelab">the incident list</a>.</p>
-              </div>
-
-              <div class="cv-row">
-                <h3>logsutra</h3>
-                <div class="tag-row">
-                  <span class="tag">rust</span><span class="tag">loki</span><span class="tag">postgres</span><span class="tag">team of three</span>
-                </div>
-                <p>a log pre-processing gateway between the shippers and loki: it parses apache, openssh and hadoop logs, mines templates with drain and keeps them in postgres. a hackathon project where i wrote the core and the infrastructure. <a href="projects/logsutra">the write-up</a>.</p>
-              </div>
-
-              <div class="cv-row">
-                <h3>open clearing engine</h3>
-                <div class="tag-row">
-                  <span class="tag">rust</span><span class="tag">event sourcing</span><span class="tag">fintech</span>
-                </div>
-                <p>novation, multilateral netting and span portfolio risk in rust, event-sourced and deterministic, with a rest and websocket api. <a href="projects/open-clearing-engine">the write-up</a>.</p>
-              </div>
-
-              <div class="cv-row">
-                <h3>vmmanager</h3>
-                <div class="tag-row">
-                  <span class="tag">c</span><span class="tag">gtk4</span><span class="tag">libvirt</span>
-                </div>
-                <p>a native desktop app for qemu/kvm virtual machines and incus/lxd containers, written in c against libvirt and the incus api. <a href="projects/vmmanager">the write-up</a>.</p>
-              </div>
-
-              <div class="cv-row">
-                <h3>open source: ibm ai-atlas-nexus</h3>
-                <div class="tag-row">
-                  <span class="tag">python</span><span class="tag">performance</span><span class="tag">merged</span>
-                </div>
-                <p>a merged pull request (<a href="https://github.com/IBM/ai-atlas-nexus/pull/233">#233</a>, july 2026) that defers the heavy imports, so importing the package no longer pulls in txtai, torch or the inference stack, with a test that fails if they creep back.</p>
-              </div>
-
-              <p class="cv-intro" style="margin: 1.7rem 0 0;">more, with write-ups, lives on the <span class="highlight"><a href="projects">projects</a></span> page.</p>
-            </div>
-          </details>
-        <details class="cv-section">
-            <summary class="cv-summary">
-              <h2 class="cv-label">education &amp; honors</h2>
-            </summary>
-            <div class="cv-body">
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>btech computer science engineering</h3>
-                  <span class="cv-meta">2025 — 2029</span>
-                </div>
-                <p class="cv-org">lovely professional university, punjab</p>
-              </div>
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>intermediate (class xii) · pcm</h3>
-                  <span class="cv-meta">2023 — 2024</span>
-                </div>
-                <p class="cv-org">sri abhida junior college, hyderabad · 90%</p>
-              </div>
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>meta front-end development</h3>
-                  <span class="cv-meta">in progress</span>
-                </div>
-                <p class="cv-org">meta (coursera) · certificate</p>
-              </div>
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>google cybersecurity</h3>
-                  <span class="cv-meta">in progress</span>
-                </div>
-                <p class="cv-org">google (coursera) · certificate</p>
-              </div>
-            </div>
-          </details>
-        <details class="cv-section">
-            <summary class="cv-summary">
-              <h2 class="cv-label">journey</h2>
-            </summary>
-            <div class="cv-body">
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>started with code &amp; circuits</h3>
-                  <span class="cv-meta">2020</span>
-                </div>
-                <p>python basics and the first arduino projects. discovered the small thrill of making an led blink on purpose.</p>
-              </div>
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>web fundamentals &amp; freelancing</h3>
-                  <span class="cv-meta">2021</span>
-                </div>
-                <p>shipped my first live website. started taking freelance work for local businesses.</p>
-              </div>
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>self-hosting &amp; iot</h3>
-                  <span class="cv-meta">2022</span>
-                </div>
-                <p>got my first raspberry pi, fell into self-hosting, and started building iot systems.</p>
-              </div>
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>cloud &amp; security</h3>
-                  <span class="cv-meta">2023</span>
-                </div>
-                <p>went deep on cloud platforms and started taking cybersecurity seriously.</p>
-              </div>
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>ai &amp; industry</h3>
-                  <span class="cv-meta">2024</span>
-                </div>
-                <p>folded ai into projects, built distributed systems, and joined the pantech internship.</p>
-              </div>
-              <div class="cv-row">
-                <div class="cv-row-head">
-                  <h3>production systems &amp; open source</h3>
-                  <span class="cv-meta">2025</span>
-                </div>
-                <p>focusing on production systems, learning ml and dsa the structured way, and contributing to open source.</p>
-              </div>
-            </div>
-          </details>
-        <details class="cv-section">
-            <summary class="cv-summary">
-              <h2 class="cv-label">vision</h2>
-            </summary>
-            <div class="cv-body">
-              <p class="cv-vision">build technology that actually helps people — tools and infrastructure that let others build their own ideas. keep learning, keep building, and keep helping people along the way.</p>
-            </div>
-          </details>
-        <details class="cv-section">
-            <summary class="cv-summary">
-              <h2 class="cv-label">document &amp; download</h2>
-            </summary>
-            <div class="cv-body">
-              <div class="cv-doc-actions">
-                <a class="btn-ghost" href="files/dharun-ashokkumar-resume.pdf" download>download pdf &darr;</a>
-                <a class="btn-ghost" href="files/dharun-ashokkumar-resume.pdf" target="_blank" rel="noopener">open in new tab ↗</a>
-              </div>
-              <div class="cv-doc-frame">
-                <div class="cv-doc-bar">
-                  <span>dharun-ashokkumar-resume.pdf</span>
-                  <span>pdf &middot; a4</span>
-                </div>
-                <object class="cv-doc" data="files/dharun-ashokkumar-resume.pdf#view=FitH&toolbar=0" type="application/pdf">
+                </ul></div></div></section>
+<section class="wide"><h2>journey</h2><div class="years"><div><b>2020</b><h3>started with code &amp; circuits</h3><p>python basics and the first arduino projects. discovered the small thrill of making an led blink on purpose.</p></div><div><b>2021</b><h3>web fundamentals &amp; freelancing</h3><p>shipped my first live website. started taking freelance work for local businesses.</p></div><div><b>2022</b><h3>self-hosting &amp; iot</h3><p>got my first raspberry pi, fell into self-hosting, and started building iot systems.</p></div><div><b>2023</b><h3>cloud &amp; security</h3><p>went deep on cloud platforms and started taking cybersecurity seriously.</p></div><div><b>2024</b><h3>ai &amp; industry</h3><p>folded ai into projects, built distributed systems, and joined the pantech internship.</p></div><div><b>2025</b><h3>production systems &amp; open source</h3><p>focusing on production systems, learning ml and dsa the structured way, and contributing to open source.</p></div></div></section>
+<section><h2>selected works</h2><div><div class="works"><div><h3>india api</h3><p class="tags"><span>go</span><span>sqlite</span><span>mcp</span><span>self-hosting</span></p><p>81 free apis for indian data behind one json shape, live at <a href="https://api.dharun.dev">api.dharun.dev</a>. one go service that refreshes its own datasets, deploys itself from github releases and rolls back on a failed health check. <a href="/projects/india-api">the write-up</a>.</p></div><div><h3>d's labs</h3><p class="tags"><span>self-hosted</span><span>docker</span><span>live</span></p><p>one-click linux, security and devops labs in the browser, each user isolated from the rest, served from my home server. live at <a href="https://labs.dharun.dev">labs.dharun.dev</a>.</p></div><div><h3>the home server</h3><p class="tags"><span>proxmox ve</span><span>cloudflare tunnel</span><span>tailscale</span><span>prometheus &amp; grafana</span></p><p>an i9-14900k i built and run from two thousand kilometres away, with about thirty containers and vms on it, including both services above. public apps leave through a cloudflare tunnel, admin goes over tailscale, and prometheus, grafana, loki and uptime kuma watch it. nightly backups, and no ups, so it's built to come back from a power cut on its own. <a href="/homelab">the incident list</a>.</p></div><div><h3>logsutra</h3><p class="tags"><span>rust</span><span>loki</span><span>postgres</span><span>team of three</span></p><p>a log pre-processing gateway between the shippers and loki: it parses apache, openssh and hadoop logs, mines templates with drain and keeps them in postgres. a hackathon project where i wrote the core and the infrastructure. <a href="/projects/logsutra">the write-up</a>.</p></div><div><h3>open clearing engine</h3><p class="tags"><span>rust</span><span>event sourcing</span><span>fintech</span></p><p>novation, multilateral netting and span portfolio risk in rust, event-sourced and deterministic, with a rest and websocket api. <a href="/projects/open-clearing-engine">the write-up</a>.</p></div><div><h3>vmmanager</h3><p class="tags"><span>c</span><span>gtk4</span><span>libvirt</span></p><p>a native desktop app for qemu/kvm virtual machines and incus/lxd containers, written in c against libvirt and the incus api. <a href="/projects/vmmanager">the write-up</a>.</p></div><div><h3>open source: ibm ai-atlas-nexus</h3><p class="tags"><span>python</span><span>performance</span><span>merged</span></p><p>a merged pull request (<a href="https://github.com/IBM/ai-atlas-nexus/pull/233">#233</a>, july 2026) that defers the heavy imports, so importing the package no longer pulls in txtai, torch or the inference stack, with a test that fails if they creep back.</p></div></div><p>more, with write-ups, lives on the <span class="highlight"><a href="/projects">projects</a></span> page.</p></div></section>
+<section><h2>education &amp; honors</h2><div class="jobs"><div><p class="when">2025 — 2029</p><h3>btech computer science engineering</h3><p class="org">lovely professional university, punjab</p></div><div><p class="when">2023 — 2024</p><h3>intermediate (class xii) · pcm</h3><p class="org">sri abhida junior college, hyderabad · 90%</p></div><div><p class="when">in progress</p><h3>meta front-end development</h3><p class="org">meta (coursera) · certificate</p></div><div><p class="when">in progress</p><h3>google cybersecurity</h3><p class="org">google (coursera) · certificate</p></div></div></section>
+<section class="wide"><h2>vision</h2><p class="vision">build technology that actually helps people — tools and infrastructure that let others build their own ideas. keep learning, keep building, and keep helping people along the way.</p></section>
+<section><h2>document &amp; download</h2><details><summary>read the pdf here</summary><div class="paper-bar"><span>dharun-ashokkumar-resume.pdf</span><span>pdf · a4</span></div><object class="cv-doc" data="files/dharun-ashokkumar-resume.pdf#view=FitH&toolbar=0" type="application/pdf">
                   <div class="cv-doc-fallback">
                     preview unavailable in this browser.
                     <small><a href="files/dharun-ashokkumar-resume.pdf" download>download the pdf</a> to view it.</small>
                   </div>
-                </object>
-              </div>
-            </div>
-          </details>
-        <div class="cv-cta">
-            <p>want to build something together? <a class="highlight" href="mailto:me@dharun.dev?subject=hello.">say hello</a>.</p>
-            <div class="social-links">
-              <a href="https://github.com/dharunashokkumar" title="Dharun Ashokkumar on GitHub" target="_blank" rel="me noopener">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-              <a href="https://www.linkedin.com/in/dharunashokkumar/" title="Dharun Ashokkumar on LinkedIn" target="_blank" rel="me noopener">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.25-.129.599-.129.949v5.438h-3.554s.048-8.814 0-9.737h3.554v1.377c.43-.664 1.202-1.609 2.923-1.609 2.135 0 3.735 1.394 3.735 4.392v5.577zM5.337 8.855c-1.144 0-1.915-.762-1.915-1.715 0-.953.771-1.715 1.921-1.715 1.147 0 1.918.762 1.918 1.715 0 .953-.771 1.715-1.924 1.715zm1.581 11.597H3.754V9.671h3.164v10.781zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
-                </svg>
-              </a>
-              <a href="mailto:me@dharun.dev?subject=hello." title="Email Dharun Ashokkumar">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                </svg>
-              </a>
-              <a href="https://instagram.com/dharun_._ashok" title="Dharun Ashokkumar on Instagram" target="_blank" rel="me noopener">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.322a1.44 1.44 0 112.881 0 1.44 1.44 0 01-2.881 0z"/>
-                </svg>
-              </a>
-            </div>
-            <div class="cv-links">
-              <a href="files/dharun-ashokkumar-resume.pdf" download>download the one-page pdf &darr;</a>
-            </div>
-          </div>
-
-
-        </div>
-      </div>
-
-      <div id="footer">
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p></div>
-    </div>
-
-    <script src="js/shell.js" defer></script>
-
-    <script src="js/theme.js?v=2" defer></script>
-  </body>
+                </object></details></section>
+<section><h2>say hello</h2><div><p>want to build something together? <a class="highlight" href="mailto:me@dharun.dev?subject=hello.">say hello</a>.</p><br><p class="social"><a class="link" href="https://github.com/dharunashokkumar" target="_blank" rel="me noopener">github ↗</a><a class="link" href="https://www.linkedin.com/in/dharunashokkumar/" target="_blank" rel="me noopener">linkedin ↗</a><a class="link" href="mailto:me@dharun.dev?subject=hello.">email</a><a class="link" href="https://instagram.com/dharun_._ashok" target="_blank" rel="me noopener">instagram ↗</a></p></div></section></div></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="js/shell.js" defer></script>
+<script src="js/ink.js" defer></script>
+</body>
 </html>

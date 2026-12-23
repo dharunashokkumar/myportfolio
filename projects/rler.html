@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>rler: a reinforcement-learning paper trader in rust · dharun ashokkumar</title>
@@ -14,23 +14,14 @@
     <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar — changelog" href="https://dharun.dev/changelog.xml">
     <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#555555">
+    <meta name="theme-color" content="#111214">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <!-- Stylesheets are linked individually and in cascade order. They used to be
-         one link to css/main.css, which @import-ed the five partials; @import is
-         invisible to the preload scanner, so each file was only discovered after
-         its parent parsed - five serial round trips of render-blocking CSS to
-         deliver ~10 KB. Link order is cascade order, so this is equivalent.
-         Keep this order. -->
     <link rel="preload" href="../fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="../css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="../css/base.css">
-    <link rel="stylesheet" type="text/css" href="../css/layout.css">
-    <link rel="stylesheet" type="text/css" href="../css/components.css">
-    <link rel="stylesheet" type="text/css" href="../css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="../css/modules.css">
+    <link rel="stylesheet" href="../css/type.css?v=1">
+    <link rel="stylesheet" href="../css/ink.css?v=1">
+    <link rel="stylesheet" href="../css/read.css?v=1">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Dharun">
@@ -76,116 +67,40 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="../css/editorial.css">
-    <link rel="stylesheet" href="../css/bento.css?v=25">
-    <link rel="stylesheet" href="../css/dark.css?v=11">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="post">
-      <div id="header">
-        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-            <li><a href="/world/">box world</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div id="content">
-        <header class="b-hero has-art">
-          <div class="tile b-title">
-            <div class="project-hero">
-          <span class="kicker">rust · reinforcement learning</span>
-          <h1>rler</h1>
-          <p class="tagline">a rust reinforcement-learning paper-trading workbench for nse equities on 15-minute candles.</p>
-        </div>
-            <div class="project-actions">
-          <a class="btn-ghost" href="https://github.com/dharunashokkumar/rler" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            view source on github
-          </a>
-        </div>
-            <div class="tag-row">
-          <span class="tag">rust</span>
-          <span class="tag">reinforcement learning</span>
-          <span class="tag">q-learning</span>
-          <span class="tag">nse</span>
-          <span class="tag">paper trading</span>
-          <span class="tag">walk-forward</span>
-          <span class="tag">yew</span>
-          <span class="tag">mit</span>
-        </div>
-          </div>
-          <div class="tile b-art t-green">
-            <img class="sketch" src="../img/sketch/rler-candles.svg" alt="a marker sketch of candlesticks on a board with a gear beside them" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
-          </div>
-        </header>
-
-        <div class="tile b-read">
-<h2>what it is</h2>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects" aria-current="true">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><article class="case">
+<header class="poster"><div class="pin"><img class="ink" src="../img/ink/maze.webp" alt="a mouse that has found its way out of a maze, above a row of candlesticks" width="1500" height="1000" fetchpriority="high" decoding="async"><div class="say"><p class="crumb"><a href="/projects">← projects</a><span>09 / 12</span></p><p class="kicker">rust · reinforcement learning</p><h1>rler</h1><p class="tagline">a rust reinforcement-learning paper-trading workbench for nse equities on 15-minute candles.</p><div class="btns"><a class="pill" href="https://github.com/dharunashokkumar/rler" target="_blank" rel="noopener">view source on github</a></div><p class="tags"><span>rust</span><span>reinforcement learning</span><span>q-learning</span><span>nse</span><span>paper trading</span><span>walk-forward</span><span>yew</span><span>mit</span></p></div></div></header>
+<div class="text"><h2 id="what-it-is">what it is</h2>
         <p>rler is a workbench for teaching an agent to trade on 15-minute candles — and, more honestly, for teaching me how reinforcement learning behaves on noisy financial data. it's <strong>paper-only</strong>. it does not place broker orders and it does not give investment advice.</p>
         <p>the current rust implementation does tabular q-learning, csv and yahoo candle loading, backtests, paper replay, walk-forward validation with monte-carlo robustness, sqlite run history, and a rust/yew dashboard. it ships with sample data so it works fully offline. dqn is intentionally deferred — getting the tabular case honest comes first.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>what each command does</h2>
-        <div class="feat-list">
-          <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>train</strong> — fit one tabular q-learning model</span></div>
-          <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>backtest</strong> — train on earlier rows, evaluate on later rows</span></div>
-          <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>paper</strong> — replay paper trading with a saved model</span></div>
-          <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>validate</strong> — rolling walk-forward validation, the test that actually matters</span></div>
-        </div>
+        
+<h2 id="what-each-command-does">what each command does</h2>
+        <ul class="feats">
+<li><strong>train</strong> — fit one tabular q-learning model</li>
+<li><strong>backtest</strong> — train on earlier rows, evaluate on later rows</li>
+<li><strong>paper</strong> — replay paper trading with a saved model</li>
+<li><strong>validate</strong> — rolling walk-forward validation, the test that actually matters</li>
+</ul>
 
-        <div class="spec-grid">
-          <div class="spec"><span class="spec-value">rust</span><span class="spec-label">language</span></div>
-          <div class="spec"><span class="spec-value">15m</span><span class="spec-label">candle resolution</span></div>
-          <div class="spec"><span class="spec-value">offline</span><span class="spec-label">runs with sample data</span></div>
-          <div class="spec"><span class="spec-value">mit</span><span class="spec-label">license</span></div>
-        </div>
+        <div class="facts"><div><b>rust</b><span>language</span></div><div><b>15m</b><span>candle resolution</span></div><div><b>offline</b><span>runs with sample data</span></div><div><b>mit</b><span>license</span></div></div>
 
         <div class="callout">project boundaries, stated up front: paper-trading only, no real broker execution, no profit guarantee, deep-rl is a future phase. honesty about scope is part of the design.</div>
-        </div>
+        
 
-        <nav class="related" aria-label="related">
-          <h2>read next</h2>
-          <ul>
-            <li><a href="/reflections/rust-slower">rust keeps making me slower, and that's the point</a></li>
-            <li><a href="/reflections/backtest-costs">a backtest that ignores costs is fiction</a></li>
-            <li><a href="/projects/indie-market-analyst">indie market analyst</a></li>
-          </ul>
-        </nav>
-        <div class="tile b-credit">
-          <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a></p>
-        </div>
-
-      </div>
-
-      <div id="footer">
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-          </ul>
-        </nav>
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-      </div>
-    </div>
-    <script src="../js/shell.js" defer></script>
-    <script src="../js/theme.js?v=2" defer></script>
-  </body>
+        
+        <p class="built">built by <a href="https://dharun.dev">dharun ashokkumar</a></p></div></article><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="../img/ink/tortoise-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/reflections/rust-slower">rust keeps making me slower, and that's the point</a></li><li><img class="ink" src="../img/ink/apples-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/reflections/backtest-costs">a backtest that ignores costs is fiction</a></li><li><img class="ink" src="../img/ink/owl-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/indie-market-analyst">indie market analyst</a></li></ul></nav></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="../js/shell.js" defer></script>
+<script src="../js/ink.js" defer></script>
+</body>
 </html>

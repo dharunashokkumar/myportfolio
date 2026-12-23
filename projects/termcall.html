@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>termcall: video calls in the terminal, in go · dharun ashokkumar</title>
@@ -15,23 +15,14 @@
     <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar — changelog" href="https://dharun.dev/changelog.xml">
     <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#555555">
+    <meta name="theme-color" content="#111214">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <!-- Stylesheets are linked individually and in cascade order. They used to be
-         one link to css/main.css, which @import-ed the five partials; @import is
-         invisible to the preload scanner, so each file was only discovered after
-         its parent parsed - five serial round trips of render-blocking CSS to
-         deliver ~10 KB. Link order is cascade order, so this is equivalent.
-         Keep this order. -->
     <link rel="preload" href="../fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="../css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="../css/base.css">
-    <link rel="stylesheet" type="text/css" href="../css/layout.css">
-    <link rel="stylesheet" type="text/css" href="../css/components.css">
-    <link rel="stylesheet" type="text/css" href="../css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="../css/modules.css">
+    <link rel="stylesheet" href="../css/type.css?v=1">
+    <link rel="stylesheet" href="../css/ink.css?v=1">
+    <link rel="stylesheet" href="../css/read.css?v=1">
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
@@ -146,66 +137,18 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="../css/editorial.css">
-    <link rel="stylesheet" href="../css/bento.css?v=25">
-    <link rel="stylesheet" href="../css/dark.css?v=11">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="post">
-      <div id="header">
-        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-            <li><a href="/world/">box world</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div id="content">
-        <header class="b-hero has-art">
-          <div class="tile b-title">
-            <div class="project-hero">
-          <span class="kicker">go · webrtc · cloudflare durable objects</span>
-          <h1>termcall</h1>
-          <p class="tagline">chat rooms and video calls that live in your terminal. the video is characters.</p>
-        </div>
-            <div class="project-actions">
-          <a class="btn-ghost" href="https://github.com/dharunashokkumar/termcall" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            view source on github
-          </a>
-          <a class="btn-ghost" href="https://call.dharun.dev" target="_blank" rel="noopener">call.dharun.dev ↗</a>
-          <a class="btn-ghost" href="https://github.com/dharunashokkumar/termcall/releases" target="_blank" rel="noopener">download a binary ↗</a>
-        </div>
-            <div class="tag-row">
-          <span class="tag">go</span>
-          <span class="tag">webrtc</span>
-          <span class="tag">cloudflare workers</span>
-          <span class="tag">durable objects</span>
-          <span class="tag">tui</span>
-          <span class="tag">ascii video</span>
-          <span class="tag">ffmpeg</span>
-          <span class="tag">mit</span>
-        </div>
-          </div>
-          <div class="tile b-art t-blue">
-            <img class="sketch" src="../img/sketch/termcall-phone.svg" alt="a marker sketch of a desk phone with a terminal screen" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
-          </div>
-        </header>
-
-        <div class="tile b-read">
-<h2>what it is</h2>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects" aria-current="true">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><article class="case">
+<header class="poster"><div class="pin"><img class="ink" src="../img/ink/cans.webp" alt="two tin-can telephones on one string, two wrens sitting on it, and a face made of dots" width="1500" height="1000" fetchpriority="high" decoding="async"><div class="say"><p class="crumb"><a href="/projects">← projects</a><span>07 / 12</span></p><p class="kicker">go · webrtc · cloudflare durable objects</p><h1>termcall</h1><p class="tagline">chat rooms and video calls that live in your terminal. the video is characters.</p><div class="btns"><a class="pill" href="https://github.com/dharunashokkumar/termcall" target="_blank" rel="noopener">view source on github</a><a class="pill line" href="https://call.dharun.dev" target="_blank" rel="noopener">call.dharun.dev ↗</a><a class="pill line" href="https://github.com/dharunashokkumar/termcall/releases" target="_blank" rel="noopener">download a binary ↗</a></div><p class="tags"><span>go</span><span>webrtc</span><span>cloudflare workers</span><span>durable objects</span><span>tui</span><span>ascii video</span><span>ffmpeg</span><span>mit</span></p></div></div></header>
+<div class="text"><h2 id="what-it-is">what it is</h2>
         <p>a terminal is a grid of characters, and a webcam frame is a grid of pixels. termcall is what happens when you take that correspondence seriously: a video call where every participant is drawn into your terminal, in colour, at whatever size your window happens to be.</p>
         <p>one binary. nothing to install alongside it — ffmpeg rides along inside.</p>
 
@@ -220,162 +163,157 @@
   3  camera check    see yourself, try the render modes</pre>
         </div>
 
-        <div class="spec-grid">
-          <div class="spec"><span class="spec-value">~1.5 kb</span><span class="spec-label">a video frame</span></div>
-          <div class="spec"><span class="spec-value">4</span><span class="spec-label">people on a video call</span></div>
-          <div class="spec"><span class="spec-value">3</span><span class="spec-label">render modes</span></div>
-          <div class="spec"><span class="spec-value">mit</span><span class="spec-label">license</span></div>
-        </div>
-        </div>
+        <div class="facts"><div><b>~1.5 kb</b><span>a video frame</span></div><div><b>4</b><span>people on a video call</span></div><div><b>3</b><span>render modes</span></div><div><b>mit</b><span>license</span></div></div>
+        
 
-        <div class="tile b-read">
-<h2>how it works</h2>
+        
+<h2 id="how-it-works">how it works</h2>
         <p>one cloudflare worker, one durable object per room, and a go client. no database, no build step, no framework. the whole design is one split: <strong>chat goes through the durable object; video does not.</strong></p>
 
         <figure class="arch">
           <svg viewBox="0 0 600 320" role="img" aria-labelledby="arch1-title arch1-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="arch1-title">termcall architecture: chat relayed, video peer-to-peer</title>
             <desc id="arch1-desc">chat messages travel from each terminal to a durable object and are fanned back out to the room. video only uses the worker for the webrtc handshake; after that, frames travel directly between terminals.</desc>
-            <g font-family="Merriweather, Georgia, serif" font-size="11" fill="#555">
-              <text x="20" y="24" font-size="9.5" letter-spacing="1.6" fill="#999">CHAT — RELAYED</text>
-              <rect x="20" y="40" width="104" height="32" fill="#f8f9fa" stroke="#ccc"/>
+            <g font-family="Merriweather, Georgia, serif" font-size="11" fill="var(--fg)">
+              <text x="20" y="24" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">CHAT — RELAYED</text>
+              <rect x="20" y="40" width="104" height="32" fill="#26282c" stroke="#66686d"/>
               <text x="34" y="60">you</text>
-              <rect x="20" y="92" width="104" height="32" fill="#f8f9fa" stroke="#ccc"/>
+              <rect x="20" y="92" width="104" height="32" fill="#26282c" stroke="#66686d"/>
               <text x="34" y="112">them</text>
-              <path d="M124 56 H190 V78" stroke="#999" fill="none"/>
-              <path d="M124 108 H190 V86" stroke="#999" fill="none"/>
-              <path d="M186 74 l4 6 4 -6z" fill="#999"/>
+              <path d="M124 56 H190 V78" stroke="#8d8e90" fill="none"/>
+              <path d="M124 108 H190 V86" stroke="#8d8e90" fill="none"/>
+              <path d="M186 74 l4 6 4 -6z" fill="#a9a9a7"/>
 
-              <rect x="196" y="66" width="150" height="32" fill="none" stroke="#555"/>
-              <text x="210" y="86" font-weight="bold" fill="#333">durable object</text>
-              <path d="M346 82 H408" stroke="#999" fill="none"/><path d="M402 78 l6 4 -6 4z" fill="#999"/>
-              <rect x="408" y="66" width="120" height="32" fill="#f8f9fa" stroke="#ccc"/>
+              <rect x="196" y="66" width="150" height="32" fill="none" stroke="var(--accent)"/>
+              <text x="210" y="86" font-weight="bold" fill="var(--fg)">durable object</text>
+              <path d="M346 82 H408" stroke="#8d8e90" fill="none"/><path d="M402 78 l6 4 -6 4z" fill="#a9a9a7"/>
+              <rect x="408" y="66" width="120" height="32" fill="#26282c" stroke="#66686d"/>
               <text x="422" y="86">everyone, fanned out</text>
-              <text x="20" y="146" font-size="10" fill="#888">text is small and rare, so relaying it costs almost nothing</text>
+              <text x="20" y="146" font-size="10" fill="#bdbdba">text is small and rare, so relaying it costs almost nothing</text>
 
-              <line x1="20" y1="164" x2="580" y2="164" stroke="#e0e0e0"/>
+              <line x1="20" y1="164" x2="580" y2="164" stroke="#303236"/>
 
-              <text x="20" y="192" font-size="9.5" letter-spacing="1.6" fill="#999">VIDEO — PEER TO PEER</text>
-              <rect x="20" y="208" width="104" height="32" fill="#f8f9fa" stroke="#555"/>
+              <text x="20" y="192" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">VIDEO — PEER TO PEER</text>
+              <rect x="20" y="208" width="104" height="32" fill="#26282c" stroke="var(--accent)"/>
               <text x="34" y="228">your terminal</text>
-              <rect x="420" y="208" width="108" height="32" fill="#f8f9fa" stroke="#555"/>
+              <rect x="420" y="208" width="108" height="32" fill="#26282c" stroke="var(--accent)"/>
               <text x="434" y="228">their terminal</text>
 
-              <path d="M72 208 V186 H274" stroke="#999" fill="none" stroke-dasharray="3 3"/>
-              <path d="M474 208 V186 H346" stroke="#999" fill="none" stroke-dasharray="3 3"/>
-              <rect x="274" y="172" width="72" height="28" fill="none" stroke="#999" stroke-dasharray="3 3"/>
-              <text x="286" y="190" font-size="10" fill="#777">worker</text>
-              <text x="248" y="212" font-size="9.5" fill="#999">handshake only</text>
+              <path d="M72 208 V186 H274" stroke="#8d8e90" fill="none" stroke-dasharray="3 3"/>
+              <path d="M474 208 V186 H346" stroke="#8d8e90" fill="none" stroke-dasharray="3 3"/>
+              <rect x="274" y="172" width="72" height="28" fill="none" stroke="#8d8e90" stroke-dasharray="3 3"/>
+              <text x="286" y="190" font-size="10" fill="#bdbdba">worker</text>
+              <text x="248" y="212" font-size="9.5" fill="#a9a9a7">handshake only</text>
 
-              <path d="M124 224 H414" stroke="#555" fill="none"/>
-              <path d="M408 220 l6 4 -6 4z" fill="#555"/>
-              <path d="M130 220 l-6 4 6 4z" fill="#555"/>
-              <text x="212" y="256" font-size="10" fill="#888">frames, direct — cloudflare carries nothing</text>
+              <path d="M124 224 H414" stroke="var(--accent)" fill="none"/>
+              <path d="M408 220 l6 4 -6 4z" fill="var(--fg)"/>
+              <path d="M130 220 l-6 4 6 4z" fill="var(--fg)"/>
+              <text x="212" y="256" font-size="10" fill="#bdbdba">frames, direct — cloudflare carries nothing</text>
 
-              <line x1="20" y1="276" x2="580" y2="276" stroke="#e0e0e0"/>
-              <text x="20" y="298" font-size="10" fill="#888">relaying 10 fps from four people would be 24,000 requests in a ten-minute call.</text>
-              <text x="20" y="314" font-size="10" fill="#888">the same call peer-to-peer costs about twenty messages, all of them handshake.</text>
+              <line x1="20" y1="276" x2="580" y2="276" stroke="#303236"/>
+              <text x="20" y="298" font-size="10" fill="#bdbdba">relaying 10 fps from four people would be 24,000 requests in a ten-minute call.</text>
+              <text x="20" y="314" font-size="10" fill="#bdbdba">the same call peer-to-peer costs about twenty messages, all of them handshake.</text>
             </g>
           </svg>
           <figcaption>the split is a billing decision as much as an architectural one — cloudflare charges a request per incoming websocket message.</figcaption>
         </figure>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>a mesh, not a server</h2>
+        
+<h2 id="a-mesh-not-a-server">a mesh, not a server</h2>
         <p>everyone connects to everyone. at four people that's three connections each, which is exactly why video rooms stop at four: the cost of a mesh climbs as the square, and a fifth person makes it worse for everyone already there.</p>
 
         <figure class="arch">
           <svg viewBox="0 0 600 240" role="img" aria-labelledby="arch2-title arch2-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="arch2-title">the video mesh at two, three and four people</title>
             <desc id="arch2-desc">two people need one connection, three need three, four need six. the count grows as the square of the room, which is why video rooms are capped at four.</desc>
-            <g font-family="Merriweather, Georgia, serif" font-size="10.5" fill="#555">
-              <text x="20" y="26" font-size="9.5" letter-spacing="1.6" fill="#999">CONNECTIONS IN THE MESH</text>
+            <g font-family="Merriweather, Georgia, serif" font-size="10.5" fill="var(--fg)">
+              <text x="20" y="26" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">CONNECTIONS IN THE MESH</text>
 
-              <line x1="60" y1="120" x2="140" y2="120" stroke="#999"/>
-              <circle cx="60" cy="120" r="9" fill="#f8f9fa" stroke="#555"/>
-              <circle cx="140" cy="120" r="9" fill="#f8f9fa" stroke="#555"/>
-              <text x="72" y="184" font-size="11" font-weight="bold" fill="#333">2 people</text>
-              <text x="78" y="202" font-size="10" fill="#888">1 link</text>
+              <line x1="60" y1="120" x2="140" y2="120" stroke="#8d8e90"/>
+              <circle cx="60" cy="120" r="9" fill="#26282c" stroke="var(--accent)"/>
+              <circle cx="140" cy="120" r="9" fill="#26282c" stroke="var(--accent)"/>
+              <text x="72" y="184" font-size="11" font-weight="bold" fill="var(--fg)">2 people</text>
+              <text x="78" y="202" font-size="10" fill="#bdbdba">1 link</text>
 
-              <line x1="250" y1="90" x2="210" y2="150" stroke="#999"/>
-              <line x1="250" y1="90" x2="290" y2="150" stroke="#999"/>
-              <line x1="210" y1="150" x2="290" y2="150" stroke="#999"/>
-              <circle cx="250" cy="90" r="9" fill="#f8f9fa" stroke="#555"/>
-              <circle cx="210" cy="150" r="9" fill="#f8f9fa" stroke="#555"/>
-              <circle cx="290" cy="150" r="9" fill="#f8f9fa" stroke="#555"/>
-              <text x="222" y="184" font-size="11" font-weight="bold" fill="#333">3 people</text>
-              <text x="230" y="202" font-size="10" fill="#888">3 links</text>
+              <line x1="250" y1="90" x2="210" y2="150" stroke="#8d8e90"/>
+              <line x1="250" y1="90" x2="290" y2="150" stroke="#8d8e90"/>
+              <line x1="210" y1="150" x2="290" y2="150" stroke="#8d8e90"/>
+              <circle cx="250" cy="90" r="9" fill="#26282c" stroke="var(--accent)"/>
+              <circle cx="210" cy="150" r="9" fill="#26282c" stroke="var(--accent)"/>
+              <circle cx="290" cy="150" r="9" fill="#26282c" stroke="var(--accent)"/>
+              <text x="222" y="184" font-size="11" font-weight="bold" fill="var(--fg)">3 people</text>
+              <text x="230" y="202" font-size="10" fill="#bdbdba">3 links</text>
 
-              <line x1="420" y1="90" x2="500" y2="90" stroke="#999"/>
-              <line x1="420" y1="150" x2="500" y2="150" stroke="#999"/>
-              <line x1="420" y1="90" x2="420" y2="150" stroke="#999"/>
-              <line x1="500" y1="90" x2="500" y2="150" stroke="#999"/>
-              <line x1="420" y1="90" x2="500" y2="150" stroke="#999"/>
-              <line x1="500" y1="90" x2="420" y2="150" stroke="#999"/>
-              <circle cx="420" cy="90" r="9" fill="#f8f9fa" stroke="#555"/>
-              <circle cx="500" cy="90" r="9" fill="#f8f9fa" stroke="#555"/>
-              <circle cx="420" cy="150" r="9" fill="#f8f9fa" stroke="#555"/>
-              <circle cx="500" cy="150" r="9" fill="#f8f9fa" stroke="#555"/>
-              <text x="428" y="184" font-size="11" font-weight="bold" fill="#333">4 people</text>
-              <text x="436" y="202" font-size="10" fill="#888">6 links · the cap</text>
+              <line x1="420" y1="90" x2="500" y2="90" stroke="#8d8e90"/>
+              <line x1="420" y1="150" x2="500" y2="150" stroke="#8d8e90"/>
+              <line x1="420" y1="90" x2="420" y2="150" stroke="#8d8e90"/>
+              <line x1="500" y1="90" x2="500" y2="150" stroke="#8d8e90"/>
+              <line x1="420" y1="90" x2="500" y2="150" stroke="#8d8e90"/>
+              <line x1="500" y1="90" x2="420" y2="150" stroke="#8d8e90"/>
+              <circle cx="420" cy="90" r="9" fill="#26282c" stroke="var(--accent)"/>
+              <circle cx="500" cy="90" r="9" fill="#26282c" stroke="var(--accent)"/>
+              <circle cx="420" cy="150" r="9" fill="#26282c" stroke="var(--accent)"/>
+              <circle cx="500" cy="150" r="9" fill="#26282c" stroke="var(--accent)"/>
+              <text x="428" y="184" font-size="11" font-weight="bold" fill="var(--fg)">4 people</text>
+              <text x="436" y="202" font-size="10" fill="#bdbdba">6 links · the cap</text>
 
-              <line x1="20" y1="218" x2="580" y2="218" stroke="#e0e0e0"/>
-              <text x="20" y="236" font-size="10" fill="#888">a fifth person would need 10 links, and each of the four already there would pay for it</text>
+              <line x1="20" y1="218" x2="580" y2="218" stroke="#303236"/>
+              <text x="20" y="236" font-size="10" fill="#bdbdba">a fifth person would need 10 links, and each of the four already there would pay for it</text>
             </g>
           </svg>
           <figcaption>the cap isn't a limitation of the code — it's the point at which the mesh stops being kind to the people already in the room.</figcaption>
         </figure>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>what crosses the wire is a jpeg</h2>
+        
+<h2 id="what-crosses-the-wire-is-a-jpeg">what crosses the wire is a jpeg</h2>
         <p>not characters. each terminal renders locally, which is why you can change mode mid-call and why every tile fits whatever size your window happens to be. it's also <em>smaller</em>: ansi colour codes are bulky enough that a screenful compresses no better than a photograph of the same scene. a frame is about 1.5 kb, so a full four-way call sends roughly 45 kb/s upstream.</p>
 
         <figure class="arch">
           <svg viewBox="0 0 600 150" role="img" aria-labelledby="arch3-title arch3-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="arch3-title">the frame pipeline</title>
             <desc id="arch3-desc">a webcam frame is captured by ffmpeg, encoded as a jpeg, sent over webrtc, decoded on the far side, auto-levelled, and only then drawn into terminal cells in the mode that terminal has chosen.</desc>
-            <g font-family="Merriweather, Georgia, serif" font-size="10" fill="#555">
-              <text x="20" y="24" font-size="9.5" letter-spacing="1.6" fill="#999">SENDING TERMINAL</text>
-              <rect x="20" y="36" width="84" height="30" fill="#f8f9fa" stroke="#ccc"/><text x="32" y="55">webcam</text>
-              <path d="M104 51 H132" stroke="#999" fill="none"/><path d="M126 47 l6 4 -6 4z" fill="#999"/>
-              <rect x="132" y="36" width="84" height="30" fill="#f8f9fa" stroke="#ccc"/><text x="144" y="55">ffmpeg</text>
-              <path d="M216 51 H244" stroke="#999" fill="none"/><path d="M238 47 l6 4 -6 4z" fill="#999"/>
-              <rect x="244" y="36" width="84" height="30" fill="none" stroke="#555"/><text x="256" y="55">jpeg ~1.5 kb</text>
-              <path d="M328 51 H356" stroke="#555" fill="none"/><path d="M350 47 l6 4 -6 4z" fill="#555"/>
-              <rect x="356" y="36" width="98" height="30" fill="#f8f9fa" stroke="#555"/><text x="368" y="55">webrtc, direct</text>
+            <g font-family="Merriweather, Georgia, serif" font-size="10" fill="var(--fg)">
+              <text x="20" y="24" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">SENDING TERMINAL</text>
+              <rect x="20" y="36" width="84" height="30" fill="#26282c" stroke="#66686d"/><text x="32" y="55">webcam</text>
+              <path d="M104 51 H132" stroke="#8d8e90" fill="none"/><path d="M126 47 l6 4 -6 4z" fill="#a9a9a7"/>
+              <rect x="132" y="36" width="84" height="30" fill="#26282c" stroke="#66686d"/><text x="144" y="55">ffmpeg</text>
+              <path d="M216 51 H244" stroke="#8d8e90" fill="none"/><path d="M238 47 l6 4 -6 4z" fill="#a9a9a7"/>
+              <rect x="244" y="36" width="84" height="30" fill="none" stroke="var(--accent)"/><text x="256" y="55">jpeg ~1.5 kb</text>
+              <path d="M328 51 H356" stroke="var(--accent)" fill="none"/><path d="M350 47 l6 4 -6 4z" fill="var(--fg)"/>
+              <rect x="356" y="36" width="98" height="30" fill="#26282c" stroke="var(--accent)"/><text x="368" y="55">webrtc, direct</text>
 
-              <path d="M405 66 V86 H150" stroke="#999" fill="none"/><path d="M156 82 l-6 4 6 4z" fill="#999"/>
+              <path d="M405 66 V86 H150" stroke="#8d8e90" fill="none"/><path d="M156 82 l-6 4 6 4z" fill="#a9a9a7"/>
 
-              <text x="20" y="106" font-size="9.5" letter-spacing="1.6" fill="#999">RECEIVING TERMINAL</text>
-              <rect x="132" y="96" width="84" height="30" fill="#f8f9fa" stroke="#ccc"/><text x="144" y="115">decode</text>
-              <path d="M216 111 H244" stroke="#999" fill="none"/><path d="M238 107 l6 4 -6 4z" fill="#999"/>
-              <rect x="244" y="96" width="84" height="30" fill="#f8f9fa" stroke="#ccc"/><text x="256" y="115">auto-levels</text>
-              <path d="M328 111 H356" stroke="#999" fill="none"/><path d="M350 107 l6 4 -6 4z" fill="#999"/>
-              <rect x="356" y="96" width="98" height="30" fill="none" stroke="#555"/><text x="368" y="115">your render mode</text>
-              <path d="M454 111 H482" stroke="#999" fill="none"/><path d="M476 107 l6 4 -6 4z" fill="#999"/>
-              <rect x="482" y="96" width="98" height="30" fill="#f8f9fa" stroke="#555"/><text x="494" y="115" font-weight="bold" fill="#333">cells on screen</text>
+              <text x="20" y="106" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">RECEIVING TERMINAL</text>
+              <rect x="132" y="96" width="84" height="30" fill="#26282c" stroke="#66686d"/><text x="144" y="115">decode</text>
+              <path d="M216 111 H244" stroke="#8d8e90" fill="none"/><path d="M238 107 l6 4 -6 4z" fill="#a9a9a7"/>
+              <rect x="244" y="96" width="84" height="30" fill="#26282c" stroke="#66686d"/><text x="256" y="115">auto-levels</text>
+              <path d="M328 111 H356" stroke="#8d8e90" fill="none"/><path d="M350 107 l6 4 -6 4z" fill="#a9a9a7"/>
+              <rect x="356" y="96" width="98" height="30" fill="none" stroke="var(--accent)"/><text x="368" y="115">your render mode</text>
+              <path d="M454 111 H482" stroke="#8d8e90" fill="none"/><path d="M476 107 l6 4 -6 4z" fill="#a9a9a7"/>
+              <rect x="482" y="96" width="98" height="30" fill="#26282c" stroke="var(--accent)"/><text x="494" y="115" font-weight="bold" fill="var(--fg)">cells on screen</text>
             </g>
           </svg>
           <figcaption>rendering at the far end is what makes the mode a local choice, and the tile size a local one too.</figcaption>
         </figure>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>the three render modes</h2>
+        
+<h2 id="the-three-render-modes">the three render modes</h2>
         <p><code>m</code> cycles them mid-call, and it applies to everyone on your screen.</p>
 
-        <div class="feat-list">
-          <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>blocks</strong> — the default. each cell is <code>▀</code> carrying two colours, the foreground painting the top half and the background the bottom, so one cell shows two pixels in full 24-bit colour. the most picture per character.</span></div>
-          <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>ascii</strong> — one character per cell, chosen from <code>.:-=+*#%@</code> by brightness and tinted with the colour it stands for. the classic look, half the vertical detail.</span></div>
-          <div class="feat"><span class="marker">→</span><span class="feat-text"><strong>braille</strong> — 2×4 dots per cell, so four times the resolution, with colour per cell rather than per dot. thresholded against each cell's own average, which makes it find edges. good for outlines, weaker on flat colour.</span></div>
-        </div>
+        <ul class="feats">
+<li><strong>blocks</strong> — the default. each cell is <code>▀</code> carrying two colours, the foreground painting the top half and the background the bottom, so one cell shows two pixels in full 24-bit colour. the most picture per character.</li>
+<li><strong>ascii</strong> — one character per cell, chosen from <code>.:-=+*#%@</code> by brightness and tinted with the colour it stands for. the classic look, half the vertical detail.</li>
+<li><strong>braille</strong> — 2×4 dots per cell, so four times the resolution, with colour per cell rather than per dot. thresholded against each cell's own average, which makes it find edges. good for outlines, weaker on flat colour.</li>
+</ul>
 
         <div class="callout">all three run through auto-levels first. a webcam indoors puts almost everything it sees into a narrow band — measuring one gave a picture living entirely between luminance 125 and 140 — and a ten-step ramp maps that whole range onto a single character. stretching what's actually there across the full range is the difference between a picture and a texture.</div>
-        </div>
+        
 
-        <div class="tile b-read">
+        
 <h2 id="setup">setup · install it</h2>
         <p>one command. release binaries carry ffmpeg inside, so there's nothing to install alongside.</p>
 
@@ -405,11 +343,11 @@
             <p>creating gives you a six-character code; anyone with the code and <code>tc</code> can join. codes avoid <code>0</code>, <code>O</code>, <code>1</code>, <code>I</code> and <code>L</code>, so one read down a phone line survives the trip. rooms aren't stored — when the last person leaves, the room is deleted and its code is free again.</p>
           </li>
         </ol>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>keys, in a room</h2>
-        <div class="spec-table">
+        
+<h2 id="keys-in-a-room">keys, in a room</h2>
+        <div class="scroll">
           <table>
             <tr><th>key</th><th>what it does</th></tr>
             <tr><td><span class="mono">enter</span></td><td>send a message</td></tr>
@@ -418,10 +356,10 @@
             <tr><td><span class="mono">esc</span></td><td>leave</td></tr>
           </table>
         </div>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>setup · build it yourself</h2>
+        
+<h2 id="setup-build-it-yourself">setup · build it yourself</h2>
         <div class="term">
           <div class="term-bar"><span>sh</span></div>
 <pre>go build -o tc ./cmd/tc          <span class="cmt"># needs a system ffmpeg for video</span>
@@ -440,20 +378,20 @@ GOOS=linux GOARCH=amd64 go build -tags embedffmpeg -ldflags "-s -w" ./cmd/tc</pr
         </div>
         <p>that takes the binary from about 7 mb to about 40 mb. it's worth it: a person downloads one file and it works. a system ffmpeg on <code>PATH</code> is still preferred at runtime when there is one, so the unpacking is skipped for anyone who already has it.</p>
 
-        <div class="spec-table">
+        <div class="scroll">
           <table>
             <tr><th>environment variable</th><th>what it sets</th></tr>
             <tr><td><span class="mono">TC_HOST</span></td><td>the server to use, default <span class="mono">call.dharun.dev</span></td></tr>
             <tr><td><span class="mono">TC_FFMPEG</span></td><td>a specific ffmpeg to use instead of searching</td></tr>
           </table>
         </div>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>staying inside the free tier</h2>
+        
+<h2 id="staying-inside-the-free-tier">staying inside the free tier</h2>
         <p>everything runs on cloudflare's free plan, and it isn't close.</p>
 
-        <div class="spec-table">
+        <div class="scroll">
           <table>
             <tr><th>resource</th><th>free allowance</th><th>what termcall uses</th></tr>
             <tr><td>worker requests</td><td>100,000/day</td><td>~1,000 for ten people chatting a hundred messages each</td></tr>
@@ -473,37 +411,12 @@ npx wrangler secret put TURN_PASS</pre>
         </div>
 
         <p class="callout" style="border:none;font-style:normal;opacity:0.55;">mit licensed. release binaries bundle a gplv3 build of ffmpeg, run as a separate program rather than linked — see <a href="https://github.com/dharunashokkumar/termcall/blob/main/NOTICE" target="_blank" rel="noopener">notice</a>.</p>
-        </div>
+        
 
-        <nav class="related" aria-label="related">
-          <h2>read next</h2>
-          <ul>
-            <li><a href="/projects/dropbin">dropbin, the other tiny-server project</a></li>
-            <li><a href="/homelab">the machine at home</a></li>
-            <li><a href="/projects">all projects</a></li>
-          </ul>
-        </nav>
-        <div class="tile b-credit">
-          <p style="text-align:center; opacity:0.5;">built by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/projects">all projects</a></p>
-        </div>
-
-      </div>
-
-      <div id="footer">
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-          </ul>
-        </nav>
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-      </div>
-    </div>
-    <script src="../js/shell.js" defer></script>
-    <script src="../js/theme.js?v=2" defer></script>
-  </body>
+        
+        <p class="built">built by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/projects">all projects</a></p></div></article><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="../img/ink/bucket-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/dropbin">dropbin, the other tiny-server project</a></li><li><img class="ink" src="../img/ink/tower-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/homelab">the machine at home</a></li><li><img class="ink" src="../img/ink/split-sm.webp" alt="" width="520" height="464" loading="lazy" decoding="async"><a href="/projects">all projects</a></li></ul></nav></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="../js/shell.js" defer></script>
+<script src="../js/ink.js" defer></script>
+</body>
 </html>

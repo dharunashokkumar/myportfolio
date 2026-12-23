@@ -2,7 +2,7 @@ the numbers
 ===========
 
 live charts from my home server, india api and github, drawn in the
-same marker as the pictures on the site. the charts need a browser;
+same ink as the pictures on the site. the charts need a browser;
 the numbers behind them don't:
 
   curl -sL dharun.dev/api/stats      (json, refreshed every 15 minutes)

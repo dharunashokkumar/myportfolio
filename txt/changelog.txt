@@ -1,6 +1,10 @@
 changelog · dharun.dev
 ======================
 
+2026-12-23  site        redrew the whole site: one dark sheet, ink-stamp
+                         drawings, a layout of its own for every page,
+                         and an ink that changes every time you
+                         refresh. /colophon
 2026-12-23  site        added box world: the same portfolio as a small
                          open-world game. every project is a building
                          you can walk up to, and there are seven silly

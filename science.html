@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>folding@home and boinc on my home server · dharun ashokkumar</title>
@@ -15,19 +15,16 @@
     <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
     <link rel="alternate" type="text/plain" title="plain-text version of this page" href="https://dharun.dev/txt/science.txt">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#111214">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <!-- Stylesheets are linked individually and in cascade order. Link order is
-         cascade order; keep this order and keep page-scoped sheets after it. -->
     <link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="css/base.css">
-    <link rel="stylesheet" type="text/css" href="css/layout.css">
-    <link rel="stylesheet" type="text/css" href="css/components.css">
-    <link rel="stylesheet" type="text/css" href="css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="css/modules.css">
+    <link rel="stylesheet" href="css/type.css?v=1">
+    <link rel="stylesheet" href="css/ink.css?v=1">
+    <link rel="stylesheet" href="css/read.css?v=1">
+    <link rel="stylesheet" href="css/pages.css?v=1">
+    <link rel="stylesheet" href="css/parts.css?v=1">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dharun">
@@ -102,49 +99,17 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/marker-chart.css?v=3">
-    <link rel="stylesheet" href="css/bento.css?v=25">
-    <link rel="stylesheet" href="css/dark.css?v=11">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="post">
-      <div id="header">
-        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-            <li><a href="/world/">box world</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <main id="content" class="short-page">
-        <header class="b-hero has-art">
-          <div class="tile b-title">
-            <h1>folding@home and boinc</h1>
-            <p class="page-meta">updated <time datetime="2026-12-03">3 december 2026</time> · spare cpu from <a href="/homelab">my home server</a>, given to science.</p>
-            <p>when my home server has cpu to spare, i give it to volunteer computing. <a href="https://foldingathome.org">folding@home</a> simulates how proteins move and fold, for research into diseases like cancer and alzheimer's. <a href="https://boinc.berkeley.edu">boinc</a> runs work for <a href="https://www.worldcommunitygrid.org">world community grid</a> and <a href="https://milkyway.cs.rpi.edu/milkyway/">milkyway@home</a>. i switch it on and off by hand, so some weeks it runs every night and some weeks it doesn't run at all.</p>
-          </div>
-          <div class="tile b-art t-green">
-            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/science-flask.svg" alt="a marker sketch of a flask" width="480" height="360" decoding="async">
-          </div>
-        </header>
-
-        <div class="b-grid">
-          <section class="tile wide">
-<h2 id="live">live numbers</h2>
-        <div data-sci>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><div class="squared"><div class="wrap"><header class="split-head"><div><h1>folding@home and boinc</h1><p class="page-meta">updated <time datetime="2026-12-03">3 december 2026</time> · spare cpu from <a href="/homelab">my home server</a>, given to science.</p><p>when my home server has cpu to spare, i give it to volunteer computing. <a href="https://foldingathome.org">folding@home</a> simulates how proteins move and fold, for research into diseases like cancer and alzheimer's. <a href="https://boinc.berkeley.edu">boinc</a> runs work for <a href="https://www.worldcommunitygrid.org">world community grid</a> and <a href="https://milkyway.cs.rpi.edu/milkyway/">milkyway@home</a>. i switch it on and off by hand, so some weeks it runs every night and some weeks it doesn't run at all.</p></div><img class="ink" src="img/ink/crane.webp" alt="a paper crane against a stamped sun, with a molecule, a helix and a small galaxy" width="1500" height="1000" fetchpriority="high" decoding="async"></header>
+<section class="entry"><h2 id="live">live numbers</h2><div class="text"><div data-sci>
         <p data-sci-status>these numbers load from folding@home's public stats, which needs javascript.</p>
         <ul class="mc-tiles">
           <li class="mc-tile" data-sci-tile="score"><span class="mc-v" data-sci-score>…</span><span class="mc-l">points, shown once folding@home credits a work unit</span></li>
@@ -154,68 +119,30 @@
         </ul>
         <p>folding@home runs as donor dharun.dak. boinc runs world community grid and milkyway@home through <a href="https://scienceunited.org">science united</a>, which has no public per-person page, so boinc credit lives on the server's own dashboard for now.</p>
         </div>
-        <p class="page-meta"><span data-sci-fetched></span> the same numbers as json: <a href="/api/science">/api/science</a>.</p>
-          </section>
-          <section class="tile t-blue wide">
-<h2 id="setup">how it's set up</h2>
-        <dl class="label-rows two-col">
+        <p class="page-meta"><span data-sci-fetched></span> the same numbers as json: <a href="/api/science">/api/science</a>.</p></div></section>
+<section class="entry"><h2 id="setup">how it's set up</h2><div class="text"><dl class="label-rows">
           <div><dt>where</dt><dd>one container on the <a href="/homelab">proxmox ve</a> host, with 16 threads and 4 gb of memory. it doesn't start at boot; i turn it on when i want it.</dd></div>
           <div><dt>priority</dt><dd>the lowest the host has: nice 19, the idle scheduler and the smallest cpu weight. <a href="/projects/ds-labs">d's labs</a> and everything else always win, and science gets what's left.</dd></div>
           <div><dt>split</dt><dd>8 threads for folding@home, 8 for boinc. boinc may use half the memory and 8 gb of disk.</dd></div>
           <div><dt>one command</dt><dd>on, off, status, or finish: finish lets the current work units complete, then switches off, so nothing is thrown away.</dd></div>
           <div><dt>backups</dt><dd>none, on purpose. work units are throwaway and the identity is saved separately, so the container can be rebuilt from its script.</dd></div>
           <div><dt>network</dt><dd>it can reach the projects' servers, but not the rest of my home network apart from shipping its logs. nothing in it is reachable from the internet.</dd></div>
-        </dl>
-          </section>
-          <section class="tile">
-<h2 id="heat">keeping the power stage cool</h2>
-        <p>the weak point on this board is the power stage around the cpu, not the cpu. in a load test, 15 cores of science pulled 89 watts at the cpu package and the power stage settled at 62 degrees. a check on the host runs every 30 seconds: if the power stage stays above 85 degrees for two minutes, it shuts the science container down and sends a notification to my phone. i'm two thousand kilometres away, so it has to look after itself.</p>
-          </section>
-          <section class="tile">
-<h2 id="counting">what it counts</h2>
-        <p>a small program on the server keeps lifetime totals that survive the container being off: energy used (the cpu package's power times the container's share of the busy cores, so the wall draw is higher), cpu core-hours, hours switched on, and every on-to-off session. it also checks folding@home's public stats every half hour. the totals go to grafana, next to the rest of the server's monitoring.</p>
-          </section>
-          <section class="tile t-purple wide">
-<h2 id="questions">questions</h2>
-        <div class="qa-cols">
+        </dl></div></section>
+<section class="entry"><h2 id="heat">keeping the power stage cool</h2><div class="text"><p>the weak point on this board is the power stage around the cpu, not the cpu. in a load test, 15 cores of science pulled 89 watts at the cpu package and the power stage settled at 62 degrees. a check on the host runs every 30 seconds: if the power stage stays above 85 degrees for two minutes, it shuts the science container down and sends a notification to my phone. i'm two thousand kilometres away, so it has to look after itself.</p></div></section>
+<section class="entry"><h2 id="counting">what it counts</h2><div class="text"><p>a small program on the server keeps lifetime totals that survive the container being off: energy used (the cpu package's power times the container's share of the busy cores, so the wall draw is higher), cpu core-hours, hours switched on, and every on-to-off session. it also checks folding@home's public stats every half hour. the totals go to grafana, next to the rest of the server's monitoring.</p></div></section>
+<section class="entry"><h2 id="questions">questions</h2><div class="text"><div class="asks">
           <div><h3>does it slow the server down?</h3>
           <p>not noticeably. science runs at the lowest priority on the machine, so anything else that wants the cpu gets it first. what it does cost is power and heat, which is why it's on demand.</p></div>
           <div><h3>why both folding@home and boinc?</h3>
           <p>folding@home is one project with one goal. boinc is a platform for many projects; science united picks them for me by topic. running both splits the cpu between biology and astronomy.</p></div>
           <div><h3>can i do this at home?</h3>
           <p>yes. <a href="https://foldingathome.org/start-folding/">install the folding@home client</a>, or <a href="https://scienceunited.org">sign up with science united</a> for boinc. on a desktop, set it to run only when the computer is idle.</p></div>
-        </div>
-</section>
-        </div>
-        <nav class="related" aria-label="related">
-          <h2>read next</h2>
-          <ul>
-            <li><a href="/homelab">the homelab: the machine this runs on</a></li>
-            <li><a href="/reflections/home-server">a home server that runs without me</a></li>
-            <li><a href="/stats">the numbers: live charts from the same server</a></li>
-            <li><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li>
-          </ul>
-        </nav>
-
-      </main>
-      <div id="footer">
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-          </ul>
-        </nav>
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-      </div>
-    </div>
-    <script src="js/marker-chart.js" defer></script>
-    <script src="js/science.js?v=2" defer></script>
-    <script src="js/shell.js" defer></script>
-    <script src="js/theme.js?v=2" defer></script>
-    <script src="js/pack.js?v=1" defer></script>
-  </body>
+        </div></div></section>
+<div style="height:4.5rem"></div></div></div><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="img/ink/tower-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/homelab">the homelab: the machine this runs on</a></li><li><img class="ink" src="img/ink/home-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/reflections/home-server">a home server that runs without me</a></li><li><img class="ink" src="img/ink/web-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/stats">the numbers: live charts from the same server</a></li><li><img class="ink" src="img/ink/tunnel-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li></ul></nav></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="js/marker-chart.js?v=4" defer></script>
+<script src="js/science.js?v=3" defer></script>
+<script src="js/shell.js" defer></script>
+<script src="js/ink.js" defer></script>
+</body>
 </html>

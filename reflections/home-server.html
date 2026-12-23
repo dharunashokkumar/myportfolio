@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>a home server that runs without me · dharun ashokkumar</title>
@@ -14,23 +14,14 @@
     <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar — changelog" href="https://dharun.dev/changelog.xml">
     <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#555555">
+    <meta name="theme-color" content="#111214">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <!-- Stylesheets are linked individually and in cascade order. They used to be
-         one link to css/main.css, which @import-ed the five partials; @import is
-         invisible to the preload scanner, so each file was only discovered after
-         its parent parsed - five serial round trips of render-blocking CSS to
-         deliver ~10 KB. Link order is cascade order, so this is equivalent.
-         Keep this order. -->
     <link rel="preload" href="../fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="../css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="../css/base.css">
-    <link rel="stylesheet" type="text/css" href="../css/layout.css">
-    <link rel="stylesheet" type="text/css" href="../css/components.css">
-    <link rel="stylesheet" type="text/css" href="../css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="../css/modules.css">
+    <link rel="stylesheet" href="../css/type.css?v=1">
+    <link rel="stylesheet" href="../css/ink.css?v=1">
+    <link rel="stylesheet" href="../css/read.css?v=1">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Dharun">
@@ -94,188 +85,136 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="../css/editorial.css">
-    <link rel="stylesheet" href="../css/notes.css">
-    <link rel="stylesheet" href="../css/bento.css?v=25">
-    <link rel="stylesheet" href="../css/dark.css?v=11">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="post">
-      <div id="header">
-        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-            <li><a href="/world/">box world</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div id="content">
-        <header class="b-hero has-art">
-          <div class="tile b-title">
-            <p class="list-note"><a href="/reflections">← reflections</a></p>
-            <h1>a home server that runs without me</h1>
-            <p class="inline-meta">2026.10 · homelab, proxmox, self-hosting · updated <time datetime="2026-12-01">1 december 2026</time></p>
-          </div>
-          <div class="tile b-art t-green">
-            <img class="sketch" src="../img/sketch/home-server.svg" alt="a marker sketch of a home server tower with a plant on top" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
-          </div>
-        </header>
-
-        <div class="tile b-read">
-<p>in september 2026 i had seventeen days before leaving home for college, two thousand kilometres away. the plan was simple to say and annoying to do: build a server at home that runs on its own, survives power cuts, and lets me leave google behind. this is how it went, mistakes included.</p>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects">projects</a></li><li><a href="/reflections" aria-current="true">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><article>
+<header class="post-head wrap"><p class="crumb"><a href="/reflections">← reflections</a></p><h1>a home server that runs without me</h1>
+<div class="by"><img src="../img/main.webp" alt="" width="1024" height="1024"><div><b>dharun ashokkumar</b><span>2026.10 · homelab, proxmox, self-hosting · updated <time datetime="2026-12-01">1 december 2026</time> · 7 min read</span></div><button type="button" data-copy hidden>copy link</button></div></header>
+<div class="cover"><img class="ink" src="../img/ink/home.webp" alt="a lighthouse against a stamped sun, a snail, and a mains wave that drops out and returns" width="1500" height="1000" fetchpriority="high" decoding="async"></div>
+<div class="read wrap"><nav class="toc" aria-label="on this page"><ol><li><a href="#the-brief">the brief</a></li><li><a href="#the-parts-and-the-parts-that-changed">the parts, and the parts that changed</a></li><li><a href="#build-day">build day</a></li><li><a href="#the-real-bottleneck-wasnt-the-cpu">the real bottleneck wasn't the cpu</a></li><li><a href="#proxmox-and-always-two-ways-in">proxmox, and always two ways in</a></li><li><a href="#built-for-power-cuts">built for power cuts</a></li><li><a href="#leaving-google">leaving google</a></li><li><a href="#what-runs-on-it">what runs on it</a></li><li><a href="#it-watches-itself">it watches itself</a></li><li><a href="#building-for-other-people">building for other people</a></li><li><a href="#what-broke">what broke</a></li><li><a href="#how-i-ran-it">how i ran it</a></li><li><a href="#leaving-home">leaving home</a></li></ol></nav><div class="text"><p>in september 2026 i had seventeen days before leaving home for college, two thousand kilometres away. the plan was simple to say and annoying to do: build a server at home that runs on its own, survives power cuts, and lets me leave google behind. this is how it went, mistakes included.</p>
 
         <figure class="work-shot">
-          <video controls playsinline preload="none" width="1920" height="1080" poster="asset/pve-story-poster.webp" style="height:auto; display:block; border:1px solid #ddd; box-sizing:border-box;">
+          <video controls playsinline preload="none" width="1920" height="1080" poster="asset/pve-story-poster.webp">
             <source src="asset/pve-story.mp4" type="video/mp4">
             <track kind="captions" srclang="en" label="english" src="asset/pve-story.en.vtt">
             your browser can't play this video. <a href="asset/pve-story.mp4">download it</a> instead.
           </video>
           <figcaption>pve — a homelab story. the whole build in seven and a half minutes, drawn in marker, captions included. the rest of this page is the same story, slower.</figcaption>
         </figure>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>the brief</h2>
+        
+<h2 id="the-brief">the brief</h2>
 
         <p>the constraints shaped everything. there's no ups, so every power cut is a hard power-off. the home fibre line has a public ip that changes whenever it feels like it, and the isp blocks inbound web ports. and once i left, the only help near the box would be my mum, guided over a camera, pressing a power button.</p>
 
         <p>so every decision had one test: is this safe to make from two thousand kilometres away? that question ended up mattering more than any spec.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>the parts, and the parts that changed</h2>
+        
+<h2 id="the-parts-and-the-parts-that-changed">the parts, and the parts that changed</h2>
 
         <p>i picked an intel core i9-14900k for the core count and the built-in graphics, 32 gb of ram, a 1 tb nvme for the system, and a 2 tb nas hard drive for data.</p>
 
         <p>then the orders fell apart. the motherboard and ram were delayed, so i cancelled them and bought replacements at a local shop the same day. a spare board i had turned out to be the wrong socket. the ssd order was cancelled too. a day before the build, half the parts list had changed. lesson one, before a single screw: when the deadline is close, buy locally and stop waiting on couriers.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>build day</h2>
+        
+<h2 id="build-day">build day</h2>
 
         <p>build day was the second of october. i checked the socket pins with a torch, set the cpu straight down, and put the ram in the two slots the board marks as first. i made one wiring mistake: the front audio plug went onto the front-panel header, which it physically fits. a photo caught it before power-on. i photograph every small header now.</p>
 
         <p>it posted first try. then i noticed the cpu sitting at ninety degrees doing nothing. the aio's lights were on, so it looked fine, but the pump was on a header that never powered it. i moved it to the cpu fan header at full speed and idle dropped to thirty-four. a full memory test came back with zero errors. lights prove nothing; rpm does.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>the real bottleneck wasn't the cpu</h2>
+        
+<h2 id="the-real-bottleneck-wasnt-the-cpu">the real bottleneck wasn't the cpu</h2>
 
         <p>stress testing showed the limit was the motherboard's power stage, the vrm, not the chip. at 180 watts it hit 105 degrees in fifty-five seconds while the cpu itself was perfectly happy. a budget board under a flagship cpu will do that.</p>
 
         <p>so i capped the chip at 90 watts sustained and zip-tied a spare case fan right over the power stage. thirty minutes at full load, side panels on: flat at sixty-seven degrees. it's not elegant. it works, and it's measured. this box spends its life at light load anyway, so the cap costs me almost nothing i'd notice.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>proxmox, and always two ways in</h2>
+        
+<h2 id="proxmox-and-always-two-ways-in">proxmox, and always two ways in</h2>
 
         <p>proxmox ve went on the nvme. password logins went off. tailscale gives me private admin access from any network. since the isp blocks inbound web ports, public apps leave through a cloudflare tunnel, with cloudflare access in front of anything sensitive.</p>
 
         <p>the rule i care about most: there are always two independent ways in. tailscale first, a cloudflare-protected ssh path second, and later a hardened direct ssh path as a third. i never change two of them in the same session. and any risky network change runs behind a ten-minute dead-man switch that undoes itself unless i log back in and cancel it. if i lock myself out, the box lets me back in by itself.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>built for power cuts</h2>
+        
+<h2 id="built-for-power-cuts">built for power cuts</h2>
 
         <p>with no ups, a power cut has to be a normal event, not an incident. the bios powers the box on when mains comes back. the kernel reboots itself on a panic or a hang, because this board's hardware watchdog turned out not to work. i only learned that by crashing the kernel on purpose while i was still home to press reset. every disk is ext4 with safe caching, every database has fsync on, and a small guard restarts tailscale if it gets stuck during boot.</p>
 
         <p>cold boots still took up to thirteen minutes, and nothing was technically wrong. the kernel log explained it: every container disk had multi-mount protection on, which waits about forty-two seconds after an unclean stop, one container at a time. i turned it off, reordered the boot, and pulled the plug twice in a row, the second time in the middle of booting. twenty-two guests came back in fifty-three seconds.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>leaving google</h2>
+        
+<h2 id="leaving-google">leaving google</h2>
 
         <p>this was the part i'd been waiting for. my photos went into immich: 3,471 photos and videos, albums included. drive, notes and an old hard drive went into nextcloud: 166,685 files, 147.6 gb. i checksum-verified every file. zero mismatches.</p>
 
         <p>but data only counts once a restore works. every night the guests are backed up to the hard drive, and photos and files get a second, deduplicated copy with restic. at eight every morning a check pushes an alert to my phone if any backup is older than a day. i've tested restores, not just assumed them. "configured", "test-restored" and "actually backed up last night" turned out to be three different states, and i had to learn that the hard way.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>what runs on it</h2>
+        
+<h2 id="what-runs-on-it">what runs on it</h2>
 
         <p>today the box runs about thirty guests: photos, files, a password manager, a document archive with tamil and hindi ocr, media with live tv, a private git server, automations, speed tests, and a code editor in the browser. none of them is special. each one goes through the same crash-safe checklist before it counts as done.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>it watches itself</h2>
+        
+<h2 id="it-watches-itself">it watches itself</h2>
 
         <p>i can't walk over and look at it, so it has to tell me. prometheus and grafana track temperatures and power, loki collects logs from every guest, and uptime kuma checks each app.</p>
 
         <p>but a dead server can't report its own death. so a small aws lambda checks it from the outside every minute and runs a public status page. a power cut now sends exactly two pushes to my phone: down, and back. that's the whole alerting philosophy: if a push doesn't need me to do something, it shouldn't exist.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>building for other people</h2>
+        
+<h2 id="building-for-other-people">building for other people</h2>
 
         <p>once it was stable, i started building on it for others. <a href="https://api.dharun.dev" target="_blank" rel="noopener">api.dharun.dev</a> serves free, open apis for indian developers: pincodes, ifsc codes, panchang and more. every push to main runs ci and ships a release. the server pulls it, health-checks it, and rolls back on its own if it fails.</p>
 
         <p>i also built a honeynet: a virtual machine on its own sealed network running eleven honeypots, an ai-generated fake shell, and a real operating system behind a proxy that resets every six hours. attack logs flow into grafana, and repeat attackers get banned at the edge. it's the most fun thing on the box and the one i trust least, which is why it lives behind its own wall.<span class="sidenote-ref" aria-hidden="true"></span><small class="sidenote"><span class="note-kind">later, 2026-10-25</span> i deleted the honeynet. it held six gigabytes of memory around the clock, the only visitors were bots, and nobody, including me, was watching it. the recipe is kept in case i want it back.</small></p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>what broke</h2>
+        
+<h2 id="what-broke">what broke</h2>
 
         <p>plenty. my ai assistant once deleted the server's <code>/dev/null</code> with a stray filler command, and ssh died with it. only the physical console could fix it. from punjab, that would have meant asking my mum to cut the power. now a guard blocks destructive commands, and a timer recreates the file within thirty seconds if it ever disappears again.</p>
 
         <p>turning on the firewall silently broke tailscale access to the guests, and my rollout test missed it because i never tested from a tailnet device to a guest. a power cut seconds after a config write left a dns file empty. and the isp router quietly dropped its port-forwarding rules until it was restarted. every one of them got a fix, and a test that would have caught it.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>how i ran it</h2>
+        
+<h2 id="how-i-ran-it">how i ran it</h2>
 
         <p>i ran the whole project with claude code as a pair sysadmin, in a private repo that is the source of truth for the box. every change gets a changelog entry with a rollback. anything that could wipe data, cut remote access, or expose something to the internet needs my explicit yes. and every mistake becomes one line in a lessons file. there are about a hundred and fifty of them now. that file is the most useful thing in the repo, more than any config.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>leaving home</h2>
+        
+<h2 id="leaving-home">leaving home</h2>
 
         <p>on the twenty-first of october i was in my hostel in punjab, two thousand kilometres from the box. the drill passed: every app and every admin path, from hostel wi-fi. in the week around the move it took several real power cuts, and came back on its own every time.</p>
 
         <p>one box, built in a month, that runs without me. what i actually learned isn't any one tool. it's that "works" is the easy part. the hard part is "keeps working when nobody is there", and you only get that by breaking it on purpose while someone still is.</p>
-        </div>
+        
 
-        <nav class="related" aria-label="related">
-          <h2>read next</h2>
-          <ul>
-            <li><a href="/homelab">the machine, its spec and its incidents</a></li>
-            <li><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li>
-            <li><a href="/projects/ds-labs">d's labs</a>, the main thing it runs now</li>
-            <li><a href="/projects/india-api">india api</a>, the apis i mention above</li>
-          </ul>
-        </nav>
-        <div class="tile b-credit">
-          <p style="text-align:center; opacity:0.5;">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p>
-        </div>
-
-      </div>
-
-      <div id="footer">
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-          </ul>
-        </nav>
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-      </div>
-    </div>
-    <script src="../js/shell.js" defer></script>
-    <script src="../js/theme.js?v=2" defer></script>
-  </body>
+        
+        <p class="built">written by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/reflections">more reflections</a></p></div></div>
+</article><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="../img/ink/tower-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/homelab">the machine, its spec and its incidents</a></li><li><img class="ink" src="../img/ink/tunnel-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li><li><img class="ink" src="../img/ink/labs-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/ds-labs">d's labs</a>, the main thing it runs now</li><li><img class="ink" src="../img/ink/api-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/india-api">india api</a>, the apis i mention above</li></ul></nav></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="../js/shell.js" defer></script>
+<script src="../js/ink.js" defer></script>
+</body>
 </html>

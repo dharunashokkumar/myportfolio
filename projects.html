@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>projects: backend and infrastructure · dharun ashokkumar</title>
@@ -21,24 +21,16 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#555555">
+    <meta name="theme-color" content="#111214">
 
 	<link rel="icon" href="/favicon/favicon.png">
 	<link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
 
-    <!-- Stylesheets are linked individually and in cascade order. They used to be
-         one link to css/main.css, which @import-ed the five partials; @import is
-         invisible to the preload scanner, so each file was only discovered after
-         its parent parsed - five serial round trips of render-blocking CSS to
-         deliver ~10 KB. Link order is cascade order, so this is equivalent.
-         Keep this order. -->
     <link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="css/base.css">
-    <link rel="stylesheet" type="text/css" href="css/layout.css">
-    <link rel="stylesheet" type="text/css" href="css/components.css">
-    <link rel="stylesheet" type="text/css" href="css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="css/modules.css">
+    <link rel="stylesheet" href="css/type.css?v=1">
+    <link rel="stylesheet" href="css/ink.css?v=1">
+    <link rel="stylesheet" href="css/read.css?v=1">
+    <link rel="stylesheet" href="css/pages.css?v=1">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -244,224 +236,33 @@
       }
     }
     </script>
-    <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/bento.css?v=25">
-    <link rel="stylesheet" href="css/dark.css?v=11">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="projects-page"><div id="header">
-	<p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p><nav>
-	<ul><li>
-				<a href="/">home</a>
-			</li><li>
-				<a href="projects"id="active_page">projects</a>
-			</li><li>
-				<a href="reflections">reflections</a>
-			</li><li>
-				<a href="resume">resume</a>
-			</li><li>
-				<a href="about">about</a>
-			</li><li>
-				<a href="contact">contact</a>
-			</li><li>
-        <a href="/world/">box world</a>
-      </li></ul>
-</nav>
-</div><div id="content">
-        <header class="b-hero has-art">
-          <div class="tile b-title">
-            <h1>projects</h1>
-            <p class="list-note">strongest first. most pages link straight to the source on github.</p>
-            <div class="lede"><p>i build <em>backend services</em> and run the <em>infrastructure</em> under them: a lab platform, a public api, a log gateway, clearing and settlement, virtualization, and data platforms. mostly in <em>rust</em>, <em>go</em>, <em>c</em> and <em>python</em>. the two i run for other people are <a href="/projects/ds-labs">d's labs</a> and <a href="/projects/india-api">india api</a>, both on <a href="/homelab">a server i built at home</a>. i lean toward systems that are deterministic, honest about their scope, and built in public.</p>
-<p>currently studying at <a href="https://www.lpu.in/" target="_blank">lovely professional university</a>, punjab. most of the work below is open source — <span class="highlight">the source is one click away on each page</span>. and i'm <a href="/contact">open to interesting work</a>.</p></div>
-          </div>
-          <div class="tile b-art t-green">
-            <img class="sketch" src="img/sketch/projects-toolbox.svg" alt="a marker sketch of an open toolbox with a wrench, a screwdriver and a small server" width="480" height="360" decoding="async" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem">
-          </div>
-        </header>
-
-        <ul class="archive thumblist lead-big">
-	<li>
-	<a href="/projects/ds-labs">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/dslabs-stack.svg" alt="a marker sketch of stacked lab environments on a server" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">d's labs</span>
-			<span class="date">2026 · live</span>
-			<span class="excerpt">my main project: linux, security and devops labs in the browser, one click each. guided courses, ctf events and attack ranges too.</span>
-			<span class="categories tags">labs,&nbsp;courses,&nbsp;ctf,&nbsp;ranges</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/india-api">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/india-api-cabinet.svg" alt="a marker sketch of a filing cabinet of datasets" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">india api</span>
-			<span class="date">2026 · live</span>
-			<span class="excerpt">free apis for indian data, from one go service</span>
-			<span class="categories tags">go,&nbsp;sqlite,&nbsp;mcp</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/logsutra">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/logsutra-funnel.svg" alt="a marker sketch of log lines falling through a funnel into a box" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">logsutra</span>
-			<span class="date">2026 · team of three</span>
-			<span class="excerpt">log pre-processing gateway between the shippers and loki</span>
-			<span class="categories tags">rust,&nbsp;loki,&nbsp;postgres</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/open-clearing-engine">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/clearing-scale.svg" alt="a marker sketch of a balance scale" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">open clearing engine</span>
-			<span class="date">2026</span>
-			<span class="excerpt">experimental clearing &amp; settlement engine in rust</span>
-			<span class="categories tags">rust,&nbsp;fintech,&nbsp;event sourcing</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/vmmanager">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/vm-boxes.svg" alt="a marker sketch of stacked virtual machine boxes" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">vmmanager</span>
-			<span class="date">2026</span>
-			<span class="excerpt">gtk4 desktop app for qemu/kvm + incus/lxd, in c</span>
-			<span class="categories tags">c,&nbsp;gtk4,&nbsp;virtualization</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/alt-data-platform-india">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/altdata-ledgers.svg" alt="a marker sketch of stacked ledgers beside a small bar chart" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">alt-data platform</span>
-			<span class="date">2026</span>
-			<span class="excerpt">point-in-time alt-data platform for indian equities</span>
-			<span class="categories tags">python,&nbsp;data engineering</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/termcall">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/termcall-phone.svg" alt="a marker sketch of a desk phone with a terminal screen" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">termcall</span>
-			<span class="date">2026</span>
-			<span class="excerpt">terminal chat rooms &amp; video calls drawn in characters</span>
-			<span class="categories tags">go,&nbsp;webrtc,&nbsp;durable objects</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/dropbin">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/dropbin-terminal.svg" alt="a terminal screen with an upload row, a download row and a nearly empty storage bar, cabled to a bucket on the floor" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">dropbin</span>
-			<span class="date">2026</span>
-			<span class="excerpt">upload a file, get a 4-digit pin — one worker, one bucket</span>
-			<span class="categories tags">javascript,&nbsp;cloudflare,&nbsp;r2</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/rler">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/rler-candles.svg" alt="a marker sketch of candlesticks on a board with a gear beside them" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">rler</span>
-			<span class="date">2026</span>
-			<span class="excerpt">reinforcement-learning paper trader for nse, in rust</span>
-			<span class="categories tags">rust,&nbsp;reinforcement learning</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/indie-market-analyst">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/market-lens.svg" alt="a marker sketch of a magnifying glass over a candlestick chart" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">indie market analyst</span>
-			<span class="date">2026</span>
-			<span class="excerpt">indian-market scanner, backtester &amp; ai chat (live)</span>
-			<span class="categories tags">python,&nbsp;react,&nbsp;nse/bse</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/aisoul">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/aisoul-chat.svg" alt="a marker sketch of a phone with two speech bubbles" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">aisoul</span>
-			<span class="date">2026</span>
-			<span class="excerpt">local-first personal ai harness for android, in kotlin</span>
-			<span class="categories tags">kotlin,&nbsp;compose,&nbsp;ai agent</span>
-		</p>
-	</a>
-</li>
-
-	<li>
-	<a href="/projects/cs-archive">
-		<div class="thumbnail">
-			<img class="card-sketch" loading="lazy" src="/img/sketch/csarchive-box.svg" alt="a marker sketch of an archive box full of folders" width="480" height="360" />
-		</div>
-		<p>
-			<span class="title">cs archive</span>
-			<span class="date">2025</span>
-			<span class="excerpt">open-source cs knowledge hub, 20+ categories</span>
-			<span class="categories tags">html,&nbsp;knowledge base</span>
-		</p>
-	</a>
-</li>
-
-</ul>
-
-
-      </div><div id="footer">
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-	<!-- start: navigation --><!-- end: navigation -->
-</div></div>
-      <script src="js/shell.js" defer></script>
-      <script src="js/theme.js?v=2" defer></script>
-  </body>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects" aria-current="page">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><header class="sheet-head wrap"><h1>projects</h1><div class="text"><p class="small-note">strongest first. most pages link straight to the source on github.</p><p>i build <em>backend services</em> and run the <em>infrastructure</em> under them: a lab platform, a public api, a log gateway, clearing and settlement, virtualization, and data platforms. mostly in <em>rust</em>, <em>go</em>, <em>c</em> and <em>python</em>. the two i run for other people are <a href="/projects/ds-labs">d's labs</a> and <a href="/projects/india-api">india api</a>, both on <a href="/homelab">a server i built at home</a>. i lean toward systems that are deterministic, honest about their scope, and built in public.</p>
+<p>currently studying at <a href="https://www.lpu.in/" target="_blank">lovely professional university</a>, punjab. most of the work below is open source — <span class="highlight">the source is one click away on each page</span>. and i'm <a href="/contact">open to interesting work</a>.</p></div></header>
+<ol class="contact-sheet">
+<li><div class="pic"><img class="ink" src="img/ink/labs.webp" alt="a honeybee on a wall of honeycomb cells, with a laboratory flask" width="1500" height="1000" decoding="async"></div><div class="cap"><span class="no">01</span><h2><a href="/projects/ds-labs">d's labs</a></h2><p>my main project: linux, security and devops labs in the browser, one click each. guided courses, ctf events and attack ranges too.</p><p class="tags">2026 · live · labs, courses, ctf, ranges</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/api-sm.webp" alt="a peacock with eighty-one eyes in its fan, inside a protractor arc" width="520" height="347" decoding="async"></div><div class="cap"><span class="no">02</span><h2><a href="/projects/india-api">india api</a></h2><p>free apis for indian data, from one go service</p><p class="tags">2026 · live · go, sqlite, mcp</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/logs-sm.webp" alt="a sawn log with its growth rings, an axe, and a small tree diagram" width="520" height="347" decoding="async"></div><div class="cap"><span class="no">03</span><h2><a href="/projects/logsutra">logsutra</a></h2><p>log pre-processing gateway between the shippers and loki</p><p class="tags">2026 · team of three · rust, loki, postgres</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/scale-sm.webp" alt="a balance scale with a fern on one side and brass weights on the other, beside a netting diagram" width="520" height="347" loading="lazy" decoding="async"></div><div class="cap"><span class="no">04</span><h2><a href="/projects/open-clearing-engine">open clearing engine</a></h2><p>experimental clearing &amp; settlement engine in rust</p><p class="tags">2026 · rust, fintech, event sourcing</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/dolls-sm.webp" alt="nesting dolls in three sizes beside a small state diagram" width="520" height="347" loading="lazy" decoding="async"></div><div class="cap"><span class="no">05</span><h2><a href="/projects/vmmanager">vmmanager</a></h2><p>gtk4 desktop app for qemu/kvm + incus/lxd, in c</p><p class="tags">2026 · c, gtk4, virtualization</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/strata-sm.webp" alt="an hourglass standing in layers of rock with fossils, beside a line that is only known up to today" width="520" height="347" loading="lazy" decoding="async"></div><div class="cap"><span class="no">06</span><h2><a href="/projects/alt-data-platform-india">alt-data platform</a></h2><p>point-in-time alt-data platform for indian equities</p><p class="tags">2026 · python, data engineering</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/cans.webp" alt="two tin-can telephones on one string, two wrens sitting on it, and a face made of dots" width="1500" height="1000" loading="lazy" decoding="async"></div><div class="cap"><span class="no">07</span><h2><a href="/projects/termcall">termcall</a></h2><p>terminal chat rooms &amp; video calls drawn in characters</p><p class="tags">2026 · go, webrtc, durable objects</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/bucket-sm.webp" alt="a fish diving into a bucket, beside a four-digit dial" width="520" height="347" loading="lazy" decoding="async"></div><div class="cap"><span class="no">08</span><h2><a href="/projects/dropbin">dropbin</a></h2><p>upload a file, get a 4-digit pin — one worker, one bucket</p><p class="tags">2026 · javascript, cloudflare, r2</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/maze-sm.webp" alt="a mouse that has found its way out of a maze, above a row of candlesticks" width="520" height="347" loading="lazy" decoding="async"></div><div class="cap"><span class="no">09</span><h2><a href="/projects/rler">rler</a></h2><p>reinforcement-learning paper trader for nse, in rust</p><p class="tags">2026 · rust, reinforcement learning</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/owl-sm.webp" alt="an owl looking through a magnifying glass at a candlestick chart" width="520" height="347" loading="lazy" decoding="async"></div><div class="cap"><span class="no">10</span><h2><a href="/projects/indie-market-analyst">indie market analyst</a></h2><p>indian-market scanner, backtester &amp; ai chat (live)</p><p class="tags">2026 · python, react, nse/bse</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/sprout-sm.webp" alt="a plant growing out of a phone, its roots drawn as a small network" width="520" height="347" loading="lazy" decoding="async"></div><div class="cap"><span class="no">11</span><h2><a href="/projects/aisoul">aisoul</a></h2><p>local-first personal ai harness for android, in kotlin</p><p class="tags">2026 · kotlin, compose, ai agent</p></div></li>
+<li><div class="pic"><img class="ink" src="img/ink/books-sm.webp" alt="a bookworm coming out of a stack of old books, beside a search tree" width="520" height="347" loading="lazy" decoding="async"></div><div class="cap"><span class="no">12</span><h2><a href="/projects/cs-archive">cs archive</a></h2><p>open-source cs knowledge hub, 20+ categories</p><p class="tags">2025 · html, knowledge base</p></div></li>
+</ol></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="js/shell.js" defer></script>
+<script src="js/ink.js" defer></script>
+</body>
 </html>

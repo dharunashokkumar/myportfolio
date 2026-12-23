@@ -1,7 +1,7 @@
 // /stats (and the status line on /homelab): reads /api/stats, a pages function that asks
 // my grafana and github for a few fixed numbers, and draws them with marker-chart.js.
 // without javascript, the text written in the html stays. while the numbers load, the tiles
-// and charts show plain placeholder blocks (css/marker-chart.css, .mc-loading); if the call
+// and charts show plain placeholder blocks (css/parts.css, .mc-loading); if the call
 // fails or takes longer than 12 seconds, each empty chart says so instead of staying blank.
 // output goes in with textContent only.
 (function () {
@@ -27,7 +27,7 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll('.mc-tile'), function (t) {
       var v = t.querySelector('.mc-v');
-      if (v && !t.querySelector('.mc-frame') && v.textContent === '…') { v.textContent = '–'; v.title = 'not loaded'; }
+      if (v && !t.hasAttribute('data-drawn') && v.textContent === '…') { v.textContent = '–'; v.title = 'not loaded'; }
     });
   }
   var $ = function (sel) { return document.querySelector(sel); };
@@ -100,7 +100,7 @@
     var wk = ['7 days ago', 'now'];
     D.line(chart('cpu'), [{ data: h.cpu, colour: 'blue' }], { unit: '%', floor: 10, ago: wk, seed: 'cpu', label: 'cpu busy over the last 7 days' });
     D.line(chart('mem'), [{ data: h.mem, colour: 'green' }], { unit: '%', max: 100, ago: wk, seed: 'mem', label: 'memory in use over the last 7 days' });
-    D.line(chart('net'), [{ data: h.net_in, colour: 'purple' }, { data: h.net_out, colour: 'peach', patch: true }],
+    D.line(chart('net'), [{ data: h.net_in, colour: 'purple' }, { data: h.net_out, colour: 'plain' }],
       { fmt: function (v) { return (v < 10 ? Math.round(v * 10) / 10 : Math.round(v)) + ' mb/s'; }, ago: wk, seed: 'net', clip: true, label: 'network traffic in and out over the last 7 days' });
   }
 
@@ -119,7 +119,7 @@
     D.hbars(chart('api-countries'), a.countries, { colour: 'blue', seed: 'countries', fmt: short, label: 'where requests came from, last 30 days',
       name: function (k) { return COUNTRY[k] || k.toLowerCase(); } });
     D.hbars(chart('api-routes'), a.routes, { colour: 'peach', seed: 'routes', fmt: short, label: 'the busiest endpoints, last 30 days' });
-    D.line(chart('api-speed'), [{ data: a.p95_ms, colour: 'grey' }, { data: a.p50_ms, colour: 'green', patch: true }],
+    D.line(chart('api-speed'), [{ data: a.p50_ms, colour: 'green' }, { data: a.p95_ms, colour: 'plain' }],
       { fmt: function (v) { return (v < 10 ? Math.round(v * 10) / 10 : Math.round(v)) + ' ms'; }, ago: ['7 days ago', 'now'], seed: 'speed', clip: true, label: 'response time over the last 7 days' });
   }
 

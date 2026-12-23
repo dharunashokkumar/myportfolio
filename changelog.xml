@@ -5,12 +5,21 @@
   <link href="https://dharun.dev/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://dharun.dev/changelog" rel="alternate" type="text/html"/>
   <id>https://dharun.dev/changelog</id>
-  <updated>2026-12-23T00:00:00+00:00</updated>
+  <updated>2026-12-23T13:00:00+00:00</updated>
   <icon>https://dharun.dev/favicon/favicon.png</icon>
   <author>
     <name>Dharun Ashokkumar</name>
     <uri>https://dharun.dev</uri>
   </author>
+
+  <entry>
+    <title>site: redrew the whole site: one dark sheet, ink-stamp drawings, a layout of its own for every page, and an ink that changes every time you refresh.</title>
+    <link href="https://dharun.dev/colophon" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-23-42</id>
+    <updated>2026-12-23T13:00:00+00:00</updated>
+    <summary>redrew the whole site: one dark sheet, ink-stamp drawings, a layout of its own for every page, and an ink that changes every time you refresh.</summary>
+    <category term="site"/>
+  </entry>
 
   <entry>
     <title>site: added box world: the same portfolio as a small open-world game. every project is a building you can walk up to, and there are seven silly games.</title>

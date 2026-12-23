@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>live charts of my server, api and github · dharun ashokkumar</title>
@@ -15,19 +15,16 @@
     <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
     <link rel="alternate" type="text/plain" title="plain-text version of this page" href="https://dharun.dev/txt/stats.txt">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#111214">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <!-- Stylesheets are linked individually and in cascade order. Link order is
-         cascade order; keep this order and keep page-scoped sheets after it. -->
     <link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="css/base.css">
-    <link rel="stylesheet" type="text/css" href="css/layout.css">
-    <link rel="stylesheet" type="text/css" href="css/components.css">
-    <link rel="stylesheet" type="text/css" href="css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="css/modules.css">
+    <link rel="stylesheet" href="css/type.css?v=1">
+    <link rel="stylesheet" href="css/ink.css?v=1">
+    <link rel="stylesheet" href="css/read.css?v=1">
+    <link rel="stylesheet" href="css/pages.css?v=1">
+    <link rel="stylesheet" href="css/parts.css?v=1">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dharun">
@@ -90,49 +87,17 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/marker-chart.css?v=3">
-    <link rel="stylesheet" href="css/bento.css?v=25">
-    <link rel="stylesheet" href="css/dark.css?v=11">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="post">
-      <div id="header">
-        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-            <li><a href="/world/">box world</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <main id="content" class="short-page" data-stats>
-        <header class="b-hero has-art">
-          <div class="tile b-title">
-            <h1>the numbers</h1>
-            <p class="page-meta">updated live · <span data-stats-fetched>drawn from my grafana and github, every 15 minutes.</span></p>
-            <p>these are the numbers i'd look at anyway, drawn in the same marker as the pictures on this site. the home server and india api numbers come from <a href="/homelab">my home server's</a> own grafana. the github ones come from github. nothing here is a screenshot: the charts are drawn in your browser from <a href="/api/stats">/api/stats</a> each time you open the page. each part also lives on its own page: <a href="/homelab#live">the home server</a>, <a href="/projects/india-api#usage">india api</a> and <a href="/opensource">open source</a>.</p>
-            <noscript><p class="mc-off">the charts are drawn by javascript, so with it off you'll only see the empty frames. the same numbers are at <a href="/api/stats">/api/stats</a> as json.</p></noscript>
-          </div>
-          <div class="tile b-art t-purple">
-            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/stats-board.svg" alt="a marker sketch of a board of small charts" width="480" height="360" decoding="async">
-          </div>
-        </header>
-
-        <div class="b-grid">
-          <section class="tile wide">
-<h2 id="homelab">the home server</h2>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content" class="paper wrap" data-stats><h1>the numbers</h1><p class="dateline">updated live · <span data-stats-fetched>drawn from my grafana and github, every 15 minutes.</span></p><div class="lead-in"><div><p>these are the numbers i'd look at anyway, drawn in the same ink as the pictures on this site. the home server and india api numbers come from <a href="/homelab">my home server's</a> own grafana. the github ones come from github. nothing here is a screenshot: the charts are drawn in your browser from <a href="/api/stats">/api/stats</a> each time you open the page. each part also lives on its own page: <a href="/homelab#live">the home server</a>, <a href="/projects/india-api#usage">india api</a> and <a href="/opensource">open source</a>.</p><noscript><p class="mc-off">the charts are drawn by javascript, so with it off you'll only see the empty frames. the same numbers are at <a href="/api/stats">/api/stats</a> as json.</p></noscript></div><img class="ink" src="img/ink/web.webp" alt="a spider beside its web, where the web is also a radar chart" width="1500" height="1000" fetchpriority="high" decoding="async"></div>
+<section><h2 id="homelab">the home server</h2>
         <p class="mc-off" data-off="homelab" hidden></p>
         <ul class="mc-tiles">
           <li class="mc-tile" data-tile="uptime"><span class="mc-v">…</span><span class="mc-l">up since the last power cut or reboot</span></li>
@@ -140,21 +105,17 @@
           <li class="mc-tile" data-tile="targets"><span class="mc-v">…</span><span class="mc-l">things prometheus is watching that answer</span></li>
           <li class="mc-tile" data-tile="size"><span class="mc-v">…</span><span class="mc-l">one machine, at home</span></li>
         </ul>
-        <figure class="mc-figure">
+        <div class="press"><figure class="mc-figure full">
           <figcaption><strong>cpu busy</strong>, last 7 days, averaged per hour, out of 32 threads. the bumps are mostly <a href="/projects/ds-labs">d's labs</a> sessions and <a href="/science">folding@home</a>.</figcaption>
           <div class="mc" data-mc="cpu"></div>
-        </figure>
-        <figure class="mc-figure">
+        </figure><figure class="mc-figure">
           <figcaption><strong>memory in use</strong>, last 7 days.</figcaption>
           <div class="mc" data-mc="mem"></div>
-        </figure>
-        <figure class="mc-figure">
-          <figcaption><strong>network</strong>, last 7 days, in megabits a second: in (the line with the purple under it) and out (peach).</figcaption>
+        </figure><figure class="mc-figure">
+          <figcaption><strong>network</strong>, last 7 days, in megabits a second: in (the line with the colour under it) and out (the plain one).</figcaption>
           <div class="mc" data-mc="net"></div>
-        </figure>
-          </section>
-          <section class="tile wide">
-<h2 id="api">india api</h2>
+        </figure></div></section>
+<section><h2 id="api">india api</h2>
         <p><a href="/projects/india-api">india api</a> is the free api for indian data at <a href="https://api.dharun.dev">api.dharun.dev</a>, served from the same machine. uptime checks are left out of every number here.</p>
         <p class="mc-off" data-off="api" hidden></p>
         <ul class="mc-tiles">
@@ -163,29 +124,23 @@
           <li class="mc-tile" data-tile="api-states"><span class="mc-v">…</span><span class="mc-l">indian states and union territories</span></li>
           <li class="mc-tile" data-tile="api-attacks"><span class="mc-v">…</span><span class="mc-l">attack probes turned away in 30 days</span></li>
         </ul>
-        <figure class="mc-figure">
+        <div class="press"><figure class="mc-figure full">
           <figcaption><strong>requests per day</strong>, last 30 days. hover a bar for the day.</figcaption>
           <div class="mc" data-mc="api-days"></div>
-        </figure>
-        <figure class="mc-figure">
+        </figure><figure class="mc-figure">
           <figcaption><strong>who's asking</strong>, last 30 days. the server sorts each request by its user agent.</figcaption>
           <div class="mc" data-mc="api-kinds"></div>
-        </figure>
-        <figure class="mc-figure">
+        </figure><figure class="mc-figure">
           <figcaption><strong>where from</strong>, last 30 days, the top countries.</figcaption>
           <div class="mc" data-mc="api-countries"></div>
-        </figure>
-        <figure class="mc-figure">
+        </figure><figure class="mc-figure">
           <figcaption><strong>busiest endpoints</strong>, last 30 days.</figcaption>
           <div class="mc" data-mc="api-routes"></div>
-        </figure>
-        <figure class="mc-figure">
-          <figcaption><strong>how fast it answers</strong>, last 7 days: the typical request (green) and the slowest one in twenty (grey).</figcaption>
+        </figure><figure class="mc-figure">
+          <figcaption><strong>how fast it answers</strong>, last 7 days: the typical request (in colour) and the slowest one in twenty (plain).</figcaption>
           <div class="mc" data-mc="api-speed"></div>
-        </figure>
-          </section>
-          <section class="tile wide">
-<h2 id="github">github</h2>
+        </figure></div></section>
+<section><h2 id="github">github</h2>
         <p class="mc-off" data-off="github" hidden></p>
         <ul class="mc-tiles">
           <li class="mc-tile" data-tile="gh-total"><span class="mc-v">…</span><span class="mc-l" data-gh-span>contributions in the last year</span></li>
@@ -193,56 +148,26 @@
           <li class="mc-tile" data-tile="gh-stars"><span class="mc-v">…</span><span class="mc-l">stars on them</span></li>
           <li class="mc-tile" data-tile="gh-followers"><span class="mc-v">…</span><span class="mc-l">followers</span></li>
         </ul>
-        <figure class="mc-figure">
-          <figcaption><strong>the calendar</strong>: one square a day, darker for busier. <a href="https://github.com/dharunashokkumar">my github profile</a> has the same one.</figcaption>
+        <div class="press"><figure class="mc-figure full">
+          <figcaption><strong>the calendar</strong>: one square a day, stronger for busier. <a href="https://github.com/dharunashokkumar">my github profile</a> has the same one.</figcaption>
           <div class="mc" data-mc="gh-cal"></div>
-        </figure>
-        <figure class="mc-figure">
+        </figure><figure class="mc-figure">
           <figcaption><strong>what kind</strong>, last year.</figcaption>
           <div class="mc" data-mc="gh-kinds"></div>
-        </figure>
-        <figure class="mc-figure">
+        </figure><figure class="mc-figure">
           <figcaption><strong>languages</strong>: the main language of each public repository of my own. <a href="/opensource">open source</a> has the pull requests.</figcaption>
           <div class="mc" data-mc="gh-langs"></div>
-        </figure>
-        <figure class="mc-figure">
+        </figure><figure class="mc-figure">
           <figcaption><strong>last pushed</strong>: the six repositories i touched most recently.</figcaption>
           <div class="mc" data-mc="gh-recent"></div>
-        </figure>
-          </section>
-          <section class="tile wide">
-<h2 id="how">how it's made</h2>
-        <p>a small cloudflare function asks grafana for a fixed list of queries, with a token that can only read. nothing in the request reaches those queries, and only totals come back: no addresses, no keys, no query strings. it asks github too, then keeps the answer for 15 minutes. the drawing is under 400 lines of plain javascript that wobbles each line the way the marker sketches do, seeded so the same numbers draw the same way.</p>
-          </section>
-        </div>
-        <nav class="related" aria-label="related">
-          <h2>read next</h2>
-          <ul>
-            <li><a href="/homelab">the homelab: the machine these numbers come from</a></li>
-            <li><a href="/projects/india-api">india api: what it serves and why</a></li>
-            <li><a href="/science">folding@home and boinc on the same machine</a></li>
-          </ul>
-        </nav>
-
-      </main>
-      <div id="footer">
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-          </ul>
-        </nav>
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-      </div>
-    </div>
-    <script src="js/marker-chart.js" defer></script>
-    <script src="js/stats.js?v=3" defer></script>
-    <script src="js/shell.js" defer></script>
-    <script src="js/theme.js?v=2" defer></script>
-    <script src="js/pack.js?v=1" defer></script>
-  </body>
+        </figure></div></section>
+<section><h2 id="how">how it's made</h2>
+        <p>a small cloudflare function asks grafana for a fixed list of queries, with a token that can only read. nothing in the request reaches those queries, and only totals come back: no addresses, no keys, no query strings. it asks github too, then keeps the answer for 15 minutes. the drawing is under 400 lines of plain javascript that wobbles each line a little, the way a hand would, seeded so the same numbers draw the same way.</p></section>
+</main><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="img/ink/tower-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/homelab">the homelab: the machine these numbers come from</a></li><li><img class="ink" src="img/ink/api-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/india-api">india api: what it serves and why</a></li><li><img class="ink" src="img/ink/crane-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/science">folding@home and boinc on the same machine</a></li></ul></nav>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="js/marker-chart.js?v=4" defer></script>
+<script src="js/stats.js?v=4" defer></script>
+<script src="js/shell.js" defer></script>
+<script src="js/ink.js" defer></script>
+</body>
 </html>

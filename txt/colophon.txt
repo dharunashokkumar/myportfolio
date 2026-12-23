@@ -5,22 +5,22 @@ hand-written html, css and a little javascript. no framework, no build
 step, no dependencies. the repository is the website. view source; it's
 meant to be read.
 
-type: merriweather, self-hosted. lowercase. greys, plus a highlighter
-yellow and a gold. pages sit in white tiles on a warm grey ground;
-a few tiles and the drawings take soft pastels, never the text.
-one shadow. almost no animation.
+type: merriweather, self-hosted. lowercase. one dark theme: one sheet,
+one light ink and one coloured ink. there are seven coloured inks, and
+a refresh picks a new one. the drawings are made to look stamped, like
+an old science book printed with a single ink.
 
 what a page weighs (gzip -9, from the repository)
 
-page                html       css        js  with font
-home              8.2 kb   20.9 kb    4.8 kb   129.2 kb
-d's labs          5.3 kb   20.9 kb    3.5 kb   125.0 kb
-an explainer      5.0 kb   21.6 kb    2.8 kb   124.7 kb
-a reflection      2.7 kb   20.9 kb    2.8 kb   121.8 kb
-now               2.7 kb   20.9 kb    2.8 kb   121.7 kb
+page               html       css       js     drawing   with font
+home             7.8 kb   11.5 kb   6.2 kb     62.4 kb    183.1 kb
+d's labs         5.9 kb    7.1 kb   4.6 kb    107.3 kb    220.3 kb
+an explainer     5.9 kb    7.1 kb   3.9 kb     44.9 kb    157.1 kb
+a reflection     3.3 kb    7.1 kb   3.9 kb     61.0 kb    170.7 kb
+now              3.3 kb   14.3 kb   3.9 kb     90.9 kb    207.6 kb
 
 refuses to: track you across sites, load fonts or css from a third
-party, animate for decoration, or need javascript to be read.
+party, scroll-jack, or need javascript to be read.
 
 --
 html version: https://dharun.dev/colophon

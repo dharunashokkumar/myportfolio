@@ -38,11 +38,11 @@
   const lanesEl = document.createElement('div');
   lanesEl.className = 'pw-lanes';
   const art = document.createElement('img');
-  art.className = 'pw-art';
-  art.src = '/img/sketch/home-server.svg';
+  art.className = 'pw-art ink';
+  art.src = '/img/ink/tower-sm.webp';
   art.alt = '';
-  art.width = 480;
-  art.height = 360;
+  art.width = 520;
+  art.height = 347;
   stage.append(art, clock, lanesEl, phone);
 
   const rows = lanes.map((l) => {

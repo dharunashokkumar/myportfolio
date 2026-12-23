@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-		<script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+		<script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 
 		<title>contact: email, github and linkedin · dharun ashokkumar</title>
@@ -12,26 +12,18 @@
 		<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 		<link rel="canonical" href="https://dharun.dev/contact">
 
-		<meta name="theme-color" content="#ffffff">
+		<meta name="theme-color" content="#111214">
 		<meta name="mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-capable" content="yes">
-		<meta name="apple-mobile-web-app-status-bar-style" content="default">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black">
 
 		<link rel="icon" href="/favicon/favicon.png">
 		<link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-		<!-- Stylesheets are linked individually and in cascade order. They used to be
-		     one link to css/main.css, which @import-ed the five partials; @import is
-		     invisible to the preload scanner, so each file was only discovered after
-		     its parent parsed - five serial round trips of render-blocking CSS to
-		     deliver ~10 KB. Link order is cascade order, so this is equivalent.
-		     Keep this order. -->
 		<link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-		<link rel="stylesheet" type="text/css" href="css/fonts.css">
-		<link rel="stylesheet" type="text/css" href="css/base.css">
-		<link rel="stylesheet" type="text/css" href="css/layout.css">
-		<link rel="stylesheet" type="text/css" href="css/components.css">
-		<link rel="stylesheet" type="text/css" href="css/responsive.css">
-		<link rel="stylesheet" type="text/css" href="css/modules.css">
+    <link rel="stylesheet" href="css/type.css?v=1">
+    <link rel="stylesheet" href="css/ink.css?v=1">
+    <link rel="stylesheet" href="css/read.css?v=1">
+    <link rel="stylesheet" href="css/pages.css?v=1">
 
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Dharun" />
@@ -116,134 +108,21 @@
 			]
 		}
 		</script>
-	  <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/bento.css?v=25">
-    <link rel="stylesheet" href="css/dark.css?v=11">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-	<body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-		<div id="container" class="contact-page">
-			<div id="header">
-				<p class="site-name">
-					<a href="https://dharun.dev">Dharun Ashokkumar</a>
-				</p>
-				<nav>
-					<ul>
-						<li><a href="/">home</a></li>
-						<li><a href="projects">projects</a></li>
-						<li><a href="reflections">reflections</a></li>
-						<li><a href="resume">resume</a></li>
-						<li><a href="about">about</a></li>
-						<li><a href="contact" id="active_page">contact</a></li>
-						<li><a href="/world/">box world</a></li>
-					</ul>
-				</nav>
-			</div>
-
-			<div id="content" class="contact-content">
-				<header class="b-hero has-art">
-          <div class="tile b-title c-intro">
-            <h1>contact</h1>
-            <p class="lede">write to me about backend or infrastructure work, open-source collaboration, a freelance project, or just to say hello. i usually reply within 24&ndash;48 hours.</p>
-            <div class="c-mail">
-              <span class="kick">email is the best way</span>
-              <a class="c-addr" href="mailto:me@dharun.dev?subject=Hello%20Dharun">me@dharun.dev</a>
-              <p>or <a href="mailto:dharun.dak@gmail.com?subject=Hello%20Dharun">dharun.dak@gmail.com</a></p>
-            </div>
-            <div class="btns">
-              <a class="solid" href="mailto:me@dharun.dev?subject=Hello%20Dharun">write an email &rarr;</a>
-              <a href="#support">buy me a coffee</a>
-            </div>
-          </div>
-          <div class="tile b-art t-peach">
-            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/contact-envelope.svg" alt="a marker sketch of an envelope" width="480" height="360" decoding="async">
-          </div>
-        </header>
-
-        <h2 class="c-sr">elsewhere</h2>
-        <div class="c-grid">
-          <section class="tile click c-gh">
-            <span class="kick">github</span>
-            <h3><a href="https://github.com/dharunashokkumar" target="_blank" rel="noopener noreferrer">dharunashokkumar</a></h3>
-            <p>source code, open-source contributions and project repositories.</p>
-            <span class="go" aria-hidden="true">&nearr;</span>
-          </section>
-          <section class="tile click t-blue c-li">
-            <span class="kick">linkedin</span>
-            <h3><a href="https://linkedin.com/in/dharunashokkumar" target="_blank" rel="noopener noreferrer">dharunashokkumar</a></h3>
-            <p>work history, and a message if you'd rather not email.</p>
-            <span class="go" aria-hidden="true">&nearr;</span>
-          </section>
-          <section class="tile click c-x">
-            <span class="kick">twitter / x</span>
-            <h3><a href="https://twitter.com/dharuna457" target="_blank" rel="noopener noreferrer">dharuna457</a></h3>
-            <p>quick updates and tech thoughts.</p>
-            <span class="go" aria-hidden="true">&nearr;</span>
-          </section>
-          <section class="tile click t-purple c-ig">
-            <span class="kick">instagram</span>
-            <h3><a href="https://instagram.com/dharun_._ashok" target="_blank" rel="noopener noreferrer">dharun_._ashok</a></h3>
-            <p>personal updates and photos.</p>
-            <span class="go" aria-hidden="true">&nearr;</span>
-          </section>
-
-          <section class="tile c-help">
-            <h2>good reasons to write</h2>
-            <ul class="rows">
-              <li><b>backend services and apis</b>freelance or otherwise: go, rust and c, built to keep running.</li>
-              <li><b>linux and self-hosting</b>servers, docker, proxmox and cloudflare tunnels.</li>
-              <li><b>open-source collaboration</b>contributing to a project, or building one together.</li>
-              <li><b>security labs</b>linux, security and devops environments like <a href="projects/ds-labs">d's labs</a>.</li>
-              <li><b>technical writing</b>documentation, guides and write-ups.</li>
-            </ul>
-          </section>
-
-          <section class="tile t-green c-where">
-            <h2>where and when</h2>
-            <p>based in <strong>india</strong> (ist, utc+5:30). happy to work remotely across time zones.</p>
-            <p>models and datasets live on <a href="https://huggingface.co/dharunashokkumar" target="_blank" rel="noopener noreferrer">hugging face</a>.</p>
-            <ul class="chips">
-              <li>freelance</li>
-              <li>internships</li>
-              <li>open source</li>
-            </ul>
-            <p class="c-more">or read first: <a href="projects">projects</a> &middot; <a href="reflections">reflections</a> &middot; <a href="opensource">open source</a></p>
-          </section>
-
-          <section class="tile t-yellow c-coffee" id="support">
-            <h2>support my work</h2>
-            <p>everything i build here is free. if something i made helped you, you can buy me a coffee. payments go through razorpay (upi, cards, netbanking).</p>
-            <div class="c-pay">
-              <div class="btns"><a class="solid" href="https://rzp.io/rzp/sA08gJZH" target="_blank" rel="noopener noreferrer">buy me a coffee &rarr;</a></div>
-              <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_Tot5ag4N4f3YQ9" async></script></form>
-            </div>
-          </section>
-        </div>
-
-			</div>
-
-			<div id="footer">
-				<p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
-				<nav>
-					<ul>
-						<li><a href="/">home</a></li>
-						<li><a href="projects">projects</a></li>
-						<li><a href="reflections">reflections</a></li>
-						<li><a href="resume">resume</a></li>
-						<li><a href="about">about</a></li>
-						<li><a href="contact">contact</a></li>
-					</ul>
-				</nav>
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-			</div>
-		</div>
-
-	  <script src="js/shell.js" defer></script>
-
-	  <script src="js/theme.js?v=2" defer></script>
-  </body>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact" aria-current="page">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content" class="wrap"><div class="postcard"><section><h1>contact</h1><p class="lede">write to me about backend or infrastructure work, open-source collaboration, a freelance project, or just to say hello. i usually reply within 24&ndash;48 hours.</p><h2>good reasons to write</h2><ul class="reasons text"><li><b>backend services and apis</b>freelance or otherwise: go, rust and c, built to keep running.</li><li><b>linux and self-hosting</b>servers, docker, proxmox and cloudflare tunnels.</li><li><b>open-source collaboration</b>contributing to a project, or building one together.</li><li><b>security labs</b>linux, security and devops environments like <a href="/projects/ds-labs">d's labs</a>.</li><li><b>technical writing</b>documentation, guides and write-ups.</li></ul></section>
+<section><span class="stamp"><img class="ink" src="img/ink/post.webp" alt="a swift carrying a letter, and a postage stamp with a wren on it" width="1500" height="1000" fetchpriority="high" decoding="async"></span><h2>email is the best way</h2><ul class="address"><li><a href="mailto:me@dharun.dev?subject=Hello%20Dharun"><span>email</span><b>me@dharun.dev</b></a></li><li><a href="mailto:dharun.dak@gmail.com?subject=Hello%20Dharun"><span>or</span><b>dharun.dak@gmail.com</b></a></li><li><a href="https://github.com/dharunashokkumar" target="_blank" rel="noopener noreferrer"><span>github</span><b>dharunashokkumar</b><small>source code, open-source contributions and project repositories.</small></a></li><li><a href="https://linkedin.com/in/dharunashokkumar" target="_blank" rel="noopener noreferrer"><span>linkedin</span><b>dharunashokkumar</b><small>work history, and a message if you'd rather not email.</small></a></li><li><a href="https://twitter.com/dharuna457" target="_blank" rel="noopener noreferrer"><span>twitter / x</span><b>dharuna457</b><small>quick updates and tech thoughts.</small></a></li><li><a href="https://instagram.com/dharun_._ashok" target="_blank" rel="noopener noreferrer"><span>instagram</span><b>dharun_._ashok</b><small>personal updates and photos.</small></a></li></ul></section></div>
+<div class="under"><section class="text"><h2>where and when</h2><p>based in <strong>india</strong> (ist, utc+5:30). happy to work remotely across time zones.</p><p>models and datasets live on <a href="https://huggingface.co/dharunashokkumar" target="_blank" rel="noopener noreferrer">hugging face</a>.</p><p>or read first: <a href="/projects">projects</a> &middot; <a href="/reflections">reflections</a> &middot; <a href="/opensource">open source</a></p></section>
+<section id="support"><h2>support my work</h2><p>everything i build here is free. if something i made helped you, you can buy me a coffee. payments go through razorpay (upi, cards, netbanking).</p><div class="pay"><a class="pill" href="https://rzp.io/rzp/sA08gJZH" target="_blank" rel="noopener noreferrer">buy me a coffee →</a><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_Tot5ag4N4f3YQ9" async></script></form></div></section></div></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="js/shell.js" defer></script>
+<script src="js/ink.js" defer></script>
+</body>
 </html>

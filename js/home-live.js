@@ -1,6 +1,6 @@
 // the "numbers, live" tile on the home page. reads /api/stats (the same pages function behind
 // /stats, cached at the edge for 15 minutes) and swaps the written numbers for live ones.
-// while it loads, the four numbers show as plain placeholder blocks (css/bento.css, .is-loading).
+// while it loads, the four numbers show as plain placeholder blocks (css/pages.css, .is-loading).
 // without javascript, or if the call fails or takes over 8 seconds, the numbers written in the html stay.
 // output goes in with textContent only.
 (function () {

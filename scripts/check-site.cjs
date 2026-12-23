@@ -37,7 +37,8 @@ for (const m of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
 }
 
 // ---- per-page head checks -----------------------------------------------------
-const STYLES = ['fonts.css', 'base.css', 'layout.css', 'components.css', 'responsive.css', 'modules.css'];
+const sheetName = (h) => path.posix.basename(h.split('?')[0]);
+const STYLES = ['type.css', 'ink.css'];
 const titles = new Map();
 const descs = new Map();
 const attr = (html, re) => (html.match(re) || [])[1];
@@ -47,16 +48,19 @@ for (const f of allPages) {
   const head = (html.match(/<head>([\s\S]*?)<\/head>/) || [])[1] || '';
   const dir = path.posix.dirname(f);
 
-  // the six global stylesheets, in order, after the font preload
+  // the two shared stylesheets, in order, after the font preload
   const sheets = [...head.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
-  const globals = sheets.filter((h) => STYLES.includes(path.posix.basename(h)));
-  if (globals.map((h) => path.posix.basename(h)).join() !== STYLES.join()) err(f, `global stylesheets missing or out of order: ${globals.join(', ')}`);
-  const firstGlobal = sheets.findIndex((h) => STYLES.includes(path.posix.basename(h)));
-  sheets.forEach((h, i) => { if (!STYLES.includes(path.posix.basename(h)) && i < firstGlobal) err(f, `${h} is linked before the global stylesheets`); });
+  const globals = sheets.filter((h) => STYLES.includes(sheetName(h)));
+  if (globals.map((h) => sheetName(h)).join() !== STYLES.join()) err(f, `global stylesheets missing or out of order: ${globals.join(', ')}`);
+  const firstGlobal = sheets.findIndex((h) => STYLES.includes(sheetName(h)));
+  sheets.forEach((h, i) => { if (!STYLES.includes(sheetName(h)) && i < firstGlobal) err(f, `${h} is linked before the global stylesheets`); });
   const preload = head.indexOf('merriweather-latin-normal.woff2');
   if (preload < 0) err(f, 'missing the roman font preload');
-  else if (preload > head.indexOf('css/fonts.css')) err(f, 'font preload should come before the stylesheets');
+  else if (preload > head.indexOf('css/type.css')) err(f, 'font preload should come before the stylesheets');
   if (/@import\s+(url\(|["'])/.test(head)) err(f, '@import in <head>');
+  if (!head.includes('setAttribute("data-ink"') || head.indexOf('data-ink') > head.indexOf('css/type.css')) err(f, 'the ink script should be in <head>, before the stylesheets');
+  if (!html.includes('data-inks') || !/js\/ink\.js/.test(html)) err(f, 'missing the ink dots (data-inks and js/ink.js)');
+  for (const m of html.matchAll(/<img class="ink[^>]*>/g)) if (!/ alt="/.test(m[0]) || !/ width="\d+" height="\d+"/.test(m[0])) err(f, `drawing without alt, width or height: ${m[0].slice(0, 80)}`);
   if (!head.includes('src="https://stats.dharun.dev/script.js"') || !head.includes('data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6"')) err(f, 'missing the umami tag in <head>');
 
   // json-ld must parse
@@ -179,7 +183,7 @@ function walk(dir) {
   for (const ent of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
     const rel = dir === '.' ? ent.name : `${dir}/${ent.name}`;
     if (ent.isDirectory()) { if (!SKIP_DIRS.has(ent.name)) walk(rel); continue; }
-    if (!TEXT.test(ent.name) || rel === 'CLAUDE.md' || rel === 'README.md' || rel === 'scripts/check-site.cjs') continue;
+    if (!TEXT.test(ent.name) || rel === 'CLAUDE.md' || rel === 'AGENTS.md' || rel === 'README.md' || rel === 'scripts/check-site.cjs') continue;
     const text = read(rel);
     for (const [re, what] of BANNED) {
       if (!re.test(text)) continue;

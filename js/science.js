@@ -1,7 +1,7 @@
 // /science: fills the live folding@home rows from /api/science (a pages function
 // that reads f@h's public donor stats). Without javascript, or if the call fails,
 // the static text written in the html stays. While it loads, the two live figures show as
-// plain placeholder blocks (css/marker-chart.css, .mc-wait); after 10 seconds without an
+// plain placeholder blocks (css/parts.css, .mc-wait); after 10 seconds without an
 // answer they give up and say so. Output goes in with textContent only.
 (function () {
   var box = document.querySelector('[data-sci]');
@@ -11,7 +11,7 @@
     var el = box.querySelector('[data-sci-' + name + ']');
     if (el) el.textContent = text;
   }
-  // draw the marker frames (js/marker-chart.js) once the numbers are in, and on resize
+  // mark the tiles as filled (js/marker-chart.js) once the numbers are in, and on resize
   var COLOURS = { score: 'blue', wus: 'green', rank: 'yellow', threads: 'grey' };
   function frames() {
     if (!window.MarkerChart) return;

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>homelab: the server at home that runs d's labs · dharun ashokkumar</title>
@@ -15,19 +15,16 @@
     <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
     <link rel="alternate" type="text/plain" title="plain-text version of this page" href="https://dharun.dev/txt/homelab.txt">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#111214">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <!-- Stylesheets are linked individually and in cascade order. Link order is
-         cascade order; keep this order and keep page-scoped sheets after it. -->
     <link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="css/base.css">
-    <link rel="stylesheet" type="text/css" href="css/layout.css">
-    <link rel="stylesheet" type="text/css" href="css/components.css">
-    <link rel="stylesheet" type="text/css" href="css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="css/modules.css">
+    <link rel="stylesheet" href="css/type.css?v=1">
+    <link rel="stylesheet" href="css/ink.css?v=1">
+    <link rel="stylesheet" href="css/read.css?v=1">
+    <link rel="stylesheet" href="css/pages.css?v=1">
+    <link rel="stylesheet" href="css/parts.css?v=1">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dharun">
@@ -84,58 +81,22 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="css/editorial.css">
-    <link rel="stylesheet" href="css/marker-chart.css?v=3">
-    <link rel="stylesheet" href="css/bento.css?v=25">
-    <link rel="stylesheet" href="css/dark.css?v=11">
-    <link rel="stylesheet" href="css/live.css?v=4">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="post">
-      <div id="header">
-        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-            <li><a href="/world/">box world</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <main id="content" class="short-page">
-        <header class="b-hero has-art">
-          <div class="tile b-title">
-            <h1>the homelab</h1>
-            <p class="page-meta">updated <time datetime="2026-12-03">3 december 2026</time> · one machine, at my family's home, two thousand kilometres from where i study.</p>
-            <p>this is the inventory, not a sketch. it's the box that runs <a href="/projects/ds-labs">d's labs</a>, <a href="/projects/india-api">india api</a> and about thirty other guests. <a href="/reflections/home-server">the build story, with a video, is here</a>.</p>
-          </div>
-          <div class="tile b-art t-peach">
-            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/home-server.svg" alt="a marker sketch of a home server tower with a plant on top" width="480" height="360" decoding="async">
-          </div>
-        </header>
-
-        <div class="b-grid">
-          <section class="tile wide">
-<h2 id="status">status</h2>
-        <p class="status-line" data-lab-status>this line fills in from the server's own grafana when javascript is on. the incidents below are the honest record either way.</p>
-          </section>
-          <section class="tile wide">
-<h2 id="power-cut">cut the power</h2>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><header class="split-head wrap"><div><h1>the homelab</h1><p class="page-meta">updated <time datetime="2026-12-03">3 december 2026</time> · one machine, at my family's home, two thousand kilometres from where i study.</p><p>this is the inventory, not a sketch. it's the box that runs <a href="/projects/ds-labs">d's labs</a>, <a href="/projects/india-api">india api</a> and about thirty other guests. <a href="/reflections/home-server">the build story, with a video, is here</a>.</p></div><img class="ink" src="img/ink/tower.webp" alt="a cat sitting on a warm server, beside a temperature curve that levels off" width="1500" height="1000" fetchpriority="high" decoding="async"></header>
+<div class="rack"><section><div class="ear" aria-hidden="true"><b>u1</b><i></i><i></i></div><div class="text"><h2 id="status">status</h2>
+        <p class="status-line" data-lab-status>this line fills in from the server's own grafana when javascript is on. the incidents below are the honest record either way.</p></div></section>
+<section><div class="ear" aria-hidden="true"><b>u2</b><i></i><i></i></div><div class="text"><h2 id="power-cut">cut the power</h2>
         <p>the server has no ups, so every power cut is a hard power-off, and it has to come back without me. try it.</p>
-        <div data-power><p>after a power cut, twenty-two guests come back in fifty-three seconds. before the fix in october 2026, a cold boot took up to thirteen minutes.</p></div>
-          </section>
-          <section class="tile wide">
-<h2 id="live">the last 7 days</h2>
+        <div data-power class="try-it"><p>after a power cut, twenty-two guests come back in fifty-three seconds. before the fix in october 2026, a cold boot took up to thirteen minutes.</p></div></div></section>
+<section><div class="ear" aria-hidden="true"><b>u3</b><i></i><i></i></div><div class="text"><h2 id="live">the last 7 days</h2>
         <p>drawn live from the server's own grafana, every 15 minutes. the same numbers, with india api and github beside them, are on <a href="/stats">the stats page</a>.</p>
         <p class="mc-off" data-off="homelab" hidden></p>
         <ul class="mc-tiles">
@@ -153,13 +114,11 @@
           <div class="mc" data-mc="mem"></div>
         </figure>
         <figure class="mc-figure">
-          <figcaption><strong>network</strong>, in megabits a second: in (the line with the purple under it) and out (peach).</figcaption>
+          <figcaption><strong>network</strong>, in megabits a second: in (the line with the colour under it) and out (the plain one).</figcaption>
           <div class="mc" data-mc="net"></div>
-        </figure>
-          </section>
-          <section class="tile wide">
-<h2 id="machine">the machine</h2>
-        <dl class="label-rows two-col">
+        </figure></div></section>
+<section><div class="ear" aria-hidden="true"><b>u4</b><i></i><i></i></div><div class="text"><h2 id="machine">the machine</h2>
+        <dl class="label-rows two">
           <div><dt>cpu</dt><dd>intel core i9-14900k, 8 performance and 16 efficiency cores. its built-in graphics mean no graphics card.</dd></div>
           <div><dt>board</dt><dd>gigabyte b760m ds3h, micro-atx. its power stage is the weak point, not the cpu.</dd></div>
           <div><dt>memory</dt><dd>32 gb ddr4-3200, two sticks.</dd></div>
@@ -170,12 +129,10 @@
           <div><dt>case</dt><dd>msi mag forge 120a.</dd></div>
           <div><dt>network</dt><dd>2.5 gbe to a home fibre line whose public address changes whenever it likes, and whose isp blocks inbound web ports.</dd></div>
           <div><dt>ups</dt><dd>none for the server, so every power cut is a hard power-off. the fibre router has a small battery of its own.</dd></div>
-        </dl>
-          </section>
-          <section class="tile wide">
-<h2 id="diagram">how it fits together</h2>
+        </dl></div></section>
+<section><div class="ear" aria-hidden="true"><b>u5</b><i></i><i></i></div><div class="text"><h2 id="diagram">how it fits together</h2>
         <p>top to bottom, the way a request travels, and everything that runs inside. pick a part to read about it. no addresses, on purpose.</p>
-        <div data-map>
+        <div data-map class="try-it">
 <dl class="label-rows">
           <div><dt>cloudflare</dt><dd>between the internet and the house. tunnels go out from the house, so no inbound port is needed. a login sits in front of anything sensitive.</dd></div>
           <div><dt>proxmox ve</dt><dd>the host.</dd></div>
@@ -191,22 +148,18 @@
           <div><dt>science</dt><dd>folding@home and boinc, switched on when i want them, at the lowest priority on the machine. <a href="/science">live folding stats and how it's set up</a>.</dd></div>
           <div><dt>monitoring</dt><dd>prometheus, grafana, loki and uptime kuma inside, and a small check from outside that pushes exactly two alerts on a power cut: down, and back.</dd></div>
         </dl>
-        </div>
-          </section>
-          <section class="tile wide">
-<h2 id="rules">the rules it runs by</h2>
+        </div></div></section>
+<section><div class="ear" aria-hidden="true"><b>u6</b><i></i><i></i></div><div class="text"><h2 id="rules">the rules it runs by</h2>
         <ul>
           <li>every change must be safe to make from two thousand kilometres away.</li>
           <li>there are always two independent ways in, and i never change both in one session.</li>
           <li>risky network changes run behind a ten-minute dead-man switch that undoes itself.</li>
           <li>a power cut is a normal event: the bios powers on when mains returns, every disk is ext4 with safe caching, every database has fsync on.</li>
           <li>a backup only counts once a restore has worked.</li>
-        </ul>
-          </section>
-          <section class="tile wide">
-<h2 id="incidents">incidents</h2>
+        </ul></div></section>
+<section><div class="ear" aria-hidden="true"><b>u7</b><i></i><i></i></div><div class="text"><h2 id="incidents">incidents</h2>
         <p>every outage and what caused it, newest first. short and honest.</p>
-        <table class="plain">
+        <div class="scroll"><table>
           <thead><tr><th scope="col">when</th><th scope="col">what happened</th><th scope="col">the fix</th></tr></thead>
           <tbody>
             <tr><td>week of 21 oct 2026</td><td>several real power cuts in the week i moved out.</td><td>none needed. it came back on its own every time.</td></tr>
@@ -216,41 +169,15 @@
             <tr><td>oct 2026</td><td>my ai assistant deleted the server's <code>/dev/null</code> with a stray command, and ssh died with it. only the physical console could fix it.</td><td>a guard that blocks destructive commands, and a timer that recreates the file within thirty seconds.</td></tr>
             <tr><td>oct 2026</td><td>cold boots took up to thirteen minutes. multi-mount protection waited about forty-two seconds per container after an unclean stop.</td><td>turned it off and reordered the boot. twenty-two guests now come back in fifty-three seconds.</td></tr>
           </tbody>
-        </table>
-          </section>
-        </div>
-        <nav class="related" aria-label="related">
-          <h2>read next</h2>
-          <ul>
-            <li><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li>
-            <li><a href="/reflections/home-server">a home server that runs without me</a></li>
-            <li><a href="/science">folding@home and boinc on this server</a></li>
-            <li><a href="/uses">everything i use</a></li>
-          </ul>
-        </nav>
-
-      </main>
-      <div id="footer">
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-          </ul>
-        </nav>
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-      </div>
-    </div>
-    <script src="js/marker-chart.js" defer></script>
-    <script src="js/stats.js?v=3" defer></script>
-    <script src="js/shell.js" defer></script>
-    <script src="js/theme.js?v=2" defer></script>
-    <script src="js/pack.js?v=1" defer></script>
-  <script defer src="js/sk.js?v=1"></script>
-<script defer src="js/map.js?v=1"></script>
-<script defer src="js/power.js?v=1"></script>
+        </table></div></div></section>
+</div><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="img/ink/tunnel-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li><li><img class="ink" src="img/ink/home-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/reflections/home-server">a home server that runs without me</a></li><li><img class="ink" src="img/ink/crane-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/science">folding@home and boinc on this server</a></li><li><img class="ink" src="img/ink/tools-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/uses">everything i use</a></li></ul></nav></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="js/marker-chart.js?v=4" defer></script>
+<script src="js/stats.js?v=4" defer></script>
+<script src="js/sk.js?v=2" defer></script>
+<script src="js/map.js?v=2" defer></script>
+<script src="js/power.js?v=2" defer></script>
+<script src="js/shell.js" defer></script>
+<script src="js/ink.js" defer></script>
 </body>
 </html>

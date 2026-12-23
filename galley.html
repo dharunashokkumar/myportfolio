@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
   <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -12,21 +12,11 @@
 
 
 
-    <!-- Stylesheets are linked individually and in cascade order. They used to be
-         one link to css/main.css, which @import-ed the five partials; @import is
-         invisible to the preload scanner, so each file was only discovered after
-         its parent parsed - five serial round trips of render-blocking CSS to
-         deliver ~10 KB. Link order is cascade order, so this is equivalent.
-         Keep this order. -->
     <link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="css/base.css">
-    <link rel="stylesheet" type="text/css" href="css/layout.css">
-    <link rel="stylesheet" type="text/css" href="css/components.css">
-    <link rel="stylesheet" type="text/css" href="css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="css/modules.css">
-    <link rel="stylesheet" href="css/bento.css?v=25">
-    <link rel="stylesheet" href="css/dark.css?v=11">
+    <link rel="stylesheet" href="css/type.css?v=1">
+    <link rel="stylesheet" href="css/ink.css?v=1">
+    <link rel="stylesheet" href="css/read.css?v=1">
+    <link rel="stylesheet" href="css/pages.css?v=1">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -37,7 +27,7 @@
     <meta property="og:image" content="https://dharun.dev/img/og/galley.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="galley: small browser experiments, with a marker sketch of a jar of pencils">
+    <meta property="og:image:alt" content="galley: small browser experiments">
     <meta property="og:locale" content="en_GB">
 
     <!-- Twitter Card -->
@@ -85,357 +75,38 @@
     }
     </script>
   </head>
-  <body>
-    <div id="container" class="projects-page"><div id="header">
-	<p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p><nav>
-	<ul><li>
-				<a href="/">home</a>
-			</li><li>
-				<a href="projects">projects</a>
-			</li><li>
-				<a href="reflections">reflections</a>
-			</li><li>
-				<a href="resume">resume</a>
-			</li><li>
-				<a href="about">about</a>
-			</li><li>
-				<a href="contact">contact</a>
-			</li><li>
-        <a href="/world/">box world</a>
-      </li></ul>
-</nav>
-</div><div id="content">
-        <header class="b-hero has-art">
-          <div class="tile b-title">
-            <h1>experiments</h1>
-            <p class="list-note">most recently added first. each one is a single static file — open the link to run it.</p>
-            <div class="lede"><p>a galley of small, self-contained browser experiments — one page, one idea each. ui sketches, shaders, dashboards, interaction studies.</p></div>
-          </div>
-          <div class="tile b-art t-green">
-            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="img/sketch/galley-jar.svg" alt="a marker sketch of a jar of small experiments" width="480" height="360" decoding="async">
-          </div>
-        </header>
-
-        <ul class="archive thumblist">
-<li>
-  <a href="/galley/vivarium">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Vivarium" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">vivarium</span>
-      <span class="date">2026</span>
-      <span class="excerpt">a closed 500×500 ecology — seed it, then watch it find equilibrium or collapse.</span>
-      <span class="categories tags">simulation,&nbsp;generative</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/starlit-void">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="StarlitVoid" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">starlit void</span>
-      <span class="date">2026</span>
-      <span class="excerpt">a geocities-era personal homepage — midi, marquees, and best viewed at 1024×768.</span>
-      <span class="categories tags">retro web,&nbsp;nostalgia</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/self-critiquing-page">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Self-Critiquing Page" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">self-critiquing page</span>
-      <span class="date">2026</span>
-      <span class="excerpt">a glossy saas landing page that marks up its own marketing copy with honest, cynical footnotes.</span>
-      <span class="categories tags">satire,&nbsp;web</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/city-from-a-seed">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="City from a Seed" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">city from a seed</span>
-      <span class="date">2026</span>
-      <span class="excerpt">click anywhere to drop a seed and watch a whole procedural city grow outward from it.</span>
-      <span class="categories tags">generative,&nbsp;canvas</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/liquid-menu">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Liquid Menu" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">liquid menu</span>
-      <span class="date">2026</span>
-      <span class="excerpt">navigation that smears and reflows like ink between options.</span>
-      <span class="categories tags">ui pattern,&nbsp;micro-interaction</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/poster-generator">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Gig Poster Generator" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">gig poster generator</span>
-      <span class="date">2026</span>
-      <span class="excerpt">randomised gig-poster generator — typefaces, layout, ink, and ornamentation rerolled on demand.</span>
-      <span class="categories tags">typography,&nbsp;generative</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/iridescent-tarot">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Iridescent Tarot" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">iridescent tarot</span>
-      <span class="date">2026</span>
-      <span class="excerpt">a tarot deck with iridescent foil backs and a slow shimmer on hover.</span>
-      <span class="categories tags">graphics,&nbsp;animation</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/installer">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Aurora OS Installer" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">aurora os installer</span>
-      <span class="date">2026</span>
-      <span class="excerpt">fictional operating-system installer flow — partitions, account setup, finishing touches.</span>
-      <span class="categories tags">ux flow,&nbsp;product design</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/shader-wallpapers">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Shader Wallpapers" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">shader wallpapers</span>
-      <span class="date">2026</span>
-      <span class="excerpt">fragment-shader wallpapers running live in the browser. pick one as your background.</span>
-      <span class="categories tags">graphics,&nbsp;glsl</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/organic-loaders">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Organic Loaders" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">organic loaders</span>
-      <span class="date">2026</span>
-      <span class="excerpt">twenty hand-tuned loading spinners with a soft, slightly biological feel.</span>
-      <span class="categories tags">ui pattern,&nbsp;animation</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/satisfying-buttons">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Satisfying Buttons" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">satisfying buttons</span>
-      <span class="date">2026</span>
-      <span class="excerpt">click-it-and-grin micro-interactions for ordinary html buttons.</span>
-      <span class="categories tags">ui pattern,&nbsp;micro-interaction</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/progress-bar-zoo">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Progress Bar Zoo" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">progress bar zoo</span>
-      <span class="date">2026</span>
-      <span class="excerpt">every progress bar species in one place — linear, radial, segmented, indeterminate.</span>
-      <span class="categories tags">ui pattern,&nbsp;animation</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/cursor-effects">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Cursor Effects" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">cursor effects</span>
-      <span class="date">2026</span>
-      <span class="excerpt">eight cursor-follower experiments laid out side-by-side in small panels.</span>
-      <span class="categories tags">interaction,&nbsp;animation</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/split-flap-ticker">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Split-Flap Ticker" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">split-flap ticker</span>
-      <span class="date">2026</span>
-      <span class="excerpt">airport-style split-flap board cycling messages and times.</span>
-      <span class="categories tags">typography,&nbsp;animation</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/constellation-maker">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Constellation Maker" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">constellation maker</span>
-      <span class="date">2026</span>
-      <span class="excerpt">click to place stars, drag to link them into your own constellations on a night-sky canvas.</span>
-      <span class="categories tags">interaction,&nbsp;canvas</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/noise-gallery">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Noise Gallery" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">noise gallery</span>
-      <span class="date">2026</span>
-      <span class="excerpt">perlin, simplex, worley, and value noise side-by-side — each one tuned to taste.</span>
-      <span class="categories tags">graphics,&nbsp;math</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/glyph-evolution">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Glyph Evolution" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">glyph evolution</span>
-      <span class="date">2026</span>
-      <span class="excerpt">the letter A across scripts and centuries — from phoenician aleph to modern latin.</span>
-      <span class="categories tags">typography,&nbsp;history</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/typing-playground">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Typing Playground" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">typing playground</span>
-      <span class="date">2026</span>
-      <span class="excerpt">typing test with wpm, accuracy, and a heatmap of which keys slow you down.</span>
-      <span class="categories tags">interaction,&nbsp;tool</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/year-in-pixels">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Year in Pixels" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">year in pixels</span>
-      <span class="date">2026</span>
-      <span class="excerpt">365-dot mood tracker for 2026 — one pixel per day, one year on a page.</span>
-      <span class="categories tags">data visualisation,&nbsp;journaling</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/password-manager-onboarding">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Password Manager Onboarding" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">password manager onboarding</span>
-      <span class="date">2026</span>
-      <span class="excerpt">first-run setup flow for a fictional vault — pin, recovery, biometrics.</span>
-      <span class="categories tags">ux flow,&nbsp;product design</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/boot-sequence">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Boot Sequence" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">boot sequence</span>
-      <span class="date">2026</span>
-      <span class="excerpt">crt-style boot animation with kernel messages, hardware probes, and a login prompt.</span>
-      <span class="categories tags">terminal aesthetic,&nbsp;animation</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/homelab-status">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="Homelab Status" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">homelab status</span>
-      <span class="date">2026</span>
-      <span class="excerpt">live-feel dashboard for a home server — uptime, services, disks, temps.</span>
-      <span class="categories tags">dashboard,&nbsp;sysadmin</span>
-    </p>
-  </a>
-</li>
-<li>
-  <a href="/galley/htop-widget">
-    <div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="htop widget" width="128" height="128" />
-    </div>
-    <p>
-      <span class="title">htop widget</span>
-      <span class="date">2026</span>
-      <span class="excerpt">embeddable htop-style sysmon widget with cpu/mem bars and a rolling process list.</span>
-      <span class="categories tags">dashboard,&nbsp;sysadmin</span>
-    </p>
-  </a>
-</li>
-<li>
-	<a href="/galley/cpu-architecture-explorer">
-		<div class="thumbnail">
-      <img loading="lazy" src="/favicon/favicon.png" alt="CPU Architecture Explorer" width="128" height="128" />
-		</div>
-		<p>
-			<span class="title">cpu architecture explorer</span>
-			<span class="date">2026</span>
-      <span class="excerpt">interactive explorer for understanding cpu architecture concepts and internals.</span>
-      <span class="categories tags">computer architecture,&nbsp;education</span>
-		</p>
-	</a>
-</li>
-</ul>
-
-<!-- end: archive list -->
-
-      </div><div id="footer">
-	<!-- start: navigation --><!-- end: navigation -->
-</div></div>
-    <script src="js/theme.js?v=2" defer></script>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><header class="split-head wrap"><div><h1>experiments</h1><p>a galley of small, self-contained browser experiments — one page, one idea each. ui sketches, shaders, dashboards, interaction studies.</p><p class="page-meta">most recently added first. each one is a single static file — open the link to run it.</p></div><img class="ink" src="img/ink/jars.webp" alt="three specimen jars on a shelf: a plant, a fish and some crystals" width="1500" height="1000" fetchpriority="high" decoding="async"></header><ul class="stamps wrap">
+<li><img class="ink" src="img/ink/galley/vivarium.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/vivarium">vivarium</a></h2><p>a closed 500×500 ecology — seed it, then watch it find equilibrium or collapse.</p><p class="tags">2026 · simulation, generative</p></li>
+<li><img class="ink" src="img/ink/galley/starlit-void.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/starlit-void">starlit void</a></h2><p>a geocities-era personal homepage — midi, marquees, and best viewed at 1024×768.</p><p class="tags">2026 · retro web, nostalgia</p></li>
+<li><img class="ink" src="img/ink/galley/self-critiquing-page.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/self-critiquing-page">self-critiquing page</a></h2><p>a glossy saas landing page that marks up its own marketing copy with honest, cynical footnotes.</p><p class="tags">2026 · satire, web</p></li>
+<li><img class="ink" src="img/ink/galley/city-from-a-seed.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/city-from-a-seed">city from a seed</a></h2><p>click anywhere to drop a seed and watch a whole procedural city grow outward from it.</p><p class="tags">2026 · generative, canvas</p></li>
+<li><img class="ink" src="img/ink/galley/liquid-menu.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/liquid-menu">liquid menu</a></h2><p>navigation that smears and reflows like ink between options.</p><p class="tags">2026 · ui pattern, micro-interaction</p></li>
+<li><img class="ink" src="img/ink/galley/poster-generator.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/poster-generator">gig poster generator</a></h2><p>randomised gig-poster generator — typefaces, layout, ink, and ornamentation rerolled on demand.</p><p class="tags">2026 · typography, generative</p></li>
+<li><img class="ink" src="img/ink/galley/iridescent-tarot.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/iridescent-tarot">iridescent tarot</a></h2><p>a tarot deck with iridescent foil backs and a slow shimmer on hover.</p><p class="tags">2026 · graphics, animation</p></li>
+<li><img class="ink" src="img/ink/galley/installer.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/installer">aurora os installer</a></h2><p>fictional operating-system installer flow — partitions, account setup, finishing touches.</p><p class="tags">2026 · ux flow, product design</p></li>
+<li><img class="ink" src="img/ink/galley/shader-wallpapers.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/shader-wallpapers">shader wallpapers</a></h2><p>fragment-shader wallpapers running live in the browser. pick one as your background.</p><p class="tags">2026 · graphics, glsl</p></li>
+<li><img class="ink" src="img/ink/galley/organic-loaders.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/organic-loaders">organic loaders</a></h2><p>twenty hand-tuned loading spinners with a soft, slightly biological feel.</p><p class="tags">2026 · ui pattern, animation</p></li>
+<li><img class="ink" src="img/ink/galley/satisfying-buttons.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/satisfying-buttons">satisfying buttons</a></h2><p>click-it-and-grin micro-interactions for ordinary html buttons.</p><p class="tags">2026 · ui pattern, micro-interaction</p></li>
+<li><img class="ink" src="img/ink/galley/progress-bar-zoo.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/progress-bar-zoo">progress bar zoo</a></h2><p>every progress bar species in one place — linear, radial, segmented, indeterminate.</p><p class="tags">2026 · ui pattern, animation</p></li>
+<li><img class="ink" src="img/ink/galley/cursor-effects.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/cursor-effects">cursor effects</a></h2><p>eight cursor-follower experiments laid out side-by-side in small panels.</p><p class="tags">2026 · interaction, animation</p></li>
+<li><img class="ink" src="img/ink/galley/split-flap-ticker.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/split-flap-ticker">split-flap ticker</a></h2><p>airport-style split-flap board cycling messages and times.</p><p class="tags">2026 · typography, animation</p></li>
+<li><img class="ink" src="img/ink/galley/constellation-maker.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/constellation-maker">constellation maker</a></h2><p>click to place stars, drag to link them into your own constellations on a night-sky canvas.</p><p class="tags">2026 · interaction, canvas</p></li>
+<li><img class="ink" src="img/ink/galley/noise-gallery.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/noise-gallery">noise gallery</a></h2><p>perlin, simplex, worley, and value noise side-by-side — each one tuned to taste.</p><p class="tags">2026 · graphics, math</p></li>
+<li><img class="ink" src="img/ink/galley/glyph-evolution.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/glyph-evolution">glyph evolution</a></h2><p>the letter A across scripts and centuries — from phoenician aleph to modern latin.</p><p class="tags">2026 · typography, history</p></li>
+<li><img class="ink" src="img/ink/galley/typing-playground.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/typing-playground">typing playground</a></h2><p>typing test with wpm, accuracy, and a heatmap of which keys slow you down.</p><p class="tags">2026 · interaction, tool</p></li>
+<li><img class="ink" src="img/ink/galley/year-in-pixels.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/year-in-pixels">year in pixels</a></h2><p>365-dot mood tracker for 2026 — one pixel per day, one year on a page.</p><p class="tags">2026 · data visualisation, journaling</p></li>
+<li><img class="ink" src="img/ink/galley/password-manager-onboarding.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/password-manager-onboarding">password manager onboarding</a></h2><p>first-run setup flow for a fictional vault — pin, recovery, biometrics.</p><p class="tags">2026 · ux flow, product design</p></li>
+<li><img class="ink" src="img/ink/galley/boot-sequence.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/boot-sequence">boot sequence</a></h2><p>crt-style boot animation with kernel messages, hardware probes, and a login prompt.</p><p class="tags">2026 · terminal aesthetic, animation</p></li>
+<li><img class="ink" src="img/ink/galley/homelab-status.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/homelab-status">homelab status</a></h2><p>live-feel dashboard for a home server — uptime, services, disks, temps.</p><p class="tags">2026 · dashboard, sysadmin</p></li>
+<li><img class="ink" src="img/ink/galley/htop-widget.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/htop-widget">htop widget</a></h2><p>embeddable htop-style sysmon widget with cpu/mem bars and a rolling process list.</p><p class="tags">2026 · dashboard, sysadmin</p></li>
+<li><img class="ink" src="img/ink/galley/cpu-architecture-explorer.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><h2><a href="/galley/cpu-architecture-explorer">cpu architecture explorer</a></h2><p>interactive explorer for understanding cpu architecture concepts and internals.</p><p class="tags">2026 · computer architecture, education</p></li>
+</ul><div style="height:5rem"></div></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="js/shell.js" defer></script>
+<script src="js/ink.js" defer></script>
 </body>
 </html>

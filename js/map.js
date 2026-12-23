@@ -42,7 +42,7 @@
   live.textContent = 'live numbers load from the server\'s own grafana.';
   root.append(btns, wrap, panel, live);
 
-  let pos = {}, narrow, liveText = null, dot;
+  let pos = {}, narrow, liveText = null, dot, h = null;
   function draw() {
     svg.textContent = '';
     narrow = wrap.clientWidth < 600;
@@ -180,7 +180,6 @@
   let lastW = wrap.clientWidth;
   addEventListener('resize', () => { if (Math.abs(wrap.clientWidth - lastW) > 40) { lastW = wrap.clientWidth; draw(); } });
 
-  let h = null;
   function paintLive() {
     if (!h || !liveText) return;
     const last = (a) => (Array.isArray(a) && a.length ? a[a.length - 1][1] : null);

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>india api: free apis for indian data · dharun ashokkumar</title>
@@ -15,19 +15,15 @@
     <link rel="alternate" type="text/plain" title="this page as plain text" href="https://dharun.dev/txt/india-api.txt">
     <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#111214">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <!-- Stylesheets are linked individually and in cascade order. Link order is
-         cascade order; keep this order and keep page-scoped sheets after it. -->
     <link rel="preload" href="../fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="../css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="../css/base.css">
-    <link rel="stylesheet" type="text/css" href="../css/layout.css">
-    <link rel="stylesheet" type="text/css" href="../css/components.css">
-    <link rel="stylesheet" type="text/css" href="../css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="../css/modules.css">
+    <link rel="stylesheet" href="../css/type.css?v=1">
+    <link rel="stylesheet" href="../css/ink.css?v=1">
+    <link rel="stylesheet" href="../css/read.css?v=1">
+    <link rel="stylesheet" href="../css/parts.css?v=1">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dharun">
@@ -118,53 +114,18 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="../css/editorial.css">
-    <link rel="stylesheet" href="../css/marker-chart.css?v=3">
-    <link rel="stylesheet" href="../css/bento.css?v=25">
-    <link rel="stylesheet" href="../css/dark.css?v=11">
-    <link rel="stylesheet" href="../css/live.css?v=4">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="post">
-      <div id="header">
-        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects" id="active_page">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-            <li><a href="/world/">box world</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div id="content">
-        <header class="b-hero has-art">
-          <div class="tile b-title">
-            <div class="project-hero">
-          <span class="kicker">go · sqlite · mcp · live</span>
-          <h1>india api</h1>
-          <p class="tagline">free apis for indian data, all in one shape.</p>
-        </div>
-            <p>every indian app needs the same lookups: a pincode's district, a branch's ifsc, whether a gstin is well formed, which days the banks are shut in tamil nadu. the data is public. it's also scattered over portals, spreadsheets and pdfs, each shaped differently. india api cleans it once, in the open, and serves it from one place.</p>
-            <p class="project-actions"><a class="primary-link" href="https://api.dharun.dev">open india api ↗</a> <a class="btn-ghost" href="https://api.dharun.dev/docs">read the docs ↗</a> <a class="btn-ghost" href="https://github.com/dharunashokkumar/api.dharun.dev">view source ↗</a></p>
-            <p class="small-note">81 apis and 225 endpoints on 1 december 2026. most need no key. the code is agpl-3.0.</p>
-          </div>
-          <div class="tile b-art t-blue">
-            <img class="sketch" fetchpriority="high" style="max-width:20rem;margin:1.2rem auto 1.6rem" src="../img/sketch/india-api-cabinet.svg" alt="a marker sketch of a filing cabinet of datasets" width="480" height="360" decoding="async">
-          </div>
-        </header>
-
-        <div class="tile b-read">
-<h2 id="what">what you can ask it</h2>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects" aria-current="true">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><article class="case flip">
+<header class="poster"><div class="pin"><img class="ink" src="../img/ink/api.webp" alt="a peacock with eighty-one eyes in its fan, inside a protractor arc" width="1500" height="1000" fetchpriority="high" decoding="async"><div class="say"><p class="crumb"><a href="/projects">← projects</a><span>02 / 12</span></p><p class="kicker">go · sqlite · mcp · live</p><h1>india api</h1><p class="tagline">free apis for indian data, all in one shape.</p><div class="btns"><a class="pill" href="https://api.dharun.dev">open india api ↗</a><a class="pill line" href="https://api.dharun.dev/docs">read the docs ↗</a><a class="pill line" href="https://github.com/dharunashokkumar/api.dharun.dev">view source ↗</a></div></div></div></header>
+<div class="text"><p class="lede">every indian app needs the same lookups: a pincode's district, a branch's ifsc, whether a gstin is well formed, which days the banks are shut in tamil nadu. the data is public. it's also scattered over portals, spreadsheets and pdfs, each shaped differently. india api cleans it once, in the open, and serves it from one place.</p><p class="small-note">81 apis and 225 endpoints on 1 december 2026. most need no key. the code is agpl-3.0.</p><h2 id="what">what you can ask it</h2>
         <dl class="label-rows">
           <div><dt>places</dt><dd>19,299 pincodes and 157,125 post offices. villages with their lgd codes, constituencies, railway stations, airports, rto codes, hospitals, census 2011 figures and std codes.</dd></div>
           <div><dt>money</dt><dd>183,214 bank branches by ifsc, micr or swift. mutual fund navs and returns, rbi rates, gold and silver, hsn codes, upi qr codes, calculators, and a gst invoice as a pdf.</dd></div>
@@ -174,12 +135,12 @@
           <div><dt>the network</dt><dd>dns, tls, whois, ipv6, and a traceroute that starts in india.</dd></div>
         </dl>
         <p class="small-note">there are <a href="https://api.dharun.dev/tools">free tool pages</a> for people who don't write code, a <a href="https://api.dharun.dev/play">playground</a>, and an <a href="https://api.dharun.dev/ai">mcp server</a> with 129 tools, so an assistant can look these up instead of guessing.</p>
-        </div>
+        
 
-        <div class="tile b-read">
+        
 <h2 id="try">ask it something</h2>
         <p>no key, no sign-up, open cors. pick a question and send it: it's a real call, from your browser to a server at my family's home and back.</p>
-        <div data-trace>
+        <div data-trace class="try-it">
         <pre class="plain">curl -G https://api.dharun.dev/v1/working-days/2026-01-16 \
      -d calendar=bank -d state=TN
 
@@ -199,15 +160,15 @@
 }</pre>
         <p>the answer is real, with a few fields cut to fit. every json answer is <code>{ data, meta }</code>, and when it came from a dataset, <code>meta.source</code> names the dataset, its licence and when it was fetched. you can check my work.</p>
         </div>
-        </div>
+        
 
-        <div class="tile b-read">
+        
 <h2 id="refresh">how a dataset stays fresh</h2>
         
         <p>each dataset is its own read-only sqlite file. there can be two copies: the seed that ships inside a release, and the one the server fetched for itself. the newer one is served.</p>
         
         <p>try to break it. pick how many bank branches this week's source has, and run the refresh the way the server does.</p>
-        <div data-refresh>
+        <div data-refresh class="try-it">
         <dl class="label-rows">
           <div><dt>1. due?</dt><dd>once an hour, each dataset decides whether it's time. gold rates are checked every two hours, fund navs every four, ifsc weekly, rto codes monthly.</dd></div>
           <div><dt>2. fetched</dt><dd>the source lands in a temporary directory. nothing being served is touched.</dd></div>
@@ -216,9 +177,9 @@
           <div><dt>5. swapped</dt><dd>the server notices the new file, opens it and swaps a pointer. no restart. the old file is closed a minute later.</dd></div>
         </dl>
         </div>
-        </div>
+        
 
-        <div class="tile b-read">
+        
 <h2 id="built">how it's built</h2>
         <dl class="label-rows">
           <div><dt>server</dt><dd>one go program. it owns the whole hostname: the apis, the website, the docs and the mcp server.</dd></div>
@@ -239,15 +200,15 @@
             <dt>a deploy is pulled, never pushed</dt><dd>the server fetches each release itself, verifies the checksum, and restarts. if the health check doesn't report the new version, it puts the old one back.</dd>
           </dl>
         </section>
-        </div>
+        
 
-        <div class="tile b-read">
+        
 <h2 id="limits">what it won't do</h2>
         <p>a format check says a gstin has the right shape and check digit. it doesn't say the number was ever issued, and the answer tells you so. it won't use data whose terms forbid it. and some data is old because the source is: the census is from 2011, and the hospital directory from may 2016.</p>
         <p>a keyless caller gets 600 units a minute and a <a href="https://api.dharun.dev/keys">free key</a> gets 3,000. a lookup costs one; heavier work costs more. the model endpoints need that key from 15 december 2026.</p>
-        </div>
+        
 
-        <div class="tile b-read">
+        
 <h2 id="usage">who uses it</h2>
         <p>drawn live from the server's own grafana, every 15 minutes. uptime checks are left out of every number. the home server's charts are on <a href="/homelab#live">the homelab page</a>.</p>
         <p class="mc-off" data-off="api" hidden></p>
@@ -277,43 +238,18 @@
           <figcaption><strong>how fast it answers</strong>, last 7 days: the typical request (green) and the slowest one in twenty (grey).</figcaption>
           <div class="mc" data-mc="api-speed"></div>
         </figure>
-        </div>
+        
 
-        <div class="tile b-read">
+        
 <h2 id="home">it runs on a server at home</h2>
-        <p>the same <a href="/homelab">machine in my family's home</a> that runs <a href="/projects/ds-labs">d's labs</a>. after a power cut it comes back on its own.</p>
-        </div>
-
-        <nav class="related" aria-label="related">
-          <h2>read next</h2>
-          <ul>
-            <li><a href="/homelab">the machine it runs on</a></li>
-            <li><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li>
-            <li><a href="/projects/ds-labs">d's labs, the other thing i run for people</a></li>
-          </ul>
-        </nav>
-
-      </div>
-      <div id="footer">
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-          </ul>
-        </nav>
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-      </div>
-    </div>
-    <script src="../js/marker-chart.js" defer></script>
-    <script src="../js/stats.js?v=3" defer></script>
-    <script src="../js/shell.js" defer></script>
-    <script src="../js/theme.js?v=2" defer></script>
-  <script defer src="../js/sk.js?v=1"></script>
-<script defer src="../js/trace.js?v=1"></script>
-<script defer src="../js/refresh.js?v=1"></script>
+        <p>the same <a href="/homelab">machine in my family's home</a> that runs <a href="/projects/ds-labs">d's labs</a>. after a power cut it comes back on its own.</p></div></article><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="../img/ink/tower-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/homelab">the machine it runs on</a></li><li><img class="ink" src="../img/ink/tunnel-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/explainers/home-server-public-service">how to run a public service from a home server</a></li><li><img class="ink" src="../img/ink/labs-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/ds-labs">d's labs, the other thing i run for people</a></li></ul></nav></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="../js/marker-chart.js?v=4" defer></script>
+<script src="../js/stats.js?v=4" defer></script>
+<script src="../js/sk.js?v=2" defer></script>
+<script src="../js/trace.js" defer></script>
+<script src="../js/refresh.js" defer></script>
+<script src="../js/shell.js" defer></script>
+<script src="../js/ink.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
+    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>how to run a public service from a home server · dharun ashokkumar</title>
@@ -15,19 +15,14 @@
     <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
     <link rel="alternate" type="text/plain" title="plain-text version of this page" href="https://dharun.dev/explainers/home-server-public-service.txt">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#111214">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <!-- Stylesheets are linked individually and in cascade order. Link order is
-         cascade order; keep this order and keep page-scoped sheets after it. -->
     <link rel="preload" href="../fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="../css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="../css/base.css">
-    <link rel="stylesheet" type="text/css" href="../css/layout.css">
-    <link rel="stylesheet" type="text/css" href="../css/components.css">
-    <link rel="stylesheet" type="text/css" href="../css/responsive.css">
-    <link rel="stylesheet" type="text/css" href="../css/modules.css">
+    <link rel="stylesheet" href="../css/type.css?v=1">
+    <link rel="stylesheet" href="../css/ink.css?v=1">
+    <link rel="stylesheet" href="../css/read.css?v=1">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Dharun">
@@ -98,50 +93,26 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="../css/editorial.css">
-    <link rel="stylesheet" href="../css/notes.css">
-    <link rel="stylesheet" href="../css/bento.css?v=25">
-    <link rel="stylesheet" href="../css/dark.css?v=11">
     <!-- prefetch same-origin links early, prerender them on hover or touch (chromium only; ignored elsewhere). -->
     <script type="speculationrules">
     {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "eager"}], "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/vault"}}, {"not": {"href_matches": "/galley*"}}, {"not": {"href_matches": "/world*"}}, {"not": {"href_matches": "/txt/*"}}, {"not": {"href_matches": "/*.txt"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"href_matches": "/files/*"}}]}, "eagerness": "moderate"}]}
     </script>
   </head>
-  <body class="editorial">
-    <a class="skip-link" href="#content">skip to content</a>
-    <div id="container" class="post">
-      <div id="header">
-        <p class="site-name"><a href="https://dharun.dev">Dharun Ashokkumar</a></p>
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-            <li><a href="/world/">box world</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <article id="content">
-        <header class="b-hero">
-          <div class="tile b-title">
-            <p class="list-note"><a href="/explainers">← explainers</a></p>
-            <h1>how to run a public service from a home server</h1>
-            <p class="inline-meta">explainer · self-hosting · <time datetime="2026-11-11">11 november 2026</time></p>
-          </div>
-        </header>
-
-        <div class="tile b-read">
-<p class="answer">to run a public service from a home server, don't open ports on your router. run an outbound tunnel from the server to an edge network, and let the edge take the public traffic. then design for the house itself: the address changes, the power cuts out, the router forgets things, and nobody is there to press a button. make each of those a normal event the server recovers from on its own.</p>
+<body>
+<a class="skip" href="#content">skip to content</a>
+<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
+<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
+<main id="content"><article>
+<header class="post-head wrap"><p class="crumb"><a href="/explainers">← explainers</a></p><h1>how to run a public service from a home server</h1>
+<div class="by"><img src="../img/main.webp" alt="" width="1024" height="1024"><div><b>dharun ashokkumar</b><span>explainer · self-hosting · <time datetime="2026-11-11">11 november 2026</time> · 5 min read</span></div><button type="button" data-copy hidden>copy link</button></div></header>
+<div class="cover"><img class="ink" src="../img/ink/tunnel.webp" alt="a house with a burrow under it, a rabbit at the far exit, and rays bouncing off the ground" width="1500" height="1000" fetchpriority="high" decoding="async"></div>
+<div class="read wrap"><nav class="toc" aria-label="on this page"><ol><li><a href="#why-not-just-forward-a-port">why not just forward a port</a></li><li><a href="#the-house-is-the-hard-part">the house is the hard part</a></li><li><a href="#where-it-breaks">where it breaks</a></li><li><a href="#the-short-version">the short version</a></li></ol></nav><div class="text"><p class="answer">to run a public service from a home server, don't open ports on your router. run an outbound tunnel from the server to an edge network, and let the edge take the public traffic. then design for the house itself: the address changes, the power cuts out, the router forgets things, and nobody is there to press a button. make each of those a normal event the server recovers from on its own.</p>
 
         <p>that's the whole answer. the rest of this page is the worked example: the box that runs <a href="/projects/ds-labs">d's labs</a> and about thirty other services from my family's home, while i'm two thousand kilometres away.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>why not just forward a port</h2>
+        
+<h2 id="why-not-just-forward-a-port">why not just forward a port</h2>
         <p>the textbook way is to forward ports 80 and 443 on the router to the server and point a dns record at your public address. at home, three things break that.</p>
         <ul>
           <li>the isp blocks inbound web ports. mine does.</li>
@@ -150,17 +121,17 @@
         </ul>
         <p>a tunnel turns the problem around. a small daemon on the server dials <em>out</em> to the edge network and holds the connection open. visitors connect to the edge, and the edge sends their requests back down that connection. nothing inbound is needed, so the blocked ports, the changing address and the forgetful router stop mattering.<span class="sidenote-ref" aria-hidden="true"></span><small class="sidenote"><span class="note-kind">note</span> i use a cloudflare tunnel. the idea isn't cloudflare-specific; any reverse tunnel to a machine with a public address works the same way.</small></p>
 
-        <img class="sketch" fetchpriority="high" style="max-width:24rem;margin:1.2rem auto 1rem" src="../img/sketch/tunnel-path.svg" alt="a house with a tunnel pipe running out of its roof up to a cloud, and a visitor reaching the cloud from outside" width="480" height="360" decoding="async">
+        
         <dl class="label-rows">
           <div><dt>visitor</dt><dd>connects over https to the edge network.</dd></div>
           <div><dt>the tunnel</dt><dd>one connection that the server opened, outbound, to the edge. requests come back down it.</dd></div>
           <div><dt>in the house</dt><dd>the tunnel daemon, in its own small container, hands each request to the service.</dd></div>
           <div><dt>the router</dt><dd>nothing listens on it. there is no port to scan.</dd></div>
         </dl>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>the house is the hard part</h2>
+        
+<h2 id="the-house-is-the-hard-part">the house is the hard part</h2>
         <p>getting traffic in takes an afternoon. keeping the service up when nobody is home takes the rest of the month. every decision gets one test: is this safe to do from two thousand kilometres away?</p>
 
         <h3>power cuts</h3>
@@ -168,14 +139,14 @@
 
         <h3>a worked example: the thirteen-minute boot</h3>
         <p>after a power cut my server came back, but slowly. a cold boot took up to thirteen minutes, and nothing was technically wrong.</p>
-        <table class="plain">
+        <div class="scroll"><table>
           <thead><tr><th scope="col"></th><th scope="col">before</th><th scope="col">after</th></tr></thead>
           <tbody>
             <tr><th scope="row">wait per container after an unclean stop</th><td>about 42 s</td><td>0 s</td></tr>
             <tr><th scope="row">containers waiting</th><td>one at a time</td><td>none</td></tr>
             <tr><th scope="row">full cold boot</th><td>up to 13 min</td><td>22 guests in 53 s</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p>the kernel log explained it. every container disk had multi-mount protection on, which waits about forty-two seconds after an unclean stop to be sure no other machine is using the disk. on a single host there is no other machine, so i turned it off and reordered the boot. then i pulled the plug twice in a row, the second time in the middle of booting.<span class="sidenote-ref" aria-hidden="true"></span><small class="sidenote"><span class="note-kind">note</span> multi-mount protection is an ext4 feature for shared storage. it guards against two hosts mounting one disk. it's a real safety feature on a cluster and pure delay on a single box.</small></p>
 
         <h3>the machine has limits the spec sheet doesn't</h3>
@@ -186,20 +157,20 @@
 
         <h3>a dead server can't report its own death</h3>
         <p>monitoring that runs on the box goes down with the box. something outside has to check it. mine checks every minute from the outside, and a power cut sends exactly two pushes to my phone: down, and back. if an alert doesn't need me to do something, it shouldn't exist.</p>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>where it breaks</h2>
+        
+<h2 id="where-it-breaks">where it breaks</h2>
         <ul>
           <li><strong>the edge sees your traffic.</strong> the tunnel's https ends at the edge network, so you're trusting it with what passes through. put a login in front of anything sensitive, and keep the really private things off the tunnel entirely.</li>
           <li><strong>request size limits.</strong> an edge network can cap the size of one request. cloudflare's free plan caps a request body at 100 mb, so my file sync uploads in 50 mb chunks.</li>
           <li><strong>tests that miss a path.</strong> turning on the firewall silently broke private-network access to the guests. my rollout test passed because it never tried from a private-network device to a guest. the test does now.</li>
           <li><strong>tools with too much reach.</strong> my ai assistant once deleted the server's <code>/dev/null</code> with a stray command, and ssh died with it. only the physical console could fix it. now a guard blocks destructive commands, and a timer recreates the file within thirty seconds.</li>
         </ul>
-        </div>
+        
 
-        <div class="tile b-read">
-<h2>the short version</h2>
+        
+<h2 id="the-short-version">the short version</h2>
         <ol>
           <li>tunnel out; open nothing in.</li>
           <li>make a power cut boring, then cause one on purpose.</li>
@@ -208,35 +179,10 @@
           <li>a backup only counts once you've restored from it.</li>
         </ol>
 
-        <p class="cite-as">cite as: dharun ashokkumar, "how to run a public service from a home server", dharun.dev, 11 november 2026. <a href="/explainers/home-server-public-service.txt">plain-text version</a>.</p>
-        </div>
-
-        <nav class="related" aria-label="related">
-          <h2>read next</h2>
-          <ul>
-            <li><a href="/homelab">the machine this is about</a></li>
-            <li><a href="/reflections/home-server">a home server that runs without me</a>, the build story</li>
-            <li><a href="/projects/ds-labs">d's labs</a>, the service it runs</li>
-            <li><a href="/projects/india-api">india api</a>, the other service it runs</li>
-          </ul>
-        </nav>
-
-      </article>
-      <div id="footer">
-        <nav>
-          <ul>
-            <li><a href="/">home</a></li>
-            <li><a href="/projects">projects</a></li>
-            <li><a href="/reflections">reflections</a></li>
-            <li><a href="/resume">resume</a></li>
-            <li><a href="/about">about</a></li>
-            <li><a href="/contact">contact</a></li>
-          </ul>
-        </nav>
-        <p class="site-foot"><a href="/txt/" data-shell-open>terminal</a> · <code>curl -L dharun.dev</code> · <a href="/colophon">colophon</a></p>
-      </div>
-    </div>
-    <script src="../js/shell.js" defer></script>
-    <script src="../js/theme.js?v=2" defer></script>
-  </body>
+        <p class="cite-as">cite as: dharun ashokkumar, "how to run a public service from a home server", dharun.dev, 11 november 2026. <a href="/explainers/home-server-public-service.txt">plain-text version</a>.</p></div></div>
+</article><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="../img/ink/tower-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/homelab">the machine this is about</a></li><li><img class="ink" src="../img/ink/home-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/reflections/home-server">a home server that runs without me</a>, the build story</li><li><img class="ink" src="../img/ink/labs-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/ds-labs">d's labs</a>, the service it runs</li><li><img class="ink" src="../img/ink/api-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/india-api">india api</a>, the other service it runs</li></ul></nav></main>
+<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<script src="../js/shell.js" defer></script>
+<script src="../js/ink.js" defer></script>
+</body>
 </html>

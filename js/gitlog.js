@@ -14,7 +14,8 @@
   ];
   // [date, lane, message, body: a section id on this page, or [text, href]]
   const commits = [
-    ['2026-12-15', 'site', 'add things to try instead of read, and a third theme', ['send india api a real request, cut the home server\'s power, read this page as a log. and ember, beside light and chalk.', '/projects/india-api#try'], 'HEAD -> main'],
+    ['2026-12-23', 'site', 'redraw the whole site in one ink', ['a dark sheet, stamped drawings, a layout for every page, and an ink that changes on every refresh.', '/colophon'], 'head -> main'],
+    ['2026-12-15', 'site', 'add things to try instead of read, and a third theme', ['send india api a real request, cut the home server\'s power, read this page as a log. and ember, beside light and chalk.', '/projects/india-api#try']],
     ['2026-12-14', 'site', 'redraw the whole site as tiles', ['every page, with new drawings for the projects and the indexes.', '/colophon']],
     ['2026-12-14', 'projects', 'write up logsutra, a log gateway in rust, team of three', ['a gateway between log shippers and loki, from a 24-hour hackathon.', '/projects/logsutra']],
     ['2026-12-03', 'site', 'add live charts, drawn in marker', ['the home server, india api and github, from the server\'s own grafana.', '/stats']],

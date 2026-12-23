@@ -1,17 +1,15 @@
-// marker-chart: charts drawn like the sketches in img/sketch. wobbly dark ink, loose pastel
-// patches that spill to the lower right, a fine pen for detail. it's the same rules as
-// the marker-svg generator, ported to the browser so the charts can be live.
+// marker-chart: charts drawn by hand-ish pen, live, in the same two inks as the drawings in
+// img/ink: the light ink for lines and one coloured ink for the shapes. the colours are css
+// variables, so a chart follows the ink dots without being drawn again.
 //
 // every chart is drawn at the element's real pixel width (and redrawn when that width
 // changes), so a 2.5 stroke is 2.5 pixels and labels are plain readable text. the wobble
 // is seeded per chart, so a reload draws the same lines. text goes in with textContent.
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
-  var INK = '#2E2E2E';
-  var PAL = {
-    blue: ['#9CCDE8', '#2F7CC4'], peach: ['#F6BD78', '#D97757'], yellow: ['#F7DD72', '#D97757'],
-    green: ['#B7DFA4', '#2E8B57'], purple: ['#CDB6EC', '#7C5CBF'], grey: ['#D1D1D1', '#878787'],
-  };
+  var INK = 'var(--fg)', GRID = '#3a3c41', A = 'var(--accent)', S = 'var(--sheet)';
+  // [shape, shade]. one coloured ink, so a second line in a chart is told apart by being plain
+  var PAL = { blue: [A, S], peach: [A, S], yellow: [A, S], green: [A, S], purple: [A, S], grey: [A, S], plain: ['#55575c', S] };
   var SHADE = [0.62, 0.78]; // light from the upper left; colour spills lower right
 
   // ---------- seeded wobble ----------
@@ -156,7 +154,7 @@
 
       [0.5, 1].forEach(function (g) {
         var y = Y(vmin + (vmax - vmin) * g);
-        ink(s, pen.poly([[L, y], [W - R, y]], false, 0.6), 1, '#D1D1D1');
+        ink(s, pen.poly([[L, y], [W - R, y]], false, 0.6), 1, GRID);
         text(s, L - 8, y + 4, fmt(vmin + (vmax - vmin) * g), 'end');
       });
       text(s, L - 8, Y(vmin) + 4, fmt(vmin), 'end');
@@ -176,7 +174,7 @@
         ink(s, pen.curve(pts, 0.5), i === 0 ? 2.5 : 1.8, INK, i === 0 ? null : 0.75);
         if (i === 0) {
           var lastP = pts[pts.length - 1];
-          el('circle', { cx: f(lastP[0]), cy: f(lastP[1]), r: 3.6, fill: PAL[sr.colour || 'blue'][1], stroke: INK, 'stroke-width': 1.2 }, s);
+          el('circle', { cx: f(lastP[0]), cy: f(lastP[1]), r: 3.6, fill: PAL[sr.colour || 'blue'][0], stroke: INK, 'stroke-width': 1.2 }, s);
           if (o.peak !== false) {
             var vals = sr.data.filter(function (p) { return p[1] != null; }), mi = 0;
             vals.forEach(function (p, j) { if (p[1] > vals[mi][1]) mi = j; });
@@ -205,7 +203,7 @@
       var vmax = niceMax(Math.max.apply(null, data.map(function (d) { return d[1]; })) || 1);
       var Y = function (v) { return T + (1 - v / vmax) * (H - T - B); };
       var s = svg(W, H, o.label), n = data.length, slot = (W - L - R) / n, bw = Math.max(2, slot * 0.68);
-      ink(s, pen.poly([[L, Y(vmax)], [W - R, Y(vmax)]], false, 0.6), 1, '#D1D1D1');
+      ink(s, pen.poly([[L, Y(vmax)], [W - R, Y(vmax)]], false, 0.6), 1, GRID);
       text(s, L - 8, Y(vmax) + 4, fmt(vmax), 'end'); text(s, L - 8, Y(0) + 4, '0', 'end');
       var mi = 0; data.forEach(function (d, i) { if (d[1] > data[mi][1]) mi = i; });
       data.forEach(function (d, i) {
@@ -263,7 +261,7 @@
       var rowH = 30, H = rows.length * rowH + 22, s = svg(W, H, o.label), pen = new Pen(o.seed || 'time'), col = PAL[o.colour || 'grey'];
       var lw = Math.min(150, Math.round(W * 0.34)), x0 = lw + 14, x1 = W - 12;
       var X = function (t) { return x0 + Math.max(0, Math.min(1, 1 - (now - t) / span)) * (x1 - x0); };
-      for (var k = 0; k <= 4; k++) { var gx = x0 + k / 4 * (x1 - x0); ink(s, pen.poly([[gx, 2], [gx, H - 20]], false, 0.4), 1, '#D1D1D1'); }
+      for (var k = 0; k <= 4; k++) { var gx = x0 + k / 4 * (x1 - x0); ink(s, pen.poly([[gx, 2], [gx, H - 20]], false, 0.4), 1, GRID); }
       rows.forEach(function (r, i) {
         var y = i * rowH + 16, x = X(r.t), g = el('g', {}, s), d = (now - r.t) / 86400;
         var when = d < 1 ? 'today' : d < 2 ? 'yesterday' : Math.round(d) + ' days ago';
@@ -306,11 +304,9 @@
         }
         var lv = level(d[1]), g = el('g', {}, s), sq = [[x, y], [x + c, y], [x + c, y + c], [x, y + c]];
         if (lv) {
-          fill(g, pen.patch(sq, 1.6, 0.6), col[0]);
-          if (lv >= 2) fill(g, pen.patch(sq, 1.2, 0.4), col[1], lv === 2 ? 0.3 : lv === 3 ? 0.55 : 0.85);
-          ink(g, pen.poly(sq, true, 0.3), 1.1);
+          fill(g, pen.patch(sq, 0.8, 0.4), col[0], [0, 0.32, 0.54, 0.77, 1][lv]);
         } else {
-          ink(g, pen.poly(sq, true, 0.3), 1, '#D1D1D1');
+          ink(g, pen.poly(sq, true, 0.3), 1, GRID);
         }
         tip(g, d[0] + ': ' + d[1] + ' ' + (d[1] === 1 ? word.replace(/s$/, '') : word));
       });
@@ -318,29 +314,12 @@
     });
   }
 
-  // a number on a marker tile. value is text; colour one of the palette names
-  function tile(box, value, colour, seed) {
+  // a number. value is text
+  function tile(box, value) {
     box.classList.add('mc-tile');
     var v = box.querySelector('.mc-v');
     if (v) v.textContent = value;
-    var old = box.querySelector('.mc-frame');
-    if (old) old.remove();
-    var W = box.clientWidth, H = box.clientHeight;
-    if (!W || !H) return;
-    if (old && box._mc === W + 'x' + H + value) { box.insertBefore(old, box.firstChild); return; }
-    box._mc = W + 'x' + H + value;
-    var pen = new Pen(seed || value), col = PAL[colour || 'yellow'];
-    var s = svg(W, H); s.setAttribute('class', 'mc-frame'); s.setAttribute('aria-hidden', 'true'); s.removeAttribute('role');
-    s.style.position = 'absolute'; s.style.left = '0'; s.style.top = '0'; s.style.zIndex = '0'; s.style.pointerEvents = 'none';
-    var r = [[3, 3], [W - 6, 3], [W - 6, H - 6], [3, H - 6]];
-    // colour first: a loose patch that stops short of the upper left and spills past the
-    // frame at the lower right, then the mid-tone on the shaded side, then the ink
-    fill(s, pen.patch([[16, 14], [W - 10, 10], [W - 6, H - 8], [12, H - 10]], 7, 9), col[0]);
-    fill(s, [[W * 0.78, 8], [W - 4, 6], [W - 2, H - 3], [W * 0.7, H - 4]], col[1], 0.3);
-    ink(s, pen.poly(r, true, 0.8), 2.5);
-    ink(s, pen.poly([[W - 22, 12], [W - 14, 12]], false, 0.3), 1.2);
-    ink(s, pen.poly([[W - 14, 12], [W - 14, 20]], false, 0.3), 1.2);
-    box.insertBefore(s, box.firstChild);
+    box.setAttribute('data-drawn', '');
   }
 
   // ---------- small things ----------
