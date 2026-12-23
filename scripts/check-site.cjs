@@ -194,6 +194,22 @@ function walk(dir) {
 }
 walk('.');
 
+// ---- box world: one ?v= for the whole game, made from its files -----------------
+// browsers keep these files for hours, so an old module next to a new page breaks the game.
+{
+  const files = fs.readdirSync(path.join(root, 'world')).filter((f) => /\.(js|css)$/.test(f)).sort();
+  const hash = require('node:crypto').createHash('sha256');
+  for (const f of files) hash.update(`${f}\n${read(`world/${f}`).replace(/\r/g, '')}`);
+  const v = hash.digest('hex').slice(0, 8);
+  const html = read('world/index.html');
+  const refs = [...html.matchAll(/"(?:\.\/)?([\w-]+\.(?:js|css))(?:\?v=(\w+))?"(?!:)/g)];
+  const old = new Set(refs.filter((m) => files.includes(m[1]) && m[2] !== v).map((m) => m[2] || 'none'));
+  if (old.size) err('world/index.html', `the game changed: replace every ?v= (${[...old].join(', ')}) with ?v=${v}`);
+  let map = {};
+  try { map = JSON.parse((html.match(/<script type="importmap">([\s\S]*?)<\/script>/) || [])[1]).imports; } catch (e) { err('world/index.html', 'the import map is missing or does not parse'); }
+  for (const f of files) if (f.endsWith('.js') && !['main.js', 'stars.js'].includes(f) && !map[`./${f}`]) err('world/index.html', `${f} is not in the import map`);
+}
+
 // ---- report -------------------------------------------------------------------
 for (const w of warnings) console.log(`warn  ${w}`);
 for (const e of errors) console.error(`FAIL  ${e}`);
