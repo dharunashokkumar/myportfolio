@@ -14,11 +14,11 @@ is the same drawings, set moving.
 what a page weighs (gzip -9, from the repository)
 
 page               html       css       js     drawing   with font
-home             8.1 kb   11.7 kb   6.6 kb     62.4 kb    184.1 kb
-d's labs         5.9 kb    7.1 kb   4.6 kb    107.3 kb    220.3 kb
-an explainer     5.9 kb    7.1 kb   3.9 kb     44.9 kb    157.1 kb
-a reflection     3.3 kb    7.1 kb   3.9 kb     61.0 kb    170.7 kb
-now              3.3 kb   14.3 kb   3.9 kb     90.9 kb    207.6 kb
+home          8.2 kb   12.9 kb   6.8 kb     62.4 kb    185.6 kb
+d's labs      6.2 kb    8.2 kb   4.9 kb    107.3 kb    221.9 kb
+an explainer  6.1 kb    8.2 kb   4.2 kb     44.9 kb    158.6 kb
+a reflection  3.5 kb    8.2 kb   4.2 kb     61.0 kb    172.2 kb
+now           3.5 kb   16.2 kb   4.2 kb     90.9 kb    210.1 kb
 
 refuses to: track you across sites, load fonts or css from a third
 party, scroll-jack, or need javascript to be read.

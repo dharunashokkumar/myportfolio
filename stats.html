@@ -21,10 +21,10 @@
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
     <link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/type.css?v=1">
-    <link rel="stylesheet" href="css/ink.css?v=2">
-    <link rel="stylesheet" href="css/read.css?v=2">
-    <link rel="stylesheet" href="css/pages.css?v=3">
-    <link rel="stylesheet" href="css/parts.css?v=2">
+    <link rel="stylesheet" href="css/ink.css?v=3">
+    <link rel="stylesheet" href="css/read.css?v=3">
+    <link rel="stylesheet" href="css/pages.css?v=4">
+    <link rel="stylesheet" href="css/parts.css?v=3">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dharun">
@@ -164,10 +164,10 @@
 <section><h2 id="how">how it's made</h2>
         <p>a small cloudflare function asks grafana for a fixed list of queries, with a token that can only read. nothing in the request reaches those queries, and only totals come back: no addresses, no keys, no query strings. it asks github too, then keeps the answer for 15 minutes. the drawing is under 400 lines of plain javascript that wobbles each line a little, the way a hand would, seeded so the same numbers draw the same way.</p></section>
 </main><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="img/ink/tower-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/homelab">the homelab: the machine these numbers come from</a></li><li><img class="ink" src="img/ink/api-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/india-api">india api: what it serves and why</a></li><li><img class="ink" src="img/ink/crane-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/science">folding@home and boinc on the same machine</a></li></ul></nav>
-<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<footer class="foot" id="footer"><nav class="wrap index" aria-label="the whole site"><div><b>work</b><ul><li><a href="/projects">projects</a></li><li><a href="/projects/ds-labs">d's labs</a></li><li><a href="/projects/india-api">india api</a></li><li><a href="/opensource">open source</a></li><li><a href="/resume">resume</a></li></ul></div><div><b>writing</b><ul><li><a href="/reflections">reflections</a></li><li><a href="/explainers">explainers</a></li><li><a href="/now">now</a></li><li><a href="/changelog">changelog</a></li></ul></div><div><b>the server</b><ul><li><a href="/homelab">homelab</a></li><li><a href="/stats">stats</a></li><li><a href="/science">science</a></li><li><a href="/uses">uses</a></li></ul></div><div><b>the rest</b><ul><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li><li><a href="/galley">galley</a></li><li><a href="/world/">box world</a></li><li><a href="/colophon">colophon</a></li></ul></div></nav><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
 <script src="js/marker-chart.js?v=4" defer></script>
-<script src="js/stats.js?v=4" defer></script>
+<script src="js/stats.js?v=5" defer></script>
 <script src="js/shell.js" defer></script>
-<script src="js/ink.js" defer></script>
+<script src="js/ink.js?v=2" defer></script>
 </body>
 </html>

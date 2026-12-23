@@ -21,9 +21,9 @@
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
     <link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/type.css?v=1">
-    <link rel="stylesheet" href="css/ink.css?v=2">
-    <link rel="stylesheet" href="css/read.css?v=2">
-    <link rel="stylesheet" href="css/pages.css?v=3">
+    <link rel="stylesheet" href="css/ink.css?v=3">
+    <link rel="stylesheet" href="css/read.css?v=3">
+    <link rel="stylesheet" href="css/pages.css?v=4">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dharun">
@@ -49,7 +49,7 @@
       "name": "colophon",
       "description": "how dharun.dev is made: hand-written html, no framework, no build step, one self-hosted typeface, two accent colours, and the real byte counts.",
       "url": "https://dharun.dev/colophon",
-      "dateModified": "2026-11-17",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-GB",
       "author": {
         "@id": "https://dharun.dev/#person"
@@ -102,6 +102,7 @@
           <li>need javascript to be read. every demo leaves a readable page without it.</li>
         </ul></section>
 <section class="text"><h2>small things</h2><ul>
+          <li>the links stay at the top as you scroll, and every page but the home page ends with the whole site as a list.</li>
           <li>press <code>`</code> on any page for a terminal. type <code>help</code>.</li>
           <li><code>curl -L dharun.dev</code> returns the site as plain text, 72 columns wide.</li>
           <li>every explainer has a <a href="/explainers/home-server-public-service.txt">plain-text twin</a>, for reading or quoting.</li>
@@ -113,16 +114,16 @@
         <p>measured from the files in the repository, gzipped at level 9. cloudflare may send brotli, which is a little smaller. the font is cached for a year after the first visit.</p>
         <div class="scroll"><table>
           <thead><tr><th scope="col">page</th><th scope="col" class="num">html</th><th scope="col" class="num">css</th><th scope="col" class="num">js</th><th scope="col" class="num">top drawing</th><th scope="col" class="num">with font</th></tr></thead>
-          <tbody><tr><th scope="row">home</th><td class="num">8.1 kb</td><td class="num">11.7 kb</td><td class="num">6.6 kb</td><td class="num">62.4 kb</td><td class="num">184.1 kb</td></tr>
-<tr><th scope="row">d's labs</th><td class="num">5.9 kb</td><td class="num">7.1 kb</td><td class="num">4.6 kb</td><td class="num">107.3 kb</td><td class="num">220.3 kb</td></tr>
-<tr><th scope="row">an explainer</th><td class="num">5.9 kb</td><td class="num">7.1 kb</td><td class="num">3.9 kb</td><td class="num">44.9 kb</td><td class="num">157.1 kb</td></tr>
-<tr><th scope="row">a reflection</th><td class="num">3.3 kb</td><td class="num">7.1 kb</td><td class="num">3.9 kb</td><td class="num">61.0 kb</td><td class="num">170.7 kb</td></tr>
-<tr><th scope="row">now</th><td class="num">3.3 kb</td><td class="num">14.3 kb</td><td class="num">3.9 kb</td><td class="num">90.9 kb</td><td class="num">207.6 kb</td></tr>
+          <tbody><tr><th scope="row">home</th><td class="num">8.2 kb</td><td class="num">12.9 kb</td><td class="num">6.8 kb</td><td class="num">62.4 kb</td><td class="num">185.6 kb</td></tr>
+<tr><th scope="row">d's labs</th><td class="num">6.2 kb</td><td class="num">8.2 kb</td><td class="num">4.9 kb</td><td class="num">107.3 kb</td><td class="num">221.9 kb</td></tr>
+<tr><th scope="row">an explainer</th><td class="num">6.1 kb</td><td class="num">8.2 kb</td><td class="num">4.2 kb</td><td class="num">44.9 kb</td><td class="num">158.6 kb</td></tr>
+<tr><th scope="row">a reflection</th><td class="num">3.5 kb</td><td class="num">8.2 kb</td><td class="num">4.2 kb</td><td class="num">61.0 kb</td><td class="num">172.2 kb</td></tr>
+<tr><th scope="row">now</th><td class="num">3.5 kb</td><td class="num">16.2 kb</td><td class="num">4.2 kb</td><td class="num">90.9 kb</td><td class="num">210.1 kb</td></tr>
 </tbody>
         </table></div>
         <p class="small-note">the font is 95.3 kb and is cached after the first visit, like the drawings. lighthouse scores aren't recorded yet; when i run them on a throttled phone profile, they go here.</p></section></main>
-<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<footer class="foot" id="footer"><nav class="wrap index" aria-label="the whole site"><div><b>work</b><ul><li><a href="/projects">projects</a></li><li><a href="/projects/ds-labs">d's labs</a></li><li><a href="/projects/india-api">india api</a></li><li><a href="/opensource">open source</a></li><li><a href="/resume">resume</a></li></ul></div><div><b>writing</b><ul><li><a href="/reflections">reflections</a></li><li><a href="/explainers">explainers</a></li><li><a href="/now">now</a></li><li><a href="/changelog">changelog</a></li></ul></div><div><b>the server</b><ul><li><a href="/homelab">homelab</a></li><li><a href="/stats">stats</a></li><li><a href="/science">science</a></li><li><a href="/uses">uses</a></li></ul></div><div><b>the rest</b><ul><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li><li><a href="/galley">galley</a></li><li><a href="/world/">box world</a></li><li><a href="/colophon">colophon</a></li></ul></div></nav><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
 <script src="js/shell.js" defer></script>
-<script src="js/ink.js" defer></script>
+<script src="js/ink.js?v=2" defer></script>
 </body>
 </html>

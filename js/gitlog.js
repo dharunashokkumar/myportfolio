@@ -89,7 +89,7 @@
       const x = 12 + li * LW;
       if (i > first && i <= last) SK.el('line', { x1: x, y1: 0, x2: x, y2: 20, class: 'gl-l s-' + colour }, svg);
       if (i >= first && i < last) SK.el('line', { x1: x, y1: 20, x2: x, y2: 40, class: 'gl-l s-' + colour }, svg);
-      if (c[1] === k) SK.el('circle', { cx: x, cy: 20, r: 6.5, class: 'gl-c p-' + colour }, svg);
+      if (c[1] === k) ['gl-ring', 'gl-c p-' + colour].forEach((cls) => SK.el('line', { x1: x, y1: 20, x2: x, y2: 20, class: cls }, svg));
     });
     return svg;
   }

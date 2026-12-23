@@ -21,8 +21,8 @@
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
     <link rel="preload" href="../fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/type.css?v=1">
-    <link rel="stylesheet" href="../css/ink.css?v=2">
-    <link rel="stylesheet" href="../css/read.css?v=2">
+    <link rel="stylesheet" href="../css/ink.css?v=3">
+    <link rel="stylesheet" href="../css/read.css?v=3">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Dharun">
@@ -106,7 +106,7 @@
 <header class="post-head wrap"><p class="crumb"><a href="/explainers">← explainers</a></p><h1>how to run a public service from a home server</h1>
 <div class="by"><img src="../img/main.webp" alt="" width="1024" height="1024"><div><b>dharun ashokkumar</b><span>explainer · self-hosting · <time datetime="2026-11-11">11 november 2026</time> · 5 min read</span></div><button type="button" data-copy hidden>copy link</button></div></header>
 <div class="cover"><img class="ink" src="../img/ink/tunnel.webp" alt="a house with a burrow under it, a rabbit at the far exit, and rays bouncing off the ground" width="1500" height="1000" fetchpriority="high" decoding="async"></div>
-<div class="read wrap"><nav class="toc" aria-label="on this page"><ol><li><a href="#why-not-just-forward-a-port">why not just forward a port</a></li><li><a href="#the-house-is-the-hard-part">the house is the hard part</a></li><li><a href="#where-it-breaks">where it breaks</a></li><li><a href="#the-short-version">the short version</a></li></ol></nav><div class="text"><p class="answer">to run a public service from a home server, don't open ports on your router. run an outbound tunnel from the server to an edge network, and let the edge take the public traffic. then design for the house itself: the address changes, the power cuts out, the router forgets things, and nobody is there to press a button. make each of those a normal event the server recovers from on its own.</p>
+<div class="read wrap"><nav class="toc" aria-label="on this page"><details><summary>on this page</summary><ol><li><a href="#why-not-just-forward-a-port">why not just forward a port</a></li><li><a href="#the-house-is-the-hard-part">the house is the hard part</a></li><li><a href="#where-it-breaks">where it breaks</a></li><li><a href="#the-short-version">the short version</a></li></ol></details></nav><div class="text"><p class="answer">to run a public service from a home server, don't open ports on your router. run an outbound tunnel from the server to an edge network, and let the edge take the public traffic. then design for the house itself: the address changes, the power cuts out, the router forgets things, and nobody is there to press a button. make each of those a normal event the server recovers from on its own.</p>
 
         <p>that's the whole answer. the rest of this page is the worked example: the box that runs <a href="/projects/ds-labs">d's labs</a> and about thirty other services from my family's home, while i'm two thousand kilometres away.</p>
         
@@ -181,8 +181,8 @@
 
         <p class="cite-as">cite as: dharun ashokkumar, "how to run a public service from a home server", dharun.dev, 11 november 2026. <a href="/explainers/home-server-public-service.txt">plain-text version</a>.</p></div></div>
 </article><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="../img/ink/tower-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/homelab">the machine this is about</a></li><li><img class="ink" src="../img/ink/home-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/reflections/home-server">a home server that runs without me</a>, the build story</li><li><img class="ink" src="../img/ink/labs-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/ds-labs">d's labs</a>, the service it runs</li><li><img class="ink" src="../img/ink/api-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/india-api">india api</a>, the other service it runs</li></ul></nav></main>
-<footer class="foot" id="footer"><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<footer class="foot" id="footer"><nav class="wrap index" aria-label="the whole site"><div><b>work</b><ul><li><a href="/projects">projects</a></li><li><a href="/projects/ds-labs">d's labs</a></li><li><a href="/projects/india-api">india api</a></li><li><a href="/opensource">open source</a></li><li><a href="/resume">resume</a></li></ul></div><div><b>writing</b><ul><li><a href="/reflections">reflections</a></li><li><a href="/explainers">explainers</a></li><li><a href="/now">now</a></li><li><a href="/changelog">changelog</a></li></ul></div><div><b>the server</b><ul><li><a href="/homelab">homelab</a></li><li><a href="/stats">stats</a></li><li><a href="/science">science</a></li><li><a href="/uses">uses</a></li></ul></div><div><b>the rest</b><ul><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li><li><a href="/galley">galley</a></li><li><a href="/world/">box world</a></li><li><a href="/colophon">colophon</a></li></ul></div></nav><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
 <script src="../js/shell.js" defer></script>
-<script src="../js/ink.js" defer></script>
+<script src="../js/ink.js?v=2" defer></script>
 </body>
 </html>

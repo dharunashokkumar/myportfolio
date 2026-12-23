@@ -96,7 +96,7 @@
     if (h.uptime_s != null) tile('uptime', days(h.uptime_s), 'blue');
     if (h.guests_total) tile('guests', h.guests_up + ' / ' + h.guests_total, 'green');
     if (h.targets_total) tile('targets', h.targets_up + ' / ' + h.targets_total, 'yellow');
-    if (h.cores) tile('size', h.cores + ' threads · ' + h.mem_gb + ' gb', 'grey');
+    if (h.cores) tile('size', h.cores + ' threads,\u00a0' + h.mem_gb + '\u00a0gb', 'grey');
     var wk = ['7 days ago', 'now'];
     D.line(chart('cpu'), [{ data: h.cpu, colour: 'blue' }], { unit: '%', floor: 10, ago: wk, seed: 'cpu', label: 'cpu busy over the last 7 days' });
     D.line(chart('mem'), [{ data: h.mem, colour: 'green' }], { unit: '%', max: 100, ago: wk, seed: 'mem', label: 'memory in use over the last 7 days' });

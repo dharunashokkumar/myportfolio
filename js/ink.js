@@ -1,6 +1,6 @@
 /* the ink dots above the page. the script in <head> has already picked an ink: a new one on every
    refresh, the same one while you walk around the site. this draws the dots, and a click changes it.
-   it also runs the two other small things most pages share: the filter tabs and "copy link". */
+   it also runs the small things most pages share: the filter tabs, "on this page" and "copy link". */
 (() => {
   'use strict';
   const INKS = ['cobalt', 'ember', 'moss', 'lagoon', 'rose', 'violet', 'marigold'];
@@ -46,6 +46,18 @@
     tabs.forEach((o) => o.setAttribute('aria-pressed', String(o === t)));
     document.querySelectorAll('[data-kind]').forEach((s) => { s.hidden = t.dataset.show !== 'all' && !s.dataset.kind.split(' ').includes(t.dataset.show); });
   }));
+
+  // "on this page": mark the part being read. the huge top margin keeps passed headings counted, so a long jump still updates it
+  const toc = [...document.querySelectorAll('.toc a')].map((a) => [a, document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter((p) => p[1]);
+  if (toc.length && 'IntersectionObserver' in window) {
+    const mark = () => {
+      let now = null;
+      toc.forEach(([a, h]) => { if (h.getBoundingClientRect().top < innerHeight * .35) now = a; });
+      toc.forEach(([a]) => { if (a === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    const seen = new IntersectionObserver(mark, { rootMargin: '9999999px 0px -65% 0px' });
+    toc.forEach(([, h]) => seen.observe(h));
+  }
 
   document.querySelectorAll('[data-copy]').forEach((b) => {
     if (!navigator.clipboard) return;

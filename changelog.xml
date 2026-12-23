@@ -5,12 +5,21 @@
   <link href="https://dharun.dev/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://dharun.dev/changelog" rel="alternate" type="text/html"/>
   <id>https://dharun.dev/changelog</id>
-  <updated>2026-12-23T14:00:00+00:00</updated>
+  <updated>2026-12-23T15:00:00+00:00</updated>
   <icon>https://dharun.dev/favicon/favicon.png</icon>
   <author>
     <name>Dharun Ashokkumar</name>
     <uri>https://dharun.dev</uri>
   </author>
+
+  <entry>
+    <title>site: laid the site out again with the same drawings: the links stay at the top as you scroll, long pages mark where you are, and every page ends with the whole site as a list.</title>
+    <link href="https://dharun.dev/colophon" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-23-44</id>
+    <updated>2026-12-23T15:00:00+00:00</updated>
+    <summary>laid the site out again with the same drawings: the links stay at the top as you scroll, long pages mark where you are, and every page ends with the whole site as a list.</summary>
+    <category term="site"/>
+  </entry>
 
   <entry>
     <title>site: added a film to the home page: one drop of ink, thirty-four seconds, made from the site's own drawings.</title>
