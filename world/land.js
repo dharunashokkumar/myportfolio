@@ -10,6 +10,8 @@ export function foot(m) {
   const g = height(x, z), up = y + ey - g; if (y - ey > g + .5 || up < .01) return; const pad = .12, sx = Math.hypot(m[0], m[1], m[2]) / 2, sz = Math.hypot(m[8], m[9], m[10]) / 2, up1 = Math.abs(m[5]) > .7 * Math.hypot(m[4], m[5], m[6]), yaw = Math.atan2(m[8], m[10]), c = Math.cos(yaw), s = Math.sin(yaw), t = Math.min(255, up * 190);
   for (let j = Math.max(0, Math.floor((z - ez - pad + HALF) * S)); j <= Math.min(N - 1, Math.ceil((z + ez + pad + HALF) * S)); j++) for (let i = Math.max(0, Math.floor((x - ex - pad + HALF) * S)); i <= Math.min(N - 1, Math.ceil((x + ex + pad + HALF) * S)); i++) { const dx = (i + .5) / S - HALF - x, dz = (j + .5) / S - HALF - z; if (up1 && (Math.abs(dx * c - dz * s) > sx + pad || Math.abs(dx * s + dz * c) > sz + pad)) continue; const k = j * N + i; kill[k] = 255; if (t > tall[k]) tall[k] = t; }
 }
+/* is there a floor, a path or a slab here? the route finder likes those better than grass */
+export function paved(x, z) { const i = Math.floor((x + HALF) * S), j = Math.floor((z + HALF) * S); return i >= 0 && j >= 0 && i < N && j < N && kill[j * N + i] > 0; }
 function blur(a, r) { const b = new Uint8Array(a.length), w = 2 * r + 1; for (let j = 0; j < N; j++) { let s = 0; for (let i = -r; i <= r; i++) s += a[j * N + Math.max(0, Math.min(N - 1, i))]; for (let i = 0; i < N; i++) { b[i * N + j] = s / w; s += a[j * N + Math.min(N - 1, i + r + 1)] - a[j * N + Math.max(0, i - r)]; } } return b; }
 export function mask() {
   const ao = blur(blur(blur(blur(tall, 3), 3), 2), 2), d = new Uint8Array(N * N * 4), G = GRID, soil = new Float32Array(G * G * 2);

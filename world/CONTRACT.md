@@ -5,8 +5,9 @@ A small open-world game that is also the portfolio. Plain ES modules, WebGL2, no
 every material at the start, `shapes.js` every mesh, `terrain.js` the land, `land.js` where grass grows.
 The player is the figure from the home page: white t-shirt, cardboard box on the head.
 
-`main.js` creates `G` and then loads each module in turn (`audio, ui, player, island, places, village,
-vehicles, life, games-world, games-arcade`). Each module exports `default function install(G)`. A module that
+`main.js` creates `G` and then loads each module in turn (`audio, ui, player, island, places, dslabs, indiaapi, workshops,
+workshops-west, library, harbour, vehicles, life, nav, games-world, games-arcade`). `places-kit.js` and `village.js` (which also holds
+`INFO`, what every project's panel says) are tools the district files import. Each module exports `default function install(G)`. A module that
 throws is skipped, the rest still run. Read `engine.js`, `physics.js`, `terrain.js`, `player.js`, `people.js`,
 `input.js` and `main.js` before writing: they are short and they are the truth.
 
@@ -74,6 +75,34 @@ G.scene.lights.push({ x, y, z, r: 12, i: 1.6, c: '#ffcf8a' })        // point li
 - Budget: the whole island should stay under 60,000 instances and 120 dynamic groups. Prefer static. No allocation-heavy
   loops per frame. Skip updating things more than 70 m from the player.
 
+## Buildings you can walk into (deco.js)
+
+Every building on the island is one of these. They are clean coastal deco: smooth pastel stucco, rounded corners, thin white
+ledges, tall glass, and a lit lobby you walk straight into. Read `deco.js` once: it is short, and the list of furniture is there.
+
+```js
+import { building, desk, sofa, plinth, display, framed, shelves, books, plant, rug, pave, hedge, palm, T } from './deco.js';
+const B = building(G, { id, name, x, z, yaw, w, d, wall: T.shell, accent: T.teal,   // x, z: middle of the footprint, world metres. the front is +z of yaw
+  floors: 1, h: 4.4, door: { x: 0, w: 3 }, left/right/back: 'windows' | 'glass' | undefined, fin: 'left' | 'right', short: 'name for the fin', floor, inner, y: 2 });
+desk(B.in, x, z, ry); ...      // B.in: y 0 is the floor inside. B.room: { x0, x1, z0, z1, h }. walls face in: back wall z = B.room.z0 + .01
+pave(B.g, ...); hedge(B.g, ...); // B.g: y 0 is the ground outside, same axes
+B.lamp(x, y, z); B.downlights([[x, z], ...]);                     // about one lamp per 45 square metres, y about 3.2
+B.spot({ x, z, label, use, look: [x, z], dot: 1.5, r: 1.9, kind: 'read' | 'talk' | 'use' | 'play' });   // stand here, about this thing
+B.person({ x, z, ry, name, lines: [[...], ...] });
+B.landmark({ blurb, href, panel });                               // the pin on the map and the route both lead to the front door
+const m = B.moving(); G.on('update', () => { if (G.inside !== B) return; ... });   // things that move, in B.in coordinates
+B.done();
+```
+
+- **One idea per room.** From the door you see one large thing that is the project, in the middle or on the back wall, lit and
+  with clear floor in front. Then a desk to one side and at most two or three small things. Empty floor is good.
+- **Always clear:** 3 m inside the door, the straight line from the door to the main thing, and the whole width of the path outside.
+  No tree, planter, lamp, sign or stall within 2.5 m of a door's centre line, from the door to the road or plaza.
+- **At most four spots in a building**, 2 m or more apart. The main one opens the project's panel (`INFO`). Every spot does something
+  worth pressing for: the panel, one short conversation, or a thing that visibly moves. No joke-only spots that open nothing.
+- Outside: one sign (the kit's), a paved path at least 4 m wide to the nearest road or the plaza, low planting at the edges.
+- `stucco` (walls) and `terrazzo` (floors) are the smooth materials. `plaster`, `concrete` and `stone` are rough up close.
+
 ## G
 
 ```
@@ -85,6 +114,10 @@ G.player { x,y,z,vx,vy,vz,yaw,speed,grounded,control,vehicle,model{body,neck,hat
 G.cam { yaw,pitch,want,shake,override }  G.shake(.3)
 G.input.axis() {x right, y forward}  .down(a)  .pressed(a)  .eat(a)  .press(a,on)    actions: jump run use back map horn time reset mute hat emote photo alt
 G.addInteract({ x, y, z, r, label, use(), when() })     a spot where 'e' does something. label: "read about dropbin"
+    also: kind ('read'|'use'|'talk'|'play'|'drive': the mark it gets), dot [x,y,z] (the thing itself, where the label floats),
+    b (the building it is in: only offered from inside. `B.spot` in deco.js sets it)
+G.nearby, G.focus                the spots within 10 m (closest first), and the one 'e' would use now
+G.inside, G.on('inside', now, was)                       the building the player stands in, or null
 G.save.get(key, default) / G.save.set(key, value)
 people.js: makePerson({head:'plain'|box, shirt, legs, skin, hair, card}), animatePerson(p, dt, speed, grounded, vy)
 ```
@@ -93,6 +126,7 @@ people.js: makePerson({head:'plain'|box, shirt, legs, skin, hair, card}), animat
 
 ```
 toast(text, {ms})            big(text, {ms})  large centre text: "3", "go"        prompt(label|null)
+passed(title, sub)           the banner when a step of the tour is done         title(name, sub, colour)
 stat(id, label, value)       a chip in the hud while a game runs     clearStats()
 panel({ kicker, title, body:[paragraphs], facts:[[k,v]], sketch:'/img/sketch/x.svg', links:[{label,href,primary}], actions:[{label,fn}], onClose })
 dialog({ name, lines:[...], choices:[{label,fn}], onEnd })      a talking box, one line at a time
@@ -109,6 +143,13 @@ Opening panel, dialog, intro or result sets `G.paused = true` and closing it cle
 fall slide place perfect zap power beep whoosh roll strike crowd bounce fanfare slam slam2 riser warp boom whooshbig firework sparkle bird gull door skid bell foghorn clang. `x, z` in the options
 pans it and fades it with distance. Every clip has a synth stand-in. Sources and licences are in `snd/README.md`; add a line there for any new file.
 `unlock()` starts sound from a click or key, `ready` says whether it is running. `engine(speed 0..1 | null)`, `music('island'|'race'|'arcade'|null)`, `toggle()`, `muted`.
+
+### G.nav (nav.js): where to go
+
+`go(landmark id | {name, x, z}, quiet)` sets a waypoint, `clear()` drops it, `way` is the current one. With no waypoint it leads to
+`G.quest`, the next step of the tour in `life.js`. The route is A* on a one-metre grid of what you can walk on, made at the
+first request from the colliders, so a new building needs nothing special: keep its door clear. It is drawn as arrows on the
+ground, a ring where it ends, a line on the radar and a trail on the map. `points` is the route, `left` the metres to go.
 
 ### Games
 

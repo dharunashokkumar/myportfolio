@@ -1,7 +1,7 @@
 /* textures.js: what everything is made of. nothing is downloaded: the graphics card draws
    nineteen tileable surfaces once at the start (bump, tone, roughness), and a 2d canvas
    draws the leaves. ids are shared with shaders.js. */
-export const MAT = { paint: 0, plaster: 1, wood: 2, planks: 3, stone: 4, concrete: 5, metal: 6, brick: 7, fabric: 8, asphalt: 9, turf: 10, sand: 11, rock: 12, soil: 13, bark: 14, card: 15, tiles: 16, water: 17, siding: 18, gloss: 19, glass: 20, skin: 21, rubber: 22, flat: 23 };
+export const MAT = { paint: 0, plaster: 1, wood: 2, planks: 3, stone: 4, concrete: 5, metal: 6, brick: 7, fabric: 8, asphalt: 9, turf: 10, sand: 11, rock: 12, soil: 13, bark: 14, card: 15, tiles: 16, water: 17, siding: 18, gloss: 19, glass: 20, skin: 21, rubber: 22, flat: 23, stucco: 24, terrazzo: 25 };
 export const LAYERS = 19, TEX = 512;
 
 const NOISE = `

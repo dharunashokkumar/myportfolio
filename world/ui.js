@@ -27,8 +27,15 @@ const ICONS = {
   box: 'M4 8l8-4 8 4v8.6l-8 4-8-4zM4 8l8 4 8-4M12 12v8.6',
   up: 'M12 19.5V5M6 11l6-6.2 6 6.2',
   arrow: 'M12 3.5 19 20l-7-4-7 4z',
-  run: 'M5 6l6 6-6 6M12.5 6l6 6-6 6'
+  run: 'M5 6l6 6-6 6M12.5 6l6 6-6 6',
+  read: 'M12 6.4C9.8 4.8 6.8 4.6 4 5.2v13c2.8-.6 5.8-.4 8 1.2 2.2-1.6 5.2-1.8 8-1.2v-13c-2.8-.6-5.8-.4-8 1.2zM12 6.4v13', talk: 'M4 5h16v11h-9l-4.6 4V16H4z', use: 'M9 11V5.4a1.6 1.6 0 0 1 3.2 0V10l5.2 1.2c1.2.3 1.8 1.2 1.6 2.4l-1 6.4H10l-4.4-5.4c-1-1.4.6-2.8 1.8-1.8L9 14z', play: 'M8 5.2v13.6L19 12z',
+  drive: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 14.4a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8zM3.8 10.6l5.9.8M20.2 10.6l-5.9.8M12 14.4v6', check: 'M5 12.6l4.6 4.6L19 7', pin: 'M12 21c4.6-5 6.6-8 6.6-11a6.6 6.6 0 0 0-13.2 0c0 3 2 6 6.6 11zM12 12.4a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z',
+  screen: 'M4 5h16v11H4zM9 20h6M12 16v4M7.6 8.6l2.4 2-2.4 2M12 12.8h3.6', drawers: 'M5 4h14v16H5zM5 9.4h14M5 14.6h14M10.6 6.8h2.8M10.6 12h2.8M10.6 17.4h2.8', server: 'M5 4h14v5H5zM5 9.5h14v5H5zM5 15h14v5H5zM8 6.5h.1M8 12h.1M8 17.5h.1', house: 'M4 11.4L12 4.6l8 6.8M6.4 10v9.4h11.2V10M10 19.4v-5.4h4v5.4', mail: 'M4 6h16v12H4zM4 6.6l8 6.4 8-6.4', phone: 'M7 3.6h10v16.8H7zM10.6 17.6h2.8', tool: 'M14.6 6.6a4 4 0 0 1 5-1l-2.8 2.8 1 2 2.2.2 1-2a4.4 4.4 0 0 1-6 4.6L7.6 20.4 4 16.8l7.2-7.2',
+  scale: 'M12 4v16M7.6 20h8.8M5 7h14M5 7l-2.4 6h4.8zM19 7l-2.4 6h4.8z', chart: 'M7 4v16M12 6v13M17 3v14M5.4 8h3.2v7H5.4zM10.4 9h3.2v5h-3.2zM15.4 6h3.2v6h-3.2z', layers: 'M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4', logs: 'M4 7h12M4 12h16M4 17h9', lamp: 'M9 20h6l-1-11h-4zM9.4 9V5.4h5.2V9M3.4 6.4l3.6.8M20.6 6.4l-3.6.8', cube: 'M4 8l8-4 8 4v8.6l-8 4-8-4zM4 8l8 4 8-4M12 12v8.6', disk: 'M5 4h12l3 3v13H5zM9 4v5h6V4M8.4 20v-6.4h7.8V20'
 };
+/* what each place looks like on the radar and the map. anything not named here gets its kind's icon */
+const GLYPH = { dslabs: 'screen', indiaapi: 'drawers', library: 'read', homelab: 'server', home: 'house', contact: 'mail', termcall: 'lamp', dropbin: 'box', aisoul: 'phone', 'cs-archive': 'disk', 'open-clearing-engine': 'scale', 'indie-market-analyst': 'chart', 'alt-data-platform': 'layers', rler: 'chart', vmmanager: 'cube', logsutra: 'logs', workshops: 'tool' };
+const KIND = (i) => i.kind || (/^(talk|explain|pet|negotiate|say)/.test(i.label) ? 'talk' : /^(drive|get in|take the|sail|row)/.test(i.label) ? 'drive' : /^(play|bowl|herd|climb|race|kick|shoot)/.test(i.label) ? 'play' : /^(read|look|see)/.test(i.label) ? 'read' : 'use');
 function icon(name, size = 22) {
   const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'ico');
   p.setAttribute('d', ICONS[name]); p.setAttribute('fill', name === 'arrow' ? 'currentColor' : 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '1.8'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); s.append(p); return s;
@@ -63,14 +70,15 @@ export default function install(G) {
   const tool = (ic, label, fn, c = '') => h('button.tool' + c, { 'aria-label': label, title: label, onclick: fn }, icon(ic));
   const bSound = tool('mute', 'sound', () => sound());
   const tools = h('div.tools.card', { role: 'group', 'aria-label': 'tools' }, tool('map', 'map (m)', () => openMap(), '.t-map'), bSound, tool('photo', 'photo mode (p)', () => photo(true)), tool('menu', 'menu and controls (esc)', () => openMenu()), h('a.tool.t-exit', { href: '/', 'aria-label': 'leave for the normal site', title: 'the normal site' }, icon('exit')));
-  const questT = h('span.q-text'), questD = h('span.q-dist'), quest = h('div.quest.card', { hidden: true }, icon('flag', 20), h('span.q-in', null, questT, questD));
+  const questT = h('span.q-text'), questD = h('span.q-dist'), questK = h('span.q-k'), quest = h('div.quest.card', { hidden: true }, h('span.q-in', null, questK, questT, questD));
   const packN = h('b'), pack = h('div.packs.card', { hidden: true }, icon('box', 18), packN, h('span', null, 'packets'));
   const stats = h('div.stats'), leave = h('button.leave.card', { hidden: true, onclick: () => tap('back') }, h('kbd', null, 'esc'), h('span', null, 'leave'));
   const toasts = h('div.toasts', { role: 'status' }), bigE = h('p.bigword', { hidden: true, 'aria-hidden': 'true' });
-  const place = h('div.place', { hidden: true }, h('p.place-n'), h('span.place-r'), h('p.place-s'));
+  const place = h('div.place', { hidden: true }, h('p.place-n'), h('span.place-r'), h('p.place-s')), where = h('div.where', { 'aria-hidden': 'true' }, h('b'), h('span'));
+  const passT = h('p.pass-t'), passS = h('p.pass-s'), pass = h('div.pass', { hidden: true, role: 'status' }, h('span.pass-k', null, 'done'), passT, passS);
   const promptL = h('span'), prompt = h('button.prompt.card', { hidden: true, tabindex: '-1', onclick: () => tap('use') }, h('kbd', null, 'e'), promptL);
-  const marks = h('div.marks', { 'aria-hidden': 'true' });
-  const hud = h('div.hud', null, marks, h('div.tl', null, quest, pack), h('div.tr', null, miniB, tools), h('div.tc', null, stats, leave), toasts, place, prompt);
+  const marks = h('div.marks', { 'aria-hidden': 'true' }), dots = Array.from({ length: 7 }, () => { const n = h('span.spot3', { hidden: true }); marks.append(n); return { n, i: null }; });
+  const hud = h('div.hud', null, marks, h('div.tl', null, quest, pack), h('div.tr', null, miniB, tools), h('div.tc', null, stats, leave), where, toasts, place, pass, prompt);
   const fade = h('div.fade', { 'aria-hidden': 'true' });
   root.append(hud, bigE, fade, live);
   hud.addEventListener('click', (e) => { if (e.detail > 0 && document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); });   // so space still jumps after a mouse click
@@ -165,7 +173,7 @@ export default function install(G) {
   // ---- small things --------------------------------------------------------------------------------
   function toast(text, o = {}) { const t = h('p.toast.card', null, text); toasts.append(t); while (toasts.children.length > 3) toasts.firstChild.remove(); setTimeout(() => { t.classList.add('bye'); setTimeout(() => t.remove(), 350); }, o.ms || 2600); }
   let bigT = 0; function big(text, o = {}) { clearTimeout(bigT); bigE.hidden = !has(text); if (bigE.hidden) return; bigE.textContent = text; bigE.classList.remove('pop'); void bigE.offsetWidth; bigE.classList.add('pop'); live.textContent = text; bigT = setTimeout(() => { bigE.hidden = true; }, o.ms || 900); }
-  let promptOn = null; function setPrompt(l) { promptOn = l || null; if (l) { promptL.textContent = l; live.textContent = l + (touch ? '' : ', press e'); } prompt.hidden = !l; useB.classList.toggle('hot', !!l); }
+  let promptOn = null; function setPrompt(l) { promptOn = l || null; if (l) { promptL.textContent = l; prompt.classList.remove('in'); void prompt.offsetWidth; prompt.classList.add('in'); live.textContent = l + (touch ? '' : ', press e'); } prompt.hidden = !l; useB.classList.toggle('hot', !!l); }
   const S = new Map(); function stat(id, label, value) {
     let s = S.get(id); if (value === null || value === undefined) { if (s) { s.n.remove(); S.delete(id); } return; }
     if (!s) { s = { l: h('span.s-l'), v: h('b.s-v') }; s.n = h('div.stat.card', null, s.l, s.v); S.set(id, s); stats.append(s.n); }
@@ -180,7 +188,7 @@ export default function install(G) {
   }
   function place3(m, W, H) {
     const o = m.o, c = E.cam, P = G.player, d = Math.hypot(o.x - P.x, o.z - P.z), hide = !!(o.hidden || (m.near && d < m.near)); if (m.n.hidden !== hide) m.n.hidden = hide; if (hide) return;
-    const lt = o.label || ''; if (m.lt !== lt) m.lab.textContent = m.lt = lt; const ds = o.dist === false || G.takeover ? '' : Math.round(d) + ' m'; if (m.ds !== ds) m.dist.textContent = m.ds = ds;
+    const lt = o.label || ''; if (m.lt !== lt) m.lab.textContent = m.lt = lt; const ds = o.dist === false || G.takeover ? '' : Math.round(m.far ? m.far() : d) + ' m'; if (m.ds !== ds) m.dist.textContent = m.ds = ds;
     const p = E.project(o.x, o.y, o.z), px = touch ? 34 : 46, top = touch ? 70 : 54, bot = touch ? 170 : 60; let x, y, a = 0, edge = false;
     if (p && p.x > px && p.x < W - px && p.y > top && p.y < H - bot) { x = p.x; y = p.y; }
     else {
@@ -188,7 +196,7 @@ export default function install(G) {
       if (p && p.w > 1) { dx = p.x - W / 2; dy = p.y - H / 2; } else { const l = Math.hypot(fx, fz) || 1; dx = (-fz * rx + fx * rz) / l; dy = Math.abs(dx) * .4 + 1; }
       const k = Math.min((W / 2 - px) / Math.max(1e-3, Math.abs(dx)), (dy < 0 ? H / 2 - top : H / 2 - bot) / Math.max(1e-3, Math.abs(dy))); x = W / 2 + dx * k; y = H / 2 + dy * k; a = Math.atan2(dx, -dy);
     }
-    if (x < (touch ? 0 : 330) && y < 156) y = 156; else if (x > W - (touch ? 140 : 215) && y < (touch ? 200 : 275)) { if (edge && y > 100) x = W - (touch ? 150 : 230); else y = touch ? 205 : 285; }     // not under the cards in the corners
+    if (!touch && y > H - 270 && x < 260) { if (edge && y > H - 100) { x = 290; y = H - 116; } else y = H - 280; } else if (!touch && y > H - 116 && x < 470) y = H - 116; if (x < (touch ? 0 : 330) && y < 156) y = 156; else if (x > W - (touch ? 140 : 215) && y < (touch ? 200 : 100)) { if (edge && y > 100) x = W - (touch ? 150 : 230); else y = touch ? 205 : 110; }     // not under the cards in the corners
     if (m.e !== edge) { m.e = edge; m.n.classList.toggle('edge', edge); }
     m.n.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; m.ar.style.transform = edge ? `rotate(${a.toFixed(2)}rad)` : '';
   }
@@ -214,7 +222,7 @@ export default function install(G) {
   // ---- drawing the island as a marker map -------------------------------------------------------------
   const MR = 130;    // the map shows this many metres from the middle to each edge
   const LIGHT = { sea: '#d3e4ea', shoal: '#e0edf0', sand: '#f1e4c3', grass: '#d3e3bf', hill: ['#dcdccf', '#d3d1c6', '#cbc8bd'], ink: '#3b3835', road: '#f7f1e4', roof: '#faf5ea', tree: '#a9c795', line: .3 };
-  const DARK = { sea: '#17201f', shoal: '#1d2827', sand: '#3a3a31', grass: '#2a3632', hill: ['#37413e', '#414b48', '#4b5552'], ink: '#dfe5df', road: '#4a5551', roof: '#59645f', tree: '#415448', line: .22 };
+  const DARK = { sea: '#14212b', shoal: '#1b303a', sand: '#5a5340', grass: '#2c3a31', hill: ['#3a463e', '#48534c', '#59625c'], ink: '#e6dfd0', road: '#a09b8e', roof: '#56605c', tree: '#38503d', line: .16 };
   const PADC = { dslabs: '#9CCDE8', indiaapi: '#B7DFA4', workshops: '#F6BD78', library: '#CDB6EC', homelab: '#9CCDE8', arcade: '#F7DD72', home: '#F6BD78', harbour: '#9CCDE8', plaza: '#D1D1D1', mountain: '#D1D1D1', forest: '#B7DFA4', alley: '#CDB6EC', cove: '#F7DD72' };
   const maps = {};
   function island(px, dark) {
@@ -223,30 +231,33 @@ export default function install(G) {
     const at = (i) => X(i * CELL - HALF), sz = CELL * s, i0 = Math.floor((HALF - MR) / CELL), i1 = cells - i0;
     for (let j = i0; j < i1; j++) for (let i = i0; i < i1; i++) { const y = cell(i, j); if (y < -1.6) continue; const x = (i + .5) * CELL - HALF, z = (j + .5) * CELL - HALF, lab = Math.abs(x) < 24 && z < -76; g.fillStyle = y < 0 ? K.shoal : y < 1.6 ? K.sand : y < 3.6 ? K.grass : lab ? K.hill[0] : K.hill[Math.min(2, Math.floor((y - 3.6) / 5))]; g.fillRect(at(i) - .3, at(j) - .3, sz + .6, sz + .6); }
     // the pads, as a loose patch of marker
-    for (const k in PLACES) { if (k === 'mountain') continue; const p = PLACES[k], n = 4, q = (a, b) => g.lineTo(X(p.x + a * p.hw * .94) + (r() - .5) * 3 * s, X(p.z + b * p.hd * .94) + (r() - .5) * 3 * s); g.globalAlpha = dark ? .16 : .42; g.fillStyle = PADC[k]; g.beginPath(); for (let t = 0; t < n; t++) q(-1 + 2 * t / n, -1); for (let t = 0; t < n; t++) q(1, -1 + 2 * t / n); for (let t = 0; t < n; t++) q(1 - 2 * t / n, 1); for (let t = 0; t < n; t++) q(-1, 1 - 2 * t / n); g.closePath(); g.fill(); g.globalAlpha = 1; }
+    for (const k in PLACES) { if (k === 'mountain') continue; const p = PLACES[k], n = 4, q = (a, b) => g.lineTo(X(p.x + a * p.hw * .94) + (r() - .5) * 3 * s, X(p.z + b * p.hd * .94) + (r() - .5) * 3 * s); g.globalAlpha = dark ? .16 : .42; g.fillStyle = PADC[k]; g.globalAlpha *= dark ? .55 : 1; g.beginPath(); for (let t = 0; t < n; t++) q(-1 + 2 * t / n, -1); for (let t = 0; t < n; t++) q(1, -1 + 2 * t / n); for (let t = 0; t < n; t++) q(1 - 2 * t / n, 1); for (let t = 0; t < n; t++) q(-1, 1 - 2 * t / n); g.closePath(); g.fill(); g.globalAlpha = 1; }
     // coast and steps
     const run = (test, w, al) => { g.strokeStyle = K.ink; g.lineWidth = w; g.globalAlpha = al; g.beginPath(); for (let j = i0; j < i1; j++) for (let i = i0; i < i1; i++) { const y = cell(i, j); if (test(y, cell(i + 1, j))) { g.moveTo(at(i + 1), at(j)); g.lineTo(at(i + 1), at(j + 1)); } if (test(y, cell(i, j + 1))) { g.moveTo(at(i), at(j + 1)); g.lineTo(at(i + 1), at(j + 1)); } } g.stroke(); g.globalAlpha = 1; };
     run((a, b) => (a > 0) !== (b > 0), lw * 1.7, .85); run((a, b) => a > 1.9 && b > 1.9 && Math.abs(a - b) > .4, lw * .8, K.line);
     // roads: ink first, paper on top
     const roads = (w, col, dash) => { g.strokeStyle = col; g.setLineDash(dash || []); g.lineCap = dash ? 'butt' : 'round'; g.lineWidth = dash ? w : RING.w * s + w; g.beginPath(); g.arc(X(0), X(0), RING.r * s, 0, PI2); g.stroke(); for (const p of SPOKES) { g.lineWidth = dash ? w : p.w * s + w; g.beginPath(); g.moveTo(X(p.x0), X(p.z0)); g.lineTo(X(p.x1), X(p.z1)); g.stroke(); } g.setLineDash([]); g.lineCap = 'round'; };
-    roads(lw * 2.4, dark ? '#a9b2ac' : '#6b6660'); roads(0, K.road); g.globalAlpha = .35; roads(lw, K.ink, [s * 2.4, s * 2.4]); g.globalAlpha = 1;
+    roads(lw * 2.4, dark ? '#1b2420' : '#6b6660'); roads(0, K.road); if (!dark) { g.globalAlpha = .35; roads(lw, K.ink, [s * 2.4, s * 2.4]); g.globalAlpha = 1; }
     // whatever is solid, seen from above
     const list = []; G.phys.near(0, 0, MR, (o) => { if (!o.sensor && Math.max(Math.abs(o.x), Math.abs(o.z)) < MR) list.push(o); }); list.sort((a, b) => a.y1 - b.y1);
+    const town = G.town ? G.town.all : [];
     for (const o of list) {
-      if (o.y1 - height(o.x, o.z) < 1.4) continue;
+      if (o.y1 - height(o.x, o.z) < 1.4 || o.vehicle || town.some((b) => b.holds(o.x, o.z, 1.2))) continue;
       if (o.kind === 'cyl') { if (o.r < .22 || o.r > 9) continue; g.beginPath(); g.arc(X(o.x), X(o.z), Math.max(o.r, 1.1) * s, 0, PI2); g.fillStyle = o.r < 1.4 ? K.tree : K.roof; g.fill(); g.lineWidth = lw * .7; g.strokeStyle = K.ink; g.globalAlpha = .45; g.stroke(); g.globalAlpha = 1; continue; }
       const area = o.hw * o.hd; if (area < 1.1 || o.hw > 24 || o.hd > 24) continue; const w = o.hw * s, d = o.hd * s; g.save(); g.translate(X(o.x), X(o.z)); g.rotate(-o.yaw); g.fillStyle = K.roof; g.fillRect(-w, -d, w * 2, d * 2);
       if (area > 5) { g.fillStyle = PADC[placeAt(o.x, o.z)] || '#D1D1D1'; g.globalAlpha = dark ? .3 : .55; g.fillRect(-w, -d, w * 2, d * 2); } g.globalAlpha = .85; g.lineWidth = lw * (area > 5 ? 1.3 : .8); g.strokeStyle = K.ink; g.strokeRect(-w, -d, w * 2, d * 2); g.restore();
     }
+    // the buildings you can go into: one clean block each in their own colour, with a gap where the door is
+    for (const b of town) { g.save(); g.translate(X(b.x), X(b.z)); g.rotate(-b.yaw); const w = b.w * s, d = b.d * s, q = Math.min(w, d) * .12; g.beginPath(); g.moveTo(-w / 2, -d / 2); g.lineTo(w / 2, -d / 2); g.lineTo(w / 2, d / 2 - q); g.quadraticCurveTo(w / 2, d / 2, w / 2 - q, d / 2); g.lineTo(-w / 2 + q, d / 2); g.quadraticCurveTo(-w / 2, d / 2, -w / 2, d / 2 - q); g.closePath(); g.fillStyle = b.accent; g.globalAlpha = .92; g.fill(); g.globalAlpha = 1; g.lineWidth = lw * 1.3; g.strokeStyle = dark ? 'rgba(255,246,230,.75)' : K.ink; g.stroke(); const o = b.doors[0]; if (o) { g.fillStyle = '#ffe2a8'; g.fillRect((o.x - o.w / 2) * s, d / 2 - lw * 1.6, o.w * s, lw * 3.4); } g.restore(); }
     if (px > 700) { g.strokeStyle = K.ink; g.globalAlpha = .28; g.lineWidth = lw * 1.1; for (let n = 0; n < 90; n++) { const x = (r() - .5) * 1.92 * MR, z = (r() - .5) * 1.92 * MR; if (height(x, z) > -2.4 || height(x + 8, z) > -2 || height(x - 5, z) > -2) continue; g.beginPath(); g.moveTo(X(x - 3), X(z)); g.quadraticCurveTo(X(x - 1.5), X(z - 1.8), X(x), X(z)); g.quadraticCurveTo(X(x + 1.5), X(z + 1.5), X(x + 3), X(z - .3)); g.stroke(); } g.globalAlpha = 1; }
     return maps[key] = c;
   }
 
   // ---- places, games and packets, however the other modules spell them ----------------------------------
   function spots() {
-    const out = [], add = (o, kind) => { if (!o || !num(o.x) || !num(o.z)) return; const name = o.name || o.label || o.title || o.id; if (!name || out.some((q) => q.name === name && Math.hypot(q.x - o.x, q.z - o.z) < 20)) return; out.push({ name: String(name), x: o.x, z: o.z, blurb: o.blurb || o.text || o.desc || '', href: o.href || o.url || (typeof o.link === 'string' ? o.link : ''), kind: o.kind === 'game' ? 'game' : kind, game: kind === 'game' ? o.id : null, at: o.at || o.stand || null, yaw: o.yaw }); };
+    const out = [], add = (o, kind) => { if (!o || !num(o.x) || !num(o.z)) return; const name = o.name || o.label || o.title || o.id; if (!name || out.some((q) => q.name === name && Math.hypot(q.x - o.x, q.z - o.z) < 20)) return; out.push({ name: String(name), x: o.x, z: o.z, blurb: o.blurb || o.text || o.desc || '', href: o.href || o.url || (typeof o.link === 'string' ? o.link : ''), kind: o.kind === 'game' ? 'game' : kind, game: kind === 'game' ? o.id : null, id: o.id || null, door: !!o.door, accent: o.accent || null, at: o.at || o.stand || null, yaw: o.yaw }); };
     for (const o of arr(G.landmarks)) add(o, 'place'); for (const g of G.games.list) add(g, 'game');
-    for (const k in PLACES) { const p = PLACES[k]; if (!out.some((q) => q.name === p.name || (q.kind === 'place' && Math.abs(q.x - p.x) < p.hw && Math.abs(q.z - p.z) < p.hd))) add({ name: p.name, x: p.x, z: p.z, blurb: SAY[k] + '.' }, 'place'); }
+    for (const k in PLACES) { const p = PLACES[k]; if (!out.some((q) => q.name === p.name || (q.kind === 'place' && Math.abs(q.x - p.x) < p.hw && Math.abs(q.z - p.z) < p.hd))) add({ id: k, name: p.name, x: p.x, z: p.z, blurb: SAY[k] + '.' }, 'place'); }
     return out;
   }
   function packs() {
@@ -270,21 +281,25 @@ export default function install(G) {
   function travel(s) {
     close(); blink(() => {
       const P = G.player, V = P.vehicle, VS = G.vehicles; if (V) { if (V.exit) V.exit(); else if (V.leave) V.leave(); else if (VS && VS.exit) VS.exit(V); else if (VS && VS.leave) VS.leave(V); } if (P.vehicle) { toast('get out of that first.'); return; }
-      const p = freeSpot(s); P.teleport(p.x, p.z, Math.atan2(s.x - p.x, s.z - p.z)); lastPlace = placeAt(p.x, p.z); sfx('whoosh', { v: .5 }); toast(s.name);
+      const p = freeSpot(s); P.teleport(p.x, p.z, s.door && num(s.yaw) ? s.yaw : Math.atan2(s.x - p.x, s.z - p.z)); lastPlace = placeAt(p.x, p.z); sfx('whoosh', { v: .5 }); toast(s.name);
     });
   }
 
+  const glyph = (s) => GLYPH[s.id] || (s.kind === 'game' ? 'play' : 'pin');
   // ---- map screen ------------------------------------------------------------------------------------------
   const plainLists = () => [...document.querySelectorAll('#plain ul[data-list]')].map((ul) => { const c = ul.cloneNode(true); return h('div.pl', null, h('h3', null, ul.dataset.list), c); });
   function openMap() {
-    if (title || shooting || G.games.active || G.takeover) return; const all = spots(), end = () => done(), dark = html.classList.contains('dim'), q = G.quest, P = G.player, pc = (v) => (v + MR) / (2 * MR) * 100 + '%';
+    if (title || shooting || G.games.active || G.takeover) return; const all = spots(), seen = new Set(G.save.get('seen', [])), doors = all.filter((s) => s.door), end = () => done(), way = (s) => { close(); if (G.nav) G.nav.go({ ...s, x: s.at ? (s.at.x ?? s.at[0]) : s.x, z: s.at ? (s.at.z ?? s.at[1]) : s.z }); }, dark = html.classList.contains('dim'), q = G.quest, P = G.player, pc = (v) => (v + MR) / (2 * MR) * 100 + '%';
     const cv = h('canvas', { width: 1200, height: 1200, 'aria-hidden': 'true' }), lines = document.createElementNS(NS, 'svg'), wrap = h('div.sheet', null, cv, lines), info = h('div.pick', { 'aria-live': 'polite' }); lines.setAttribute('class', 'leads'); lines.setAttribute('aria-hidden', 'true');
     const me = h('span.me', { 'aria-hidden': 'true' }, icon('arrow', 20)); me.style.left = pc(P.x); me.style.top = pc(P.z); me.style.transform = `translate(-50%,-50%) rotate(${Math.PI - P.yaw}rad)`;
-    const pins = all.map((s, i) => { const b = h('button.pin.' + s.kind, { 'aria-label': s.name + (s.kind === 'game' ? ', a game' : ''), title: s.name, onclick: () => pick(i), ondblclick: () => travel(s) }, h('span.dot'), h('span.lab', null, s.name)); b.style.left = pc(s.x); b.style.top = pc(s.z); return b; });
-    const pick = (i) => { pins.forEach((p, n) => p.classList.toggle('sel', n === i)); const s = all[i], best = s.game ? G.games.best(s.game) : null; info.replaceChildren(...[h('p.kick', null, s.kind === 'game' ? 'a game' : 'a place'), h('h3', null, s.name), s.blurb ? para(s.blurb) : null, has(best) && typeof best !== 'object' ? h('p.best', null, 'your best: ', h('b', null, best)) : null, h('div.btns', null, btn('take me there', () => travel(s), true), s.href ? link({ label: /^mailto:/.test(s.href) ? 'write an email' : 'open the page', href: s.href }) : null)].filter(Boolean)); sfx('click', { v: .5 }); };
+    const pins = all.map((s, i) => { const b = h('button.pin.pin-' + s.kind, { 'aria-label': s.name + (s.kind === 'game' ? ', a game' : ''), title: s.name, onclick: (e) => { e.stopPropagation(); pick(i); }, ondblclick: () => way(s) }, h('span.dot', { style: s.accent ? 'background:' + s.accent : null }, icon(glyph(s), 13)), h('span.lab', null, s.name)); if (seen.has(s.id)) b.classList.add('seen'); b.style.left = pc(s.x); b.style.top = pc(s.z); return b; });
+    const pick = (i, free) => { pins.forEach((p, n) => p.classList.toggle('sel', n === i)); flagW.hidden = !free; const s = free || all[i], best = s.game ? G.games.best(s.game) : null; info.replaceChildren(...[h('p.kick', null, s.free ? 'anywhere you like' : s.kind === 'game' ? 'a game' : seen.has(s.id) ? 'a place. you have been inside' : s.door ? 'a place. the door is open' : 'a place'), h('h3', null, s.name), s.blurb ? para(s.blurb) : null, has(best) && typeof best !== 'object' ? h('p.best', null, 'your best: ', h('b', null, best)) : null, h('div.btns', null, btn('show me the way', () => way(s), true), s.free ? null : btn('drop me there', () => travel(s)), s.href ? link({ label: /^mailto:/.test(s.href) ? 'write an email' : 'open the page', href: s.href }) : null)].filter(Boolean)); sfx('click', { v: .5 }); };
     if (q && num(q.x)) { const f = h('span.qflag', { 'aria-hidden': 'true' }, icon('flag', 22)); f.style.left = pc(q.x); f.style.top = pc(q.z); wrap.append(f); }
-    info.append(...[h('p.kick', null, 'the map'), h('p.hint', null, 'pick a spot and i\'ll drop you next to it.'), q && q.text ? h('p.hint', null, 'next: ' + q.text) : null].filter(Boolean));
-    wrap.append(...pins, me);
+    info.append(...[h('p.kick', null, 'the map'), h('h3', null, G.nav && G.nav.way ? 'on the way to ' + G.nav.way.name : 'where to'), h('p.hint', null, 'pick a place, or anywhere on the island. follow the arrows from there.'), doors.length ? h('p.hint', null, 'been inside ' + doors.filter((s) => seen.has(s.id)).length + ' of ' + doors.length + ' buildings.') : null, h('div.btns', null, G.nav && G.nav.way ? btn('forget it', () => { G.nav.clear(); end(); }) : null, q && q.text && !q.done && num(q.x) ? btn('next: ' + q.text, () => { if (G.nav) G.nav.clear(); end(); }) : null)].filter(Boolean));
+    const flagW = h('span.qflag.w', { 'aria-hidden': 'true', hidden: true }, icon('pin', 24)), W0 = G.nav && G.nav.way; if (W0) { flagW.hidden = false; flagW.style.left = pc(W0.x); flagW.style.top = pc(W0.z); }
+    wrap.addEventListener('click', (e) => { const r = wrap.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width * 2 - 1) * MR, z = ((e.clientY - r.top) / r.height * 2 - 1) * MR; if (height(x, z) < .4) return; flagW.style.left = pc(x); flagW.style.top = pc(z); pick(-1, { name: 'this spot', x, z, free: true, kind: 'place', blurb: Math.round(Math.hypot(x - P.x, z - P.z)) + ' m from where you stand.' }); });
+    if (G.nav && G.nav.points.length > 1) { const l = document.createElementNS(NS, 'polyline'); l.setAttribute('points', [[P.x, P.z], ...G.nav.points].map(([x, z]) => ((x + MR) / (2 * MR) * 100).toFixed(2) + ',' + ((z + MR) / (2 * MR) * 100).toFixed(2)).join(' ')); const v = document.createElementNS(NS, 'svg'); v.setAttribute('viewBox', '0 0 100 100'); v.setAttribute('class', 'trail'); v.append(l); wrap.append(v); }
+    wrap.append(...pins, flagW, me);
     const node = h('section.atlas.card', null, closeB(end), h('div.left', null, wrap), h('div.right', null, info, h('div.plain', null, h('p.kick', null, 'or skip the walking'), ...plainLists(), h('p.foot', null, link({ label: 'the normal site', href: '/' }, 'a')))));
     const near = all.map((s, i) => [Math.hypot(s.x - P.x, s.z - P.z), i]).sort((a, b) => a[0] - b[0])[0], lay = () => layLabels(wrap, lines, pins, all, me), ro = new ResizeObserver(lay);
     open({ kind: 'k-map', label: 'map of the island', node, outside: end, escape: end, end: () => ro.disconnect(), focus: near ? pins[near[1]] : null,
@@ -297,13 +312,13 @@ export default function install(G) {
   /* put every name next to its dot without covering another one; further away gets a thin line back to the dot */
   function layLabels(wrap, svg, pins, all, me) {
     const W = wrap.clientWidth; if (!W) return; svg.setAttribute('viewBox', `0 0 ${W} ${W}`); svg.replaceChildren(); const small = W < 470; wrap.classList.toggle('tiny', small);
-    const pt = all.map((s) => [(s.x + MR) / (2 * MR) * W, (s.z + MR) / (2 * MR) * W]), boxes = pt.map((p) => [p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]), segs = []; boxes.push([me.offsetLeft - 9, me.offsetTop - 9, me.offsetLeft + 9, me.offsetTop + 9]); { const a = wrap.closest('.card').querySelector('.x').getBoundingClientRect(), b = wrap.getBoundingClientRect(); boxes.push([a.left - b.left, a.top - b.top, a.right - b.left, a.bottom - b.top]); }
+    const pt = all.map((s) => [(s.x + MR) / (2 * MR) * W, (s.z + MR) / (2 * MR) * W]), boxes = pt.map((p) => [p[0] - 11, p[1] - 11, p[0] + 11, p[1] + 11]), segs = []; boxes.push([me.offsetLeft - 9, me.offsetTop - 9, me.offsetLeft + 9, me.offsetTop + 9]); { const a = wrap.closest('.card').querySelector('.x').getBoundingClientRect(), b = wrap.getBoundingClientRect(); boxes.push([a.left - b.left, a.top - b.top, a.right - b.left, a.bottom - b.top]); }
     const clash = (a, skip) => boxes.some((b, i) => i !== skip && a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]), o = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]), cross = (p, q) => segs.some((s) => o(p, q, s[0]) * o(p, q, s[1]) < 0 && o(s[0], s[1], p) * o(s[0], s[1], q) < 0);
     // the middle is the crowded part, so it chooses first
     const order = all.map((s, i) => i).sort((a, b) => Math.hypot(all[a].x, all[a].z) - Math.hypot(all[b].x, all[b].z));
     for (const i of order) {
       const lab = pins[i].lastChild; lab.style.left = lab.style.top = ''; pins[i].classList.remove('bare'); const w = lab.offsetWidth, hh = lab.offsetHeight, [x, y] = pt[i], out = Math.atan2(y - W / 2, x - W / 2); let best = null, bs = 1e9; if (!w) continue;
-      for (const r of small ? [9, 16] : [9, 14, 24, 38, 54, 74, 96]) {
+      for (const r of small ? [13, 19] : [13, 17, 26, 38, 54, 74, 96]) {
         for (let k = 0; k < 24; k++) {
           const a = k * PI2 / 24, c = Math.cos(a), s = Math.sin(a), ex = x + c * r, ey = y + s * r, bx = c > .3 ? ex : c < -.3 ? ex - w : ex - w / 2, by = s > .8 ? ey : s < -.8 ? ey - hh : ey - hh / 2 + s * hh * .4, b = [bx - 1, by - 1, bx + w + 1, by + hh + 1];
           if (b[0] < 3 || b[1] < 3 || b[2] > W - 3 || b[3] > W - 3 || clash(b, i)) continue; const score = r + (1 - Math.cos(a - out)) * r * .25 + (Math.abs(s) > .5 ? 3 : 0) + (r > 16 && cross([x, y], [ex, ey]) ? 60 : 0); if (score < bs) { bs = score; best = [bx, by, ex, ey, r, b]; }
@@ -311,12 +326,12 @@ export default function install(G) {
         if (best && bs < r * 1.5) break;
       }
       pins[i].classList.toggle('bare', !best); if (!best) { if (x > W / 2) lab.style.left = -9 - w + 'px'; continue; } lab.style.left = best[0] - x + 'px'; lab.style.top = best[1] - y + 'px'; boxes.push(best[5]);
-      if (best[4] > 16) { segs.push([[x, y], [best[2], best[3]]]); const l = document.createElementNS(NS, 'path'); l.setAttribute('d', `M${x} ${y}L${best[2]} ${best[3]}`); svg.append(l); }
+      if (best[4] > 19) { segs.push([[x, y], [best[2], best[3]]]); const l = document.createElementNS(NS, 'path'); l.setAttribute('d', `M${x} ${y}L${best[2]} ${best[3]}`); svg.append(l); }
     }
   }
 
   // ---- menu ---------------------------------------------------------------------------------------------------
-  const KEYS = [[['w', 'a', 's', 'd'], 'walk, arrows too'], [['shift'], 'run'], [['space'], 'jump'], [['e'], 'read, talk, drive'], [['mouse', 'wheel'], 'look, zoom. no button to hold'], [['m'], 'map'], [['p'], 'photo'], [['q'], 'wave, or worse'], [['c'], 'change hat'], [['h'], 'horn'], [['t'], 'skip some hours'], [['n'], 'sound'], [['esc'], 'this, or leave a game']];
+  const KEYS = [[['w', 'a', 's', 'd'], 'walk, arrows too'], [['shift'], 'run'], [['space'], 'jump'], [['e'], 'read, talk, drive'], [['mouse', 'wheel'], 'look, zoom. no button to hold'], [['m'], 'map, and the way there'], [['p'], 'photo'], [['q'], 'wave, or worse'], [['c'], 'change hat'], [['h'], 'horn'], [['t'], 'skip some hours'], [['n'], 'sound'], [['esc'], 'this, or leave a game']];
   const TKEYS = [['left thumb', 'walk'], ['drag anywhere else', 'look around'], ['use', 'read, talk, drive'], ['up arrow', 'jump'], ['double arrow', 'run, it stays on'], ['the little map', 'opens the big one']];
   const hats = () => { const T = G.hats; return T ? arr(T.list).map((q) => typeof q === 'string' ? { id: q, name: q, got: true } : { id: q.id ?? q.name, name: q.name || q.label || q.id, got: !(q.locked === true || q.got === false || q.owned === false || q.unlocked === false || (typeof T.has === 'function' && !T.has(q.id ?? q.name))), hint: q.hint || q.how || '' }) : []; };
   const T0 = E.tier; let gfxNow = G.save.get('gfx', G.low ? 'low' : 'high'); function gfx(v) { gfxNow = v; G.save.set('gfx', v); E.tier = v === 'low' ? 'low' : T0; E.ratio = v === 'low' ? .7 : G.low ? .75 : 1; }
@@ -373,7 +388,7 @@ export default function install(G) {
   addEventListener('pointerdown', (e) => { if (!title || title.over || e.target.closest('a, button')) return; if (title.poke()) start(); });
   G.on('loading', (m) => { if (title) title.loading(m); }); G.on('light', (v) => { if (title) title.light(v); });
   G.on('ready', () => {
-    if (gfxNow === 'low') gfx('low'); paintSound(); island(640, true);
+    if (gfxNow === 'low') gfx('low'); paintSound(); setTimeout(() => island(1200, true), 400);
     if (G.q.has('skip')) { title.node.remove(); if (window.Stars) window.Stars.stop(); title.tick = () => {}; const F = E.fx; title.leave = null; title = null; hud.inert = false; pad.inert = false; cls('titled', false); G.stopIntro = true; F.gain = [1, 1, 1]; return; }
     G.cam.override = title.drift; title.ready();
   });
@@ -381,27 +396,50 @@ export default function install(G) {
   addEventListener('pagehide', () => { const P = G.player; if (leaving || !G.playing || !P) return; const s = P.vehicle || !P.grounded ? P.safe : P; try { sessionStorage.setItem('boxworld.at', JSON.stringify({ x: s.x, y: s.y, z: s.z, yaw: P.yaw, t: Date.now() })); } catch (e) { /* fine */ } });
 
   // ---- every frame ----------------------------------------------------------------------------------------------------------
-  let lastPlace = 'plaza', placeT = 0, slowT = 0, qm = null, qref = null, qtext = '', packS = '';
-  function showPlace(k) { place.children[0].textContent = PLACES[k].name; place.children[2].textContent = SAY[k] || ''; place.hidden = false; place.classList.remove('in'); void place.offsetWidth; place.classList.add('in'); live.textContent = PLACES[k].name; hud.classList.add('placing'); hud.style.setProperty('--under', place.offsetTop + place.offsetHeight + 12 + 'px'); clearTimeout(placeT); placeT = setTimeout(() => { place.hidden = true; hud.classList.remove('placing'); }, 3400); }
+  let lastPlace = 'plaza', placeT = 0, slowT = 0, qm = null, qref = null, qway = null, qtext = '', packS = '';
+  function showPlace(k) { title3(PLACES[k].name, SAY[k] || ''); }
+  function title3(name, sub, c) { place.children[0].textContent = name; place.children[2].textContent = sub; place.style.setProperty('--c', c || 'var(--amber)'); place.hidden = false; place.classList.remove('in'); void place.offsetWidth; place.classList.add('in'); live.textContent = name; clearTimeout(placeT); placeT = setTimeout(() => { place.hidden = true; }, 3600); }
+  /* one thing off the list: what it was, and what is next */
+  let passT0 = 0; function passed(t, sub) { passT.textContent = t; passS.textContent = sub || ''; pass.hidden = false; pass.classList.remove('in'); void pass.offsetWidth; pass.classList.add('in'); root.classList.add('passing'); clearTimeout(passT0); setTimeout(() => root.classList.remove('passing'), 2600); passT0 = setTimeout(() => { pass.hidden = true; }, 4600); }
+  G.on('inside', (b) => { if (!b || !G.playing) return; const l = (G.landmarks || []).find((q) => q.b === b); title3(l ? l.name : b.name, l ? l.blurb : '', b.accent); const seen = G.save.get('seen', []); if (!seen.includes(b.id)) G.save.set('seen', [...seen, b.id]); });
   function drawQuest() {
-    const q = G.quest, was = qtext; qref = q; qtext = q ? q.text : ''; quest.hidden = !q || !q.text; if (q && q.text !== was) { questT.textContent = q.text || ''; questD.textContent = ''; quest.classList.remove('new'); void quest.offsetWidth; quest.classList.add('new'); }
-    if (!q || !num(q.x) || !num(q.z)) { if (qm) { qm.remove(); qm = null; } return; } const o = { x: q.x, z: q.z, y: (q.y ?? Math.max(0, height(q.x, q.z))) + 4.2 }; if (qm) qm.set(o); else { qm = marker(o, '.quest-m'); qm.near = 5; }
+    const w = G.nav && G.nav.way, q = w ? { text: w.name, x: w.x, z: w.z } : G.quest, was = qtext; qref = G.quest; qway = w; qtext = q ? (w ? '>' : '') + q.text : ''; quest.hidden = !q || !q.text; quest.classList.toggle('way', !!w);
+    if (q && qtext !== was) { questK.textContent = w ? 'going to' : G.quest.done ? 'nothing left to do' : num(G.quest.n) ? 'next, ' + (G.quest.n + 1) + ' of ' + G.quest.of : 'next'; questT.textContent = q.text || ''; questD.textContent = ''; quest.classList.remove('new'); void quest.offsetWidth; quest.classList.add('new'); }
+    if (!q || !num(q.x) || !num(q.z)) { if (qm) { qm.remove(); qm = null; } return; } const o = { x: q.x, z: q.z, y: (q.y ?? Math.max(0, height(q.x, q.z))) + 2.5 }; if (qm) qm.set(o); else { qm = marker(o, '.quest-m'); qm.near = 9; qm.far = () => G.nav ? G.nav.left || 0 : 0; }
   }
+  G.on('way', drawQuest);
   G.on('quest', drawQuest); G.on('gamestop', () => { quietEsc = frame + 1; buttons(); });
 
-  let mW = 0; function drawMini() {
-    const css = mini.clientWidth; if (!css) return; const dpr = Math.min(2, devicePixelRatio || 1), n = Math.round(css * dpr), dark = html.classList.contains('dim'); if (mW !== n) { mW = n; mini.width = mini.height = n; }
-    const g = mini.getContext('2d'), P = G.player, c = E.cam, yaw = Math.atan2(c.target[0] - c.pos[0], c.target[2] - c.pos[2]) + Math.PI, range = P.vehicle ? 64 : 44, s = n / 2 / range, ink = dark ? '#f3f5f0' : '#3b3835', paper = dark ? '#1e2624' : '#fbf8f1';
-    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = dark ? DARK.sea : LIGHT.sea; g.fillRect(0, 0, n, n); g.translate(n / 2, n / 2); g.rotate(yaw); g.scale(s, s); g.translate(-P.x, -P.z); g.drawImage(island(640, dark), -MR, -MR, MR * 2, MR * 2);
-    const disc = (x, z, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, z, r, 0, PI2); g.fill(); g.stroke(); }; g.strokeStyle = ink; g.lineWidth = .7;
-    const pk = packs(); if (pk) for (const q of pk.list) if (Math.hypot(q.x - P.x, q.z - P.z) < 34) { g.fillStyle = '#cf9f68'; g.beginPath(); g.rect(q.x - 1.3, q.z - 1.3, 2.6, 2.6); g.fill(); g.stroke(); }
-    for (const m of G.games.list) if (num(m.x)) disc(m.x, m.z, 1.7, '#F7DD72');
-    const edge = (x, z, fn) => { const dx = x - P.x, dz = z - P.z, k = Math.min(1, (range * .8) / Math.max(Math.hypot(dx, dz), .01)); g.save(); g.translate(P.x + dx * k, P.z + dz * k); g.rotate(-yaw); g.strokeStyle = '#3b3835'; g.lineWidth = .9; fn(); g.restore(); };
-    for (const m of M) if (m !== qm && !m.o.hidden && !G.takeover) edge(m.o.x, m.o.z, () => disc(0, 0, 2.6, '#9CCDE8'));
-    const q = G.quest; if (q && num(q.x) && !G.games.active) edge(q.x, q.z, () => { g.fillStyle = '#fb0'; g.beginPath(); g.moveTo(0, 4); g.lineTo(-3.3, 0); g.lineTo(0, -4); g.lineTo(3.3, 0); g.closePath(); g.fill(); g.stroke(); });
-    g.translate(P.x, P.z); g.rotate(-(P.vehicle && num(P.vehicle.yaw) ? P.vehicle.yaw : P.yaw)); g.fillStyle = ink; g.strokeStyle = paper; g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath(); g.moveTo(0, 5); g.lineTo(3.3, -3.6); g.lineTo(0, -1.8); g.lineTo(-3.3, -3.6); g.closePath(); g.stroke(); g.fill();
-    g.setTransform(1, 0, 0, 1, 0, 0); const dx = Math.sin(yaw), dy = -Math.cos(yaw), k = (n / 2 - 12 * dpr) / Math.max(Math.abs(dx), Math.abs(dy)); g.font = '900 ' + 12 * dpr + 'px Merriweather, Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4 * dpr; g.strokeText('n', n / 2 + dx * k, n / 2 + dy * k); g.fillText('n', n / 2 + dx * k, n / 2 + dy * k);
+  /* small round marks float on everything you can use nearby. the one 'e' would use opens into its label */
+  function spots3(W, H) {
+    const P = G.player, F = G.focus, head = E.project(P.x, P.y + 1.62, P.z), list = G.nearby || []; let n = 0;
+    for (const i of list) {
+      if (i === F && promptOn) continue; const q = dots[n], d = Math.hypot(i.x - P.x, i.z - P.z), p = i.dot ? E.project(...i.dot) : E.project(i.x, i.y + 1.5, i.z); if (!q) break; if (!p || p.x < 20 || p.x > W - 20 || p.y < 60 || p.y > H - 30 || p.w < 1) continue; n++;
+      const k = KIND(i); if (q.k !== k) { q.k = k; q.n.replaceChildren(icon(k, 15)); } if (q.n.hidden) q.n.hidden = false; q.n.style.opacity = clamp((10 - d) / 3.5, 0, .95).toFixed(2); q.n.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${clamp(1.25 - d * .055, .62, 1.05).toFixed(2)})`;
+    }
+    for (; n < dots.length; n++) if (!dots[n].n.hidden) dots[n].n.hidden = true;
+    if (!promptOn || touch) return; const o = F ? (F.dot ? E.project(...F.dot) : E.project(F.x, F.y + 1.5, F.z)) : null, w = prompt.offsetWidth; let x = o ? o.x - w / 2 : W / 2 - w / 2, y = o ? o.y - 24 : H * .62;
+    if (head) { const r = 34 + 190 / head.w; if (x < head.x + r && x + w > head.x - r && y < head.y + r * 1.5 && y + 46 > head.y - r) x = (o ? o.x : W) >= head.x ? head.x + r : head.x - r - w; }      // never over your own head
+    x = clamp(x, 14, W - w - 14); y = clamp(y, 70, H - 90); if (x < 270) y = Math.min(y, H - 320); prompt.x = prompt.x === undefined || prompt.was !== F ? x : damp(prompt.x, x, 14, G.dt || .016); prompt.y = prompt.y0 === undefined || prompt.was !== F ? y : damp(prompt.y0, y, 14, G.dt || .016); prompt.y0 = prompt.y; prompt.was = F; prompt.style.transform = `translate(${prompt.x.toFixed(1)}px,${prompt.y.toFixed(1)}px)`;
   }
+
+  const P2 = {}, glyph2 = (n) => P2[n] || (P2[n] = new Path2D(ICONS[n]));
+  /* the radar: round, turns with you, the way there in amber. places you can enter carry their icon */
+  let mW = 0; function drawMini() {
+    const css = mini.clientWidth; if (!css) return; const dpr = Math.min(2, devicePixelRatio || 1), n = Math.round(css * dpr); if (mW !== n) { mW = n; mini.width = mini.height = n; }
+    const g = mini.getContext('2d'), P = G.player, c = E.cam, V = P.vehicle, yaw = Math.atan2(c.target[0] - c.pos[0], c.target[2] - c.pos[2]) + Math.PI, range = mini.r = damp(mini.r || 40, V ? 62 + Math.min(24, Math.abs(V.speed || 0)) : G.inside ? 22 : 40, 4, .033), R = n / 2, s = R / range, cs = Math.cos(yaw), sn = Math.sin(yaw), to = (x, z) => { const a = (x - P.x) * s, b = (z - P.z) * s; return [a * cs - b * sn, a * sn + b * cs]; };
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = DARK.sea; g.fillRect(0, 0, n, n); g.save(); g.translate(R, R); g.rotate(yaw); g.scale(s, s); g.translate(-P.x, -P.z); g.drawImage(island(1200, true), -MR, -MR, MR * 2, MR * 2); g.restore(); g.translate(R, R); g.lineJoin = g.lineCap = 'round';
+    const T = G.nav && !G.games.active ? G.nav.target : null, pts = T ? G.nav.points : []; if (pts.length > 1) { g.beginPath(); g.moveTo(0, 0); for (let i = 1; i < pts.length; i++) g.lineTo(...to(pts[i][0], pts[i][1])); g.strokeStyle = 'rgba(12,14,18,.75)'; g.lineWidth = 7.5 * dpr; g.stroke(); g.strokeStyle = '#ffb347'; g.lineWidth = 4.2 * dpr; g.stroke(); }
+    const lim = R - 13 * dpr, blip = (x, z, r, col, ic, stay, fg = '#fff8ea') => { let [a, b] = to(x, z); const l = Math.hypot(a, b); if (l > lim) { if (!stay) { if (l > R + r) return; } else { a *= lim / l; b *= lim / l; } } g.beginPath(); g.arc(a, b, r, 0, PI2); g.fillStyle = col; g.fill(); g.strokeStyle = 'rgba(12,14,18,.85)'; g.lineWidth = 1.6 * dpr; g.stroke(); if (ic) { const k = r * 1.3 / 24; g.save(); g.translate(a - 12 * k, b - 12 * k); g.scale(k, k); g.strokeStyle = fg; g.lineWidth = 2.4; g.stroke(glyph2(ic)); g.restore(); } };
+    const pk = packs(); if (pk) for (const q of pk.list) if (Math.hypot(q.x - P.x, q.z - P.z) < 30) blip(q.x, q.z, 3.6 * dpr, '#d9a96f');
+    for (const q of G.games.list) if (num(q.x)) blip(q.x, q.z, 7 * dpr, '#f0c94c', 'play', false, '#2a2418'); if (!V && G.vehicles && G.vehicles.list) for (const v of G.vehicles.list) if (Math.hypot(v.x - P.x, v.z - P.z) < range) blip(v.x, v.z, 5.5 * dpr, '#7fb6d6', 'drive', false, '#14212b');
+    for (const l of G.landmarks || []) blip(l.b ? l.b.x : l.x, l.b ? l.b.z : l.z, 8.6 * dpr, l.accent || '#6c7a74', GLYPH[l.id] || 'pin');
+    for (const m of M) if (m !== qm && !m.o.hidden && !G.takeover) blip(m.o.x, m.o.z, 6 * dpr, '#9CCDE8', null, true);
+    if (T) blip(T.x, T.z, 8.5 * dpr, '#ffb347', way2(T) ? 'pin' : 'flag', true, '#2a1c08');
+    g.save(); g.rotate(yaw - (V && num(V.yaw) ? V.yaw : P.yaw) + Math.PI); g.beginPath(); g.moveTo(0, -9 * dpr); g.lineTo(6.4 * dpr, 7.4 * dpr); g.lineTo(0, 4 * dpr); g.lineTo(-6.4 * dpr, 7.4 * dpr); g.closePath(); g.lineWidth = 3 * dpr; g.strokeStyle = 'rgba(12,14,18,.9)'; g.stroke(); g.fillStyle = '#fff'; g.fill(); g.restore();
+    const [nx, ny] = [sn, -cs], k = R - 11 * dpr; g.beginPath(); g.arc(nx * k, ny * k, 8.5 * dpr, 0, PI2); g.fillStyle = 'rgba(12,14,18,.85)'; g.fill(); g.fillStyle = '#f6efe2'; g.font = '900 ' + 11 * dpr + 'px Merriweather, Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('n', nx * k, ny * k - dpr * .5);
+  }
+  const way2 = (T) => G.nav.way === T;
 
   G.on('ui', (dt) => {
     frame++; while (tapped.length) I.press(tapped.pop(), false); const P = G.player; if (!P) return; const game = !!G.games.active, take = !!G.takeover;
@@ -416,17 +454,18 @@ export default function install(G) {
       if (touch && running) I.press('run', Math.hypot(I.touch.x, I.touch.y) > .1);
     }
     cls('gaming', game); cls('away', take); if (leave.hidden === game) leave.hidden = !game;
-    if (G.quest !== qref || (G.quest && G.quest.text !== qtext)) drawQuest(); if (qm) qm.o.hidden = game || take || !G.playing;
+    if (G.quest !== qref || (G.nav && G.nav.way !== qway)) drawQuest(); if (qm) qm.o.hidden = game || take || !G.playing;
     if (G.playing && !modal) {
       const W = innerWidth, H = innerHeight; for (const m of M) place3(m, W, H);
-      if (promptOn && !touch) { const p = E.project(P.x, P.y + 1.35, P.z); if (p) prompt.style.transform = `translate(${clamp(p.x + 40 + 200 / p.w, 12, W - prompt.offsetWidth - 12).toFixed(1)}px,${clamp(p.y - 22, 60, H - 70).toFixed(1)}px)`; }
-      if (!take && frame % 2 === 0) drawMini();
+      spots3(W, H);
+      if (!take && frame % 2 === 0 && !mini.closest('[hidden]')) drawMini();
     }
     slowT -= dt; if (slowT > 0) return; slowT = .25; paintSound();
     const pk = packs(), ps = pk ? pk.n + (pk.total ? ' of ' + pk.total : '') : ''; if (ps && ps !== packS) { packS = ps; packN.textContent = ps; pack.hidden = false; }
-    if (qm && !quest.hidden) questD.textContent = Math.round(Math.hypot(G.quest.x - P.x, G.quest.z - P.z)) + ' m away';
-    if (G.playing && !modal) { const k = placeAt(P.x, P.z); if (k && k !== lastPlace && !game && !take) { lastPlace = k; showPlace(k); } }
+    if (qm && !quest.hidden) questD.textContent = G.inside && G.nav && G.nav.target && G.nav.target.id && G.inside.id === G.nav.target.id ? 'you are here' : Math.round(G.nav && G.nav.left || Math.hypot(qm.o.x - P.x, qm.o.z - P.z)) + ' m';
+    { const k = placeAt(P.x, P.z), l = G.inside ? (G.landmarks || []).find((q) => q.b === G.inside) : null, a = l ? l.name : G.inside ? G.inside.name : k ? PLACES[k].name : Math.abs(Math.hypot(P.x, P.z) - RING.r) < 7 ? 'the ring road' : height(P.x, P.z) < 1.2 ? 'the shore' : 'somewhere green'; if (where.a !== a) { where.a = a; where.children[0].textContent = a; } const c = hourText(G.hour); if (where.c !== c) { where.c = c; where.children[1].textContent = c; } }
+    if (G.playing && !modal) { const k = placeAt(P.x, P.z); if (k && k !== lastPlace && !game && !take && !G.inside) { lastPlace = k; showPlace(k); } }
   });
 
-  G.ui = { toast, big, prompt: setPrompt, stat, clearStats, panel, dialog, intro, result, buttons, marker: (o) => marker(o), close() { const m = modal; if (m) { close(); if (m.dismiss) m.dismiss(); } }, isOpen: () => !!modal || shooting || !!title, map: openMap, menu: openMenu, photo };
+  G.ui = { toast, big, passed, title: title3, prompt: setPrompt, stat, clearStats, panel, dialog, intro, result, buttons, marker: (o) => marker(o), close() { const m = modal; if (m) { close(); if (m.dismiss) m.dismiss(); } }, isOpen: () => !!modal || shooting || !!title, map: openMap, menu: openMenu, photo };
 }

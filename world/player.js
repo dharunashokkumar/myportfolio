@@ -10,7 +10,7 @@ export default function install(G) {
     control: true,        // false: the player stands still and ignores the keys
     vehicle: null,        // set by vehicles.js while driving; the player is then moved by the vehicle
     walk: 5, run: 9.2, jump: 8.6, swimming: false, safe: { x: 0, y: 2, z: 8.5 },
-    teleport(x, z, yaw, y) { P.x = x; P.z = z; P.y = y ?? phys.groundAt(x, z); P.vx = P.vy = P.vz = 0; if (yaw !== undefined) { P.yaw = yaw; C.yaw = yaw; } C.snap = true; }
+    teleport(x, z, yaw, y) { P.x = x; P.z = z; const room = G.town && G.town.at(x, z); P.y = y ?? (room ? room.floorY : phys.groundAt(x, z)); P.vx = P.vy = P.vz = 0; if (yaw !== undefined) { P.yaw = yaw; C.yaw = yaw; } C.snap = true; }
   };
   // yaw is the direction the camera looks. forward = (sin yaw, cos yaw), so PI looks north
   const C = G.cam = { yaw: Math.PI, pitch: .2, dist: 5.6, want: 5.6, x: 0, y: 4, z: 8, idle: 0, snap: true, shake: 0, override: null, eye: 1.62, min: 2.2, max: 16 };
@@ -57,10 +57,11 @@ export default function install(G) {
     if (v && C.idle > .7) C.yaw += angDiff(C.yaw, v.yaw + (v.speed < -1 ? Math.PI : 0)) * (1 - Math.exp(-2.6 * dt));
     const tx = P.x, ty = P.y + (v ? v.eye || 2.2 : P.swimming ? 1.1 : C.eye), tz = P.z, k = snap ? 1 : 1 - Math.exp(-11 * dt);
     C.x += (tx - C.x) * k; C.y += (ty - C.y) * (snap ? 1 : 1 - Math.exp(-(P.grounded || v ? 9 : 6) * dt)); C.z += (tz - C.z) * k; if (v) { C.x = tx; C.z = tz; }
-    const cp = Math.cos(C.pitch), dx = -Math.sin(C.yaw) * cp, dy = Math.sin(C.pitch), dz = -Math.cos(C.yaw) * cp, want = C.want * (v ? v.zoom || 1.35 : 1);
+    const cp = Math.cos(C.pitch), dx = -Math.sin(C.yaw) * cp, dy = Math.sin(C.pitch), dz = -Math.cos(C.yaw) * cp, want = (G.inside && !v ? Math.min(C.want, 4.2) : C.want) * (v ? v.zoom || 1.35 : 1);          // closer in a room, so the walls stay out of the picture
     // the shoulder: to the right of the player, less when far out, none in a car or on foot next to a wall
     const wide = v ? 0 : .46 * clamp((12 - C.want) / 6, 0, 1), rx = -Math.cos(C.yaw), rz = Math.sin(C.yaw), room = wide ? phys.ray(C.x, C.y, C.z, rx, 0, rz, wide + .35, .1) - .35 : 0; sh = snap ? Math.max(0, Math.min(wide, room)) : damp(sh, Math.max(0, Math.min(wide, room)), room < sh ? 20 : 4, dt); const ox = C.x + rx * sh, oz = C.z + rz * sh;
-    const hit = Math.max(1.1, phys.ray(ox, C.y, oz, dx, dy, dz, want + .4) - .4); C.dist = snap ? hit : hit < C.dist ? damp(C.dist, hit, 25, dt) : damp(C.dist, hit, 4, dt); C.snap = false;
+    let reach = phys.ray(ox, C.y, oz, dx, dy, dz, want + .4); if (!G.inside && G.town) for (let t = .5; t < reach; t += .25) if (G.town.at(ox + dx * t, oz + dz * t)) { reach = t - .3; break; }      // an open door is not a way in for the camera
+    const hit = Math.max(1.1, reach - .4); C.dist = snap ? hit : hit < C.dist ? damp(C.dist, hit, 25, dt) : damp(C.dist, hit, 4, dt); C.snap = false;
     let sx = 0, sy = 0; if (C.shake > .001) { sx = (Math.random() - .5) * C.shake; sy = (Math.random() - .5) * C.shake; C.shake = damp(C.shake, 0, 7, dt); }
     // somebody is holding this camera, but only just
     const t = G.time; sw = damp(sw, G.reduced || v ? 0 : 1, 3, dt); const m = sw * (.6 + Math.min(1, P.speed / 9) * .7); hx = (Math.sin(t * .83) + Math.sin(t * 1.71 + 1)) * .011 * m; hz = (Math.sin(t * 1.07 + 2) + Math.sin(t * 2.13)) * .008 * m;
