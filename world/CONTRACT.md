@@ -1,6 +1,8 @@
 # box world: how the modules fit together
 
 A small open-world game that is also the portfolio. Plain ES modules, WebGL2, no library, no build.
+`engine.js` renders (hdr, two shadow maps, sky and clouds, sea, grass, bloom), `shaders.js` is the light, `textures.js` makes
+every material at the start, `shapes.js` every mesh, `terrain.js` the land, `land.js` where grass grows.
 The player is the figure from the home page: white t-shirt, cardboard box on the head.
 
 `main.js` creates `G` and then loads each module in turn (`audio, ui, player, island, places, village,
@@ -10,20 +12,34 @@ throws is skipped, the rest still run. Read `engine.js`, `physics.js`, `terrain.
 
 ## Look
 
-- Everything is boxes, first and always. Cylinders, wedges, prisms and pyramids where a box would be silly.
-- Paper and marker: cream `#f6f1e6`, ink `#3b3835`, and the six marker pastels: blue `#9CCDE8`, peach `#F6BD78`,
-  yellow `#F7DD72`, green `#B7DFA4`, purple `#CDB6EC`, grey `#D1D1D1`, with their mid-tones (darker, slightly
-  greyer versions). Wood `#c79a6b`, card `#cf9f68`, stone `#bdb8ae`, roof reds `#c98f7d`. Never neon, never saturated,
-  no gradients, no pure black.
-- The engine draws a dark marker line on every box edge (`ink: 1` by default). Use `ink: 0` for ground, foliage and
-  tiny parts, `ink: .4` for soft things. `glow: 0..1` makes a part light up only at night (windows, lamps); `e: 0..1`
-  makes it lit always. `sway: .05` moves in the wind.
-- Big readable silhouettes first, then a second layer of small detail (trim, steps, frames, pipes, vents, crates,
-  plants), so a building looks made and not like a grey box. Vary sizes. No z-fighting: offset faces by at least .02.
+- It should feel like a real place on a warm coast: real materials, a low sun, long shadows, wind in the grass. The
+  only box that is meant to look like a box is the cardboard one on the player's head (and parcels).
+- Nothing may read as a stack of cubes. Big silhouettes first (roofs with overhang, curved bodies, round columns),
+  then a second layer (gutters, frames, sills, pipes, vents, cables, plants). `box` already has a rounded, worn edge;
+  use `soft`, `cyl`, `cone`, `sphere`, `prism`, `rock0..2`, or your own `loft`/`hull` mesh where a box would be lazy.
+- Colours are natural and a bit deep: the shader darkens and enriches what you pass in, so pass ordinary mid-tones and
+  let the light do the rest. No neon, no pure black. `ink` is gone (still accepted, ignored).
 - Text is always lowercase, Merriweather, first person, short sentences, no marketing words, no emoji, no exclamation
   spam. Dry and a bit silly is good. `d's labs` is always written like that.
 - Only true facts about Dharun, taken from `../llms-full.txt`, `../txt/*.txt` and the pages. Do not invent numbers.
   Use they/them or first person ("i") for Dharun.
+
+## Materials and shapes
+
+Every part has a material. Give it with `{ mat: 'name' }`; without it `textures.js` guesses from the colour and size.
+`paint plaster wood planks stone concrete metal brick fabric asphalt turf sand rock soil bark card tiles siding gloss
+glass skin rubber flat`. `gloss` is car paint with a clear coat, `glass` shows a lit room behind it at night, `siding`
+is painted clapboard, `tiles` are roof tiles, `flat` has no texture. `glow: 1` lights up at night, `e: 0..1` always.
+
+- `g.soft(w,h,d,c,x,y,z,{ round: 0..1 })` a box rounded all over; 1 is a pill. `g.round = .4` makes every `box` made on
+  that group and its later children soft (pass `hard: true` to opt out).
+- `g.part('leaf'|'bough'|'frond'|'tuft', w,h,d, colour, x,y,z, { leaf: 'broad'|'blossom'|'fir'|'palm'|'fern'|'flower'|'reed', sway })`
+  real foliage. A `box` with `sway` and a leafy colour turns into a clump by itself.
+- `import { loft, hull } from './shapes.js'` registers a new mesh by name. `loft(name, [[y, rx, rz, ox, oz, square], ...], segments, crease)` stacks rings from y -.5
+  to .5; `hull(name, [[z, [[x, y], ...]], ...], crease)` sweeps a half outline (bottom centre to top centre) along z -.5
+  to .5. Then `g.part(name, w, h, d, colour, x, y, z, { mat: 'gloss' })`. Keep each under about 1,500 triangles.
+- Modules load after the engine is created, so new meshes go in `shapes-cars.js`, `shapes-build.js`, `shapes-village.js` or
+  `shapes-people.js`, which `main.js` imports first. Each exports nothing and just calls `loft`, `hull` or `shape`.
 
 ## World
 
@@ -87,10 +103,12 @@ marker({x,y,z,label}) -> {set(o), remove()}   a floating pointer to a place     
 ```
 Opening panel, dialog, intro or result sets `G.paused = true` and closing it clears it.
 
-### G.audio (audio.js), all synthesised
+### G.audio (audio.js): public-domain clips in snd/, everything else synthesised
 
 `play(name, {v: volume 0..1, p: pitch})`: jump land step click open close coin packet hit thud splash honk baa pop tick go win lose
-fall slide place perfect zap power beep whoosh roll strike crowd bounce fanfare. `engine(speed 0..1 | null)`, `music('island'|'race'|'arcade'|null)`, `toggle()`, `muted`.
+fall slide place perfect zap power beep whoosh roll strike crowd bounce fanfare slam slam2 riser warp boom whooshbig firework sparkle bird gull door skid bell foghorn clang. `x, z` in the options
+pans it and fades it with distance. Every clip has a synth stand-in. Sources and licences are in `snd/README.md`; add a line there for any new file.
+`unlock()` starts sound from a click or key, `ready` says whether it is running. `engine(speed 0..1 | null)`, `music('island'|'race'|'arcade'|null)`, `toggle()`, `muted`.
 
 ### Games
 
@@ -101,13 +119,24 @@ always leaves a game. `G.games.best(id, score, higherIsBetter)` saves and return
 A game with its own scene: `const s = new G.Scene(); s.env = {...partial env}; G.takeover = { scene: s, focus:[x,y,z], update(dt), camera(cam, dt) }`; back to the
 island with `G.takeover = null`. Every game must work with keyboard and with touch (`G.input.touch` stick through `axis()`, `jump`/`use` buttons).
 
+## Opening
+
+`stars.js` is a plain script that runs before anything else and draws from a worker, so loading can't make it stutter.
+`intro.js` then goes load, gate, warp, cards, slam, menu, gone. Any key skips ahead; `T.leave` flies the camera down to
+the player. `?skip` goes straight into the game, `?menu` straight to the menu. A second visit in the same tab, or
+reduced motion, starts at the menu.
+
+## Speed
+
+- `shapes.js` keeps lighter twins in `LOW`; the engine makes a rough one for any big mesh without one. Shadows, far
+  chunks and far moving groups use them. Set `group.cull` on anything that moves, or it is always drawn in full.
+- Instances in a chunk are sorted big to small, so far chunks and shadows stop before the crumbs.
+- Tiers are high, medium and low (`?tier=`). `main.js` lowers the resolution first, then the tier, when fps drops.
+- `E.stats` has draws, tris, inst and blades for the last frame. Aim for under 2,000 draws in the street.
+
 ## Testing
 
-A server is already running on http://localhost:5501. Do not start or stop it. Use the shot tool (own headless chrome, 4 s a run):
-
-```
-node <scratchpad>/shot.mjs "<query>" <scratchpad>/<yourname>-1.png "<js>" [1280x720] [touch]
-```
-Query: `skip` (no title screen), `shot`, `t=10` hour, `x= z= yaw= pitch= dist=` (camera), `only=island,places` (load only these modules).
-The js can `return` a value. For exact tests set `G.manual = true` and call `G.step(60)` to run 60 frames; drive with `G.input.press('up')`.
-Look at the picture with the Read tool. Every run must print no errors from your module.
+A server runs on http://localhost:5501 (`python -m http.server 5501` from the repo root). `?skip` no title, `?shot` still clock,
+`?t=10` hour, `?x= z= yaw= pitch= dist=` camera, `?tier=low|medium|high`, `?only=island,places` load only these modules.
+For exact tests set `G.manual = true` and call `G.step(60)` to run 60 frames; drive with `G.input.press('up')`.
+Every run must print no errors.

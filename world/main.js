@@ -4,11 +4,13 @@ import { createEngine, Scene, Group, daylight, damp, redrawText } from './engine
 import { createPhysics } from './physics.js';
 import * as terrain from './terrain.js';
 import createInput from './input.js';
+import { foot, mask } from './land.js';
+import './shapes-cars.js'; import './shapes-build.js'; import './shapes-village.js'; import './shapes-people.js';
 
 const MODULES = ['audio', 'ui', 'player', 'island', 'places', 'village', 'vehicles', 'life', 'games-world', 'games-arcade'];
 const q = new URLSearchParams(location.search), canvas = document.getElementById('view');
 const touch = matchMedia('(pointer: coarse)').matches, low = q.has('low') || (touch && (navigator.hardwareConcurrency || 4) <= 4);
-const E = createEngine(canvas, { low, ratio: low ? .75 : 1, keep: q.has('shot') });
+const E = createEngine(canvas, { low, touch, tier: q.get('tier'), ratio: low ? .75 : 1, keep: q.has('shot') });
 
 function fail(why) { document.documentElement.classList.add('no-world'); const p = document.getElementById('boot-text'); if (p) p.textContent = why; }
 
@@ -16,11 +18,10 @@ if (!E) fail("this browser can't open webgl2, so the island can't be drawn. the 
 else boot().catch((e) => { console.error(e); fail('the island did not load. reload the page, or use the normal site.'); });
 
 async function boot() {
-  const listeners = {}, phys = createPhysics(terrain.height), scene = new Scene(phys); scene.water = true;
-  const theme = document.documentElement.getAttribute('data-theme'), ember = document.documentElement.getAttribute('data-dark') === 'ember';
+  const listeners = {}, phys = createPhysics(terrain.height), scene = new Scene(phys); scene.water = true; scene.foot = foot;
   const G = window.G = {
     E, phys, scene, terrain, Group, Scene, q, touch, low, time: 0, dt: 0, paused: false, playing: false, env: daylight(12), reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
-    hour: q.has('t') ? +q.get('t') : ember ? 18.2 : theme === 'dark' ? 21.5 : 10, dayLength: 720, clock: !q.has('t'),   // the island starts at the hour that matches the site theme
+    hour: q.has('t') ? +q.get('t') : 16.8, dayLength: 1440, clock: !q.has('t'),   // late afternoon, with the sunset still to come
     on(n, f) { (listeners[n] || (listeners[n] = [])).push(f); return () => { listeners[n] = listeners[n].filter((x) => x !== f); }; },
     emit(n, ...a) { for (const f of listeners[n] || []) { try { f(...a); } catch (e) { if (!f.err) { f.err = 1; console.error('[' + n + ']', e); } } } },
     save: { get(k, d) { try { const v = JSON.parse(localStorage.getItem('boxworld') || '{}')[k]; return v === undefined ? d : v; } catch (e) { return d; } }, set(k, v) { try { const o = JSON.parse(localStorage.getItem('boxworld') || '{}'); o[k] = v; localStorage.setItem('boxworld', JSON.stringify(o)); } catch (e) { /* private mode: nothing is kept */ } } }
@@ -43,7 +44,7 @@ async function boot() {
     G.emit('loading', m); try { const mod = await import('./' + m + '.js'); await mod.default(G); } catch (e) { console.error('[module ' + m + ']', e); }
     await new Promise((r) => setTimeout(r));
   }
-  E.setWater(terrain.height, terrain.HALF); redrawText();
+  await E.ready((v) => G.emit('light', v)); E.setLand({ H: terrain.H, n: terrain.GRID, half: terrain.HALF, mask: mask() }); redrawText();
   addEventListener('resize', E.resize); E.resize();
   if (q.has('x')) { G.player.teleport(+q.get('x'), +(q.get('z') || 0), q.has('yaw') ? +q.get('yaw') : undefined); } if (q.has('pitch')) G.cam.pitch = +q.get('pitch'); if (q.has('dist')) { G.cam.want = +q.get('dist'); G.cam.max = 400; }
 
@@ -57,7 +58,7 @@ async function boot() {
     }
     G.input.end();
   };
-  const draw = (dt) => { const T = G.takeover, f = T ? T.focus || E.cam.target : [G.player.x, G.player.y, G.player.z]; if (Math.abs(envH - G.hour) > .01) { env = daylight(G.hour); envH = G.hour; } G.env = env; E.render(T ? T.scene : scene, env, f, dt); };
+  const draw = (dt) => { const T = G.takeover, away = !T && G.cam && G.cam.override && !G.cam.near, f = T ? T.focus || E.cam.target : away ? E.cam.target : [G.player.x, G.player.y, G.player.z]; E.fx.look = away; if (Math.abs(envH - G.hour) > .01) { env = daylight(G.hour); envH = G.hour; } G.env = env; E.render(T ? T.scene : scene, env, f, dt); };
   let cur = null; function interact() {
     const P = G.player; let b = null, bd = 1e9; if (!G.paused && G.playing && P.control && !P.vehicle && !G.games.active) for (const i of G.interacts) { if (i.off || (i.when && !i.when())) continue; const d = Math.hypot(i.x - P.x, i.z - P.z); if (d < i.r && Math.abs(i.y - P.y) < 3 && d < bd) { b = i; bd = d; } }
     if (b !== cur) { cur = b; G.ui.prompt(b ? b.label : null); } if (cur && G.input.pressed('use')) { const c = cur; G.audio.play('click'); c.use(c); }
@@ -66,9 +67,9 @@ async function boot() {
   G.start = () => { if (G.playing) return; G.playing = true; G.emit('start'); };
   G.emit('ready'); document.documentElement.classList.add('ready'); if (q.has('skip')) G.start();
   function frame(now) {
-    requestAnimationFrame(frame); const real = (now - last) / 1000; last = now; if (G.manual || document.hidden) return; const dt = Math.min(.05, real); step(dt); draw(dt);
+    requestAnimationFrame(frame); const real = Math.max(0, (now - last) / 1000); last = now; if (G.manual || document.hidden) return; const dt = Math.min(.05, real); step(dt); draw(dt);
     // keep it smooth: drop the resolution a notch when frames are late, take it back when they aren't
-    fps = damp(fps, 1 / Math.max(real, .001), 1.5, Math.min(real, .1)); G.fps = fps; if (G.time > 4 && !q.has('shot')) { slow = fps < 42 ? slow + real : 0; fast = fps > 57 ? fast + real : 0; if (slow > 2 && E.ratio > .5) { E.ratio = Math.max(.5, E.ratio - .15); slow = 0; } else if (fast > 12 && E.ratio < (low ? .75 : 1)) { E.ratio = Math.min(1, E.ratio + .1); fast = 0; } }
+    fps = damp(fps, 1 / Math.max(real, .001), 1.5, Math.min(real, .1)); G.fps = fps; if (G.time > 4 && !q.has('shot')) { slow = fps < 42 ? slow + real : 0; fast = fps > 57 ? fast + real : 0; if (slow > 2) { slow = 0; if (E.ratio > .78) E.ratio -= .12; else if (E.tier === 'high') { E.tier = 'medium'; E.ratio = 1; } else if (E.tier === 'medium') { E.tier = 'low'; E.ratio = .9; } else if (E.ratio > .5) E.ratio = Math.max(.5, E.ratio - .15); } else if (fast > 12 && E.ratio < (low ? .75 : 1)) { E.ratio = Math.min(1, E.ratio + .1); fast = 0; } }
   }
   requestAnimationFrame(frame);
 }

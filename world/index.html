@@ -3,21 +3,20 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){try{var t=localStorage.getItem("theme"),r=document.documentElement;if(t!=="dark"&&t!=="light"&&t!=="ember")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t==="light"?"light":"dark");if(t==="ember")r.setAttribute("data-dark","ember")}catch(e){}})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>box world: my portfolio as a small game · dharun ashokkumar</title>
-    <meta name="description" content="box world is dharun ashokkumar's portfolio as a small open-world game. walk around an island made of boxes, read about the projects, play a few silly games.">
+    <meta name="description" content="box world is dharun ashokkumar's portfolio as a small open-world game. walk, drive or sail around a small island by the sea, read about the projects, play a few silly games.">
     <link rel="canonical" href="https://dharun.dev/world/">
-    <meta name="theme-color" content="#f6f1e6">
+    <meta name="theme-color" content="#04050a">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="dharun ashokkumar">
     <meta property="og:title" content="box world: my portfolio as a small game">
-    <meta property="og:description" content="the same portfolio, except you can walk around in it. an island made of boxes, with the projects as buildings and a few silly games.">
+    <meta property="og:description" content="the same portfolio, except you can walk around in it. a small island by the sea, with the projects as buildings and a few silly games.">
     <meta property="og:url" content="https://dharun.dev/world/">
     <meta property="og:image" content="https://dharun.dev/img/og/world.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="box world: an island made of boxes, and a figure with a cardboard box on its head">
+    <meta property="og:image:alt" content="box world: a small island at sunset, and the name in worn letters">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="box world: my portfolio as a small game">
     <meta name="twitter:description" content="the same portfolio, except you can walk around in it.">
@@ -30,11 +29,50 @@
     <link rel="preload" href="/fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="world.css">
+    <link rel="modulepreload" href="main.js">
+    <link rel="modulepreload" href="engine.js">
+    <link rel="modulepreload" href="shapes.js">
+    <link rel="modulepreload" href="shapes-build.js">
+    <link rel="modulepreload" href="shapes-cars.js">
+    <link rel="modulepreload" href="shapes-village.js">
+    <link rel="modulepreload" href="shapes-people.js">
+    <link rel="modulepreload" href="textures.js">
+    <link rel="modulepreload" href="shaders.js">
+    <link rel="modulepreload" href="terrain.js">
+    <link rel="modulepreload" href="land.js">
+    <link rel="modulepreload" href="physics.js">
+    <link rel="modulepreload" href="input.js">
+    <link rel="modulepreload" href="audio.js">
+    <link rel="modulepreload" href="ui.js">
+    <link rel="modulepreload" href="intro.js">
+    <link rel="modulepreload" href="player.js">
+    <link rel="modulepreload" href="people.js">
+    <link rel="modulepreload" href="island.js">
+    <link rel="modulepreload" href="places.js">
+    <link rel="modulepreload" href="village.js">
+    <link rel="modulepreload" href="vehicles.js">
+    <link rel="modulepreload" href="life.js">
+    <link rel="modulepreload" href="gw-kit.js">
+    <link rel="modulepreload" href="games-world.js">
+    <link rel="modulepreload" href="gw-bowl.js">
+    <link rel="modulepreload" href="gw-herd.js">
+    <link rel="modulepreload" href="gw-ball.js">
+    <link rel="modulepreload" href="gw-climb.js">
+    <link rel="modulepreload" href="gw-pins.js">
+    <link rel="modulepreload" href="gw-alley.js">
+    <link rel="modulepreload" href="games-arcade.js">
+    <link rel="modulepreload" href="ga-hall.js">
+    <link rel="modulepreload" href="ga-stack.js">
+    <link rel="modulepreload" href="ga-runner.js">
+    <link rel="modulepreload" href="ga-blackout.js">
+    <link rel="modulepreload" href="ga-kit.js">
     <noscript><style>#plain { display: block !important; } #view, #ui, #boot-text { display: none; }</style></noscript>
     <script nomodule>document.documentElement.className += ' no-world';</script>
   </head>
   <body>
-    <canvas id="view" aria-label="box world, a small island made of boxes. press m for the map, which lists every page as a plain link."></canvas>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <script src="stars.js"></script>
+    <canvas id="view" aria-label="box world, a small island by the sea. press m for the map, which lists every page as a plain link."></canvas>
     <div id="ui"></div>
     <p id="boot-text">unpacking the island</p>
     <!-- the readable version: shown without javascript or webgl, and copied by ui.js into the map screen's list -->

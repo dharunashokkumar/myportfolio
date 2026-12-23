@@ -86,7 +86,7 @@ export default function climb(G) {
     S.t += dt; S.k = (S.k || 0) + dt; if (S.k > .1) { S.k = 0; stat(); }
     // save points and the flag
     for (let i = S.stage; i < 3; i++) { const c = CP[i]; if (P.grounded && Math.hypot(P.x - c.x, P.z - c.z) < c.r && Math.abs(P.y - c.y) < 1.2) { S.stage = i + 1; S.mail = .5; G.audio.play('coin'); G.audio.play('perfect', { v: .6 }); fx.burst(c.x, c.y + 1.5, c.z, { n: 22, v: 3, up: 5, flat: true, size: .16 }); G.ui.toast(['saved. halfway up, roughly', 'saved. that was the easy half', 'saved. mind the boxes, they are on spot pricing'][i]); point(); stat(); break; } }
-    if (S.stage === 3 && atTop) { S.over = 1.9; P.control = false; P.model.pose = 'cheer'; if (mark) mark.remove(); mark = null; G.audio.play('win'); G.audio.play('fanfare'); G.ui.big(fmt(S.t), { ms: 1700 }); for (let i = 0; i < 3; i++) fx.burst(F.x + i - 1, F.y + 2, F.z, { n: 30, v: 5, up: 8, flat: true, life: 2.4, size: .2 }); return; }
+    if (S.stage === 3 && atTop) { S.over = 1.9; P.control = false; P.model.pose = 'cheer'; if (mark) mark.remove(); mark = null; G.audio.play('bell'); G.audio.play('fanfare'); G.audio.play('firework'); G.ui.big(fmt(S.t), { ms: 1700 }); for (let i = 0; i < 3; i++) fx.burst(F.x + i - 1, F.y + 2, F.z, { n: 30, v: 5, up: 8, flat: true, life: 2.4, size: .2 }); return; }
     const c = CP[S.stage - 1]; if (S.stage >= 2 && P.y < c.y - 3.2 || P.swimming) { S.falls++; const q = c || { x: -55.2, y: 2, z: -58.6, yaw: -Math.PI / 2 }; G.audio.play('whoosh'); G.ui.toast(['back to the last save', 'gravity is up. you were not', 'restored from backup'][S.falls % 3], { ms: 1400 }); P.teleport(q.x, q.z, q.yaw, q.y + .4); P.model.squash = .8; fx.burst(q.x, q.y + 1, q.z, { n: 12, v: 2, up: 3 }); stat(); }
     post(dt);
   });

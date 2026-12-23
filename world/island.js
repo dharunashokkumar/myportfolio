@@ -1,82 +1,38 @@
-/* island.js: everything nobody built. the ground, the roads, the trees, the cove, the
-   forest, the clouds and the rocks out at sea. the shape comes from terrain.js; this file
-   only dresses it. all of it is placed by one seeded random, so the island is the same
+/* island.js: everything nobody built. the kerbs, the trees, the cove, the forest and the
+   rocks out at sea. the land itself, its roads and its grass are drawn by the engine from
+   terrain.js; this file dresses it. all of it is placed by one seeded random, so the island is the same
    island every time. */
-import { CELL, HALF, GROUND, RING, RAMP, SPOKES, PLACES, cells, cell, height, noise, onRoad, inPlace } from './terrain.js';
+import { GROUND, RING, RAMP, SPOKES, height, noise, onRoad, inPlace } from './terrain.js';
 import { rng } from './engine.js';
 
 const PI = Math.PI, HP = PI / 2, sin = Math.sin, cos = Math.cos, hyp = Math.hypot;
 const GRASS = ['#b2d09a', '#b9d5a0', '#a9c992', '#c3d8a3', '#a1c38d'], SAND = ['#ecdcb4', '#f0e2be', '#e8d6aa'], WET = '#d9c79c', BED = ['#c3bd9f', '#a3b3a4', '#84a0a0'];
 const STONE = ['#c0bab0', '#b4aea5', '#cbc6bb', '#aaa69f'], EARTH = '#b49a7c', SNOW = '#f3f1ea', WOOD = '#c79a6b', WOOD2 = '#b08558', WOOD3 = '#9a7450', CREAM = '#f6f1e6', INK = '#3b3835';
-const LEAF = [['#9dc98b', '#aed79b'], ['#8fbf80', '#a3cf92'], ['#a9cf8c', '#bddf9f'], ['#93c294', '#a8d3a6']], PINE = [['#7ba583', '#8ab391'], ['#6f9a7c', '#7fab8a'], ['#86ac80', '#97bb90']];
-const PEACH = ['#f3b87a', '#f8cc9a', '#f6bd78'], PURPLE = ['#cbb4ea', '#dccbf3', '#c0a8e2'], TAR = '#aaa39a', KERB = '#ece6d9', LINE = '#f3eee2';
+const LEAF = [['#6f9a4a', '#86ad58'], ['#5f8c45', '#769f52'], ['#7a9d48', '#93b45c'], ['#668f52', '#7ba562']], PINE = [['#4c7350', '#5a8259'], ['#43694c', '#527a55'], ['#567a4c', '#658a58']];
+const PEACH = ['#e8a07c', '#f0bd96', '#e08c78'], PURPLE = ['#c884b8', '#dba4cc', '#b27ec0'], TAR = '#aaa39a', KERB = '#ece6d9', LINE = '#f3eee2';
 
 export default function install(G) {
-  const S = G.scene, R = rng(20261223), rnd = (a, b) => a + (b - a) * R(), pick = (l) => l[Math.floor(R() * l.length)];
-  const crowns = [], put = (g) => { S.addStatic(g); crowns.forEach(bake); };
+  const mix2 = (a, b) => R() < .5 ? a : b, S = G.scene, R = rng(20261223), rnd = (a, b) => a + (b - a) * R(), pick = (l) => l[Math.floor(R() * l.length)];
+  const put = (g) => S.addStatic(g);
   /* circles nothing is planted in: the pen, the lookout and its stairs, the camp, pond, tent, boat, washing line */
   const keep = [[70, -70, 12.6], [87, -86, 4.6], [88, -79, 3.6], [-78, 82, 6.2], [-65, 88, 5.2], [-71.5, 90, 3.4], [-89.5, 88.5, 4], [-66, 71, 5]];
   const onTrail = (x, z, p) => { const r = hyp(x, z); if (r > 64 && r < 78 && Math.abs(Math.abs(x) - Math.abs(z)) / 1.414 < 1.5 + p) return true; for (const t of TRAILS) for (let i = 0; i + 1 < t.length; i++) { const [a, b] = t[i], [c, d] = t[i + 1], l = (c - a) ** 2 + (d - b) ** 2, f = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / l)); if (hyp(x - a - (c - a) * f, z - b - (d - b) * f) < 1.3 + p) return true; } return false; };
-  ground(); roads(); street(); wild(); cove(); forest(); sea(); clouds();
-
-  // ---- the ground: 2 m cells, joined into the biggest rectangles that share a height and a tint
-  function ground() {
-    const g = new G.Group(), N = cells, done = new Uint8Array(N * N), at = (i) => (i + .5) * CELL - HALF;
-    const tint = (i, j) => {
-      const h = cell(i, j), x = at(i), z = at(j);
-      if (h < 0) return 20 + Math.min(2, Math.floor(-h / .9));
-      if (h < .9) return 13; if (h < GROUND) return 10 + (noise(x * .09, z * .09) > .55 ? 1 : h > 1.2 ? 2 : 0);
-      if (hyp(x + 76, z + 76) < 34) { const n = noise(x * .3, z * .3); if (h >= 12 + n * 2) return 30; if (h >= 8 + n * 4) return 31 + (h + (n > .5 ? 1 : 0)) % 3; }
-      const a = noise(x * .036 + 3, z * .036 + 7), b = noise(x * .11 + 31, z * .11 + 11); return a + b * .28 < .42 ? 4 : a + b * .28 < .56 ? 2 : a + b * .28 < .72 ? 0 : a + b * .3 < .9 ? 1 : 3;
-    };
-    const col = (t) => t >= 31 ? STONE[t - 31] : t === 30 ? SNOW : t >= 20 ? BED[t - 20] : t === 13 ? WET : t >= 10 ? SAND[t - 10] : GRASS[t];
-    const K = new Int32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const h = cell(i, j); K[j * N + i] = h < -2.4 ? -1 : (h + 4) * 200 + tint(i, j); }
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const k = K[j * N + i]; if (k < 0 || done[j * N + i]) continue; let w = 1, d = 1;
-      while (w < 12 && i + w < N && K[j * N + i + w] === k && !done[j * N + i + w]) w++;
-      grow: while (d < 12 && j + d < N) { for (let q = 0; q < w; q++) if (K[(j + d) * N + i + q] !== k || done[(j + d) * N + i + q]) break grow; d++; }
-      let low = 99; for (let b = -1; b <= d; b++) for (let a = -1; a <= w; a++) { if (b < 0 || b === d || a < 0 || a === w) low = Math.min(low, cell(i + a, j + b)); else done[(j + b) * N + i + a] = 1; }
-      const h = cell(i, j), t = k % 100, x = i * CELL - HALF + w * CELL / 2, z = j * CELL - HALF + d * CELL / 2, W = w * CELL, D = d * CELL, o = { ink: 0 }, drop = h - low;
-      if (h > GROUND && drop >= .5 && t < 31 || h === GROUND && drop > 1) {   // a cap of grass or snow on a body of stone
-        const cap = t === 30 ? .5 : .34; g.box(W, cap, D, col(t), x, h - cap / 2, z, o); let y = h - cap, n = Math.round(h * 2);
-        const end = low - .4; while (y > end) { const b = Math.min(y - end, drop > 3 ? 1.15 : 3); g.box(W, b, D, h < 4 && drop < 1.1 ? EARTH : STONE[n++ % 4], x, y - b / 2, z, o); y -= b; }
-      } else { const b = Math.max(.4, drop + .4); g.box(W, b, D, col(t), x, h - b / 2, z, o); }
-    }
-    // a few stones stand proud of the big wall under the homelab
-    for (let i = 0; i < 46; i++) { const side = R() < .72, x = side ? rnd(4.6, 21.5) * pick([-1, 1]) : 22.02 * pick([-1, 1]), z = side ? -77.98 : rnd(-106, -79); if (cell(Math.floor((x + (side ? 0 : Math.sign(x)) + HALF) / CELL), Math.floor((z + (side ? 1 : 0) + HALF) / CELL)) > 2.1) continue; const w = rnd(.5, 1.5), h = rnd(.35, .7); g.box(side ? w : .16, h, side ? .16 : w, pick(STONE), x + (side ? 0 : i * .0016 * Math.sign(x)), rnd(2.3, 5), z + (side ? i * .0016 : 0), { ink: .35 }); }
-    // turf hanging over the edges of the cliffs, so they don't end in a ruler line
-    for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) {
-      const h = cell(i, j); if (h <= GROUND) continue; const t = K[j * N + i] % 100; if (t > 30) continue;
-      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const dr = h - cell(i + a, j + b); if (dr < 1 || R() < .5) continue; const x = at(i) + a * 1.02, z = at(j) + b * 1.02; if (Math.abs(x) < 4.6 && z > -80 && z < -65) continue; const w = rnd(.35, 1.1), hh = Math.min(dr * .7, rnd(.25, .7)), off = rnd(-.5, .5); g.box(a ? .1 : w, hh + .3, a ? w : .1, col(t), x + (a ? 0 : off), h - .012 - (hh + .3) / 2, z + (a ? off : 0), { ink: 0 }); }
-    }
-    put(g);
-  }
+  roads(); street(); wild(); cove(); forest(); sea();
 
   // ---- roads ----------------------------------------------------------------------------
   /* a band of thin boxes laid along a circle. a = 0 is south, a = pi/2 is east */
   function arc(g, r, w, h, top, c, a0, a1, len, o = { ink: 0 }) { const n = Math.max(1, Math.round((a1 - a0) * r / len)), da = (a1 - a0) / n, L = 2 * (r + w / 2) * Math.tan(da / 2) + (o.gap ? -o.gap : .01); for (let i = 0; i < n; i++) { const a = a0 + (i + .5) * da; g.box(L, h, w, Array.isArray(c) ? c[i % c.length] : c, sin(a) * r, top - h / 2, cos(a) * r, { ...o, ry: a }); } }
   function roads() {
     const g = new G.Group(), Y = GROUND, none = { ink: 0 }, soft = { ink: .3 };
-    arc(g, RING.r, RING.w, .3, Y + .055, TAR, 0, PI * 2, 4);
     for (const r of [RING.r - 4.12, RING.r + 4.12]) for (let k = 0; k < 4; k++) { const q = Math.asin(3.62 / r); arc(g, r, .26, .4, Y + .13, KERB, k * HP + q, (k + 1) * HP - q, 2.4, soft); }
-    for (let i = 0; i < 96; i++) { const a = (i + .5) / 96 * PI * 2, ax = Math.abs((a + HP / 2) % HP - HP / 2) * RING.r, dg = Math.abs(a % HP - HP / 2) * RING.r; if (ax < 6 || dg < 3) continue; g.box(1.9, .05, .18, LINE, sin(a) * RING.r, Y + .06, cos(a) * RING.r, { ink: 0, ry: a }); }
     for (const s of SPOKES) {
       const v = s.x0 === s.x1, a = Math.min(v ? s.z0 : s.x0, v ? s.z1 : s.x1), b = Math.max(v ? s.z0 : s.x0, v ? s.z1 : s.x1), sg = Math.sign(a + b), north = v && sg < 0, inner = Math.abs(a + b) < 100; if (!inner && north) continue;
       const q = g.group(0, 0, 0, v ? (sg > 0 ? 0 : PI) : sg * HP), from = inner ? 12.4 : 65.6, to = inner ? 58.4 : Math.max(Math.abs(a), Math.abs(b)), L = to - from, m = (from + to) / 2;   // local z runs outwards
-      q.box(7, .3, L, TAR, 0, Y + .03 - .15, m, none);
       const k0 = inner ? 13.6 : 66.1, k1 = inner ? 57.75 : to; for (const e of [-3.62, 3.62]) for (let z = k0; z < k1 - .2; z += 2.4) { const l = Math.min(2.4, k1 - z); q.box(.26, .4, l, KERB, e, Y + .13 - .2, z + l / 2, soft); }
-      if (inner) { for (let z = 21; z < 51; z += 4) q.box(.18, .05, 1.9, LINE, 0, Y + .035, z, none); for (const z of [17, 53.6]) { for (let i = -3; i <= 3; i++) q.box(.5, .05, 2.5, LINE, i * .95, Y + .035, z, none); } q.box(3, .05, .3, LINE, -1.65, Y + .035, 56.6, none); }
-      else for (let z = 70; z < to - 1; z += 4) q.box(.18, .05, 1.9, LINE, 0, Y + .035, z, none);
     }
-    for (let k = 0; k < 4; k++) { const q = g.group(sin(HP * (k + .5)) * RING.r, 0, cos(HP * (k + .5)) * RING.r, HP * (k + .5)); for (let i = -3; i <= 3; i++) q.box(2.5, .05, .55, LINE, 0, Y + .06, i * 1.05, none); }
-    // repairs and manhole covers: a road that has been used
-    for (let i = 0; i < 22; i++) { const a = rnd(0, PI * 2), r = RING.r + pick([-2, 2]) + rnd(-.4, .4); if (Math.abs(a % HP - HP / 2) < .07) continue; if (i % 3) g.box(rnd(1.2, 3), .04, rnd(.8, 1.5), pick(['#a19a91', '#b2aba2']), sin(a) * r, Y + .056, cos(a) * r, { ink: 0, ry: a }); else { g.cyl(.45, .05, '#8f8a83', sin(a) * r, Y + .055, cos(a) * r, none); g.box(.55, .05, .08, '#a8a29a', sin(a) * r, Y + .065, cos(a) * r, { ink: 0, ry: a }); } }
-
     // the slope up to the homelab, with a stone wall either side
     const len = RAMP.z1 - RAMP.z0, hi = RAMP.y1 - RAMP.y0, mid = (RAMP.z0 + RAMP.z1) / 2, my = (RAMP.y0 + RAMP.y1) / 2, th = Math.atan2(-hi, len), sl = hyp(len, hi);
-    g.wedge(7, -hi, len, '#b3aca1', 0, my, mid, none); g.box(6.9, .1, sl, TAR, 0, my, mid, { ink: 0, rx: th }); g.box(7, .3, 1.6, TAR, 0, 6.03 - .15, -78.5, none);
-    for (let z = -67.6; z > -77.5; z -= 3.2) g.box(.18, .05, 1.7, LINE, 0, height(0, z) + .045, z, { ink: 0, rx: th });
-    for (const e of [-1, 1]) {
+        for (const e of [-1, 1]) {
       const x = e * 3.78; g.box(.5, 1.1, sl, STONE[2], x, my + .12, mid, { ink: .5, rx: th }); g.box(.66, .16, sl + .1, KERB, x, my + .78, mid, { ink: .6, rx: th });
       for (const [z, y] of [[-65.9, 2], [-78.1, 6]]) { g.box(.86, 1.9, .86, STONE[0], x, y + .75, z, { solid: true }); g.box(1.04, .2, 1.04, KERB, x, y + 1.78, z); g.box(.4, .42, .4, '#ffe9b4', x, y + 2.1, z, { glow: 1 }); g.box(.52, .1, .52, INK, x, y + 2.36, z); }
       for (let i = 0; i < 6; i++) { const z = RAMP.z1 - 1 - i * 2; G.phys.add({ x, z, hw: .25, hd: 1, y0: 0, y1: height(0, z) + .95, ghost: true }); }
@@ -85,9 +41,9 @@ export default function install(G) {
 
     // the plaza: a round of slabs, laid in rings
     const disc = (r, n, h, top, c) => { for (let i = 0; i < n; i++) g.box(r * 2, h, 2 * r * Math.tan(PI / n / 2), c, 0, top - h / 2, 0, { ink: 0, ry: i / n * PI }); };
-    disc(13.1, 24, .3, Y + .045, '#cec5b5');
+    disc(13.1, 24, .3, Y + .062, '#a89c88');
     const slabs = [['#e3dccd', '#ddd5c5', '#e8e1d3'], ['#d8cfbf', '#e0d8c9'], ['#e6dfd1', '#ddd5c5', '#e3dccd'], ['#e9cfac', '#e6c8a2'], ['#e3dccd', '#e8e1d3', '#d9d1c1'], ['#ddd5c5', '#e6dfd1'], ['#cddae0', '#c5d4dc']];
-    for (let k = 0, r = 2.14; k < 11; k++, r += 1.045) { const n = Math.round(2 * PI * r / 1.36), L = 2 * PI * r / n - .05, o = k * .37; for (let i = 0; i < n; i++) { const a = (i + o) / n * PI * 2; g.box(L, .2, .98, pick(slabs[k % 11 === 10 || k === 9 ? 6 : k === 5 ? 3 : k % 3]), sin(a) * r, Y + .085 - .1 + R() * .012, cos(a) * r, { ink: 0, ry: a }); } }
+    for (let k = 0, r = 2.14; k < 11; k++, r += 1.045) { const n = Math.round(2 * PI * r / 1.36), L = 2 * PI * (r - .44) / n - .035, o = k * .37; for (let i = 0; i < n; i++) { const a = (i + o) / n * PI * 2; g.box(L, .2, 1, pick(slabs[k % 11 === 10 || k === 9 ? 6 : k === 5 ? 3 : k % 3]), sin(a) * r, Y + .085 - .1 + R() * .004, cos(a) * r, { mat: 'concrete', ry: a }); } }
     disc(1.6, 8, .2, Y + .085, '#d8cfbf');
     for (let k = 0; k < 4; k++) { const q = Math.asin(3.62 / 13.25); arc(g, 13.25, .34, .4, Y + .16, KERB, k * HP + q, (k + 1) * HP - q, 1.7, soft); }
 
@@ -141,84 +97,70 @@ export default function install(G) {
     for (const a of [.36, 1.12, 2.02, 2.7, 3.62, 4.4, 5.15, 5.86]) { const r = a > 3 && a < 4.5 ? 55.6 : 67.6; bench(g, sin(a) * r, cos(a) * r, a + (r < 60 ? 0 : PI), pick([WOOD, '#d3a878'])); }
     put(g);
   }
-  function planter(g, x, z) { const y = height(x, z); g.box(1.5, .3, 1.5, STONE[2], x, y + .1, z, { ink: .7 }); g.box(1.26, .3, 1.26, '#a98a6b', x, y + .13, z, { ink: 0 }); for (let i = 0; i < 5; i++) { const a = i * 1.26 + .5; g.box(.16, .16, .16, pick(['#F7DD72', '#fbf6ea', '#F6BD78', '#CDB6EC']), x + sin(a) * .44, y + .36, z + cos(a) * .44, { ink: 0, ry: a, sway: .02 }); } }
+  function planter(g, x, z) { const y = height(x, z); g.box(1.5, .3, 1.5, STONE[2], x, y + .1, z, { ink: .7 }); g.box(1.26, .3, 1.26, '#a98a6b', x, y + .13, z, { ink: 0 }); for (let i = 0; i < 6; i++) { const a = i * 1.05 + .5; g.part('tuft', .5, .5, .5, pick(['#f2cf4a', '#fbf6ea', '#ee9a52', '#b98fe0']), x + sin(a) * .44, y + .48, z + cos(a) * .44, { ry: a, sway: .02, leaf: 'flower' }); } }
 
   // ---- trees ------------------------------------------------------------------------------
+  /* a trunk that bends, limbs that leave it, and clumps of leaves where the limbs end */
+  function wood(q, x0, y0, z0, x1, y1, z1, r, c, shape = 'limb') { const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, L = hyp(dx, dy, dz), a = Math.atan2(dx, dz), t = Math.acos(Math.max(-1, Math.min(1, dy / L))); q.part(shape, r * 2, L * 1.05, r * 2, c, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, { ry: a, rx: t, mat: 'bark' }); }
   function tree(g, x, z, kind, s = 1, tone) {
-    const y = height(x, z), q = g.group(x, y, z, rnd(0, PI * 2)), sw = .1, leaf = new G.Group(x, y, z, q.ry), f = (w, h, d, c, a, b, e, ry = 0) => leaf.box(w * s, h * s, d * s, c, a * s, b * s, e * s, { ink: .16, sway: sw, ry });
-    const trunk = (w, h, c) => { q.box(w * s, h * s, w * s, c, 0, h * s / 2, 0, { ink: .6 }); G.phys.add({ kind: 'cyl', x, z, r: w * s * .62, y0: y - 1, y1: y + h * s, ghost: true }); };
-    if (kind === 'oak') {
-      const [a, b] = tone || pick(LEAF); trunk(.5, 2.4, WOOD3); q.box(.22 * s, 1.1 * s, .22 * s, WOOD3, .5 * s, 2 * s, 0, { rz: -.8, ink: .4 });
-      f(3.1, 1.9, 2.9, a, 0, 3.2, 0); f(2.3, 1.2, 2.2, b, .1, 4.6, -.05, .3); f(1.5, 1.2, 1.7, b, 1.35, 2.9, .7, .2); f(1.4, 1.1, 1.4, a, -1.35, 3.5, -.8, -.3); f(1.2, .9, 1.3, b, -.9, 2.6, 1.15, .4); f(1.1, .6, 1.1, b, -.3, 5.4, .1, .1);
-    } else if (kind === 'street') { const [a, b] = tone || pick(LEAF); trunk(.26, 2.4, WOOD3); f(1.9, 1.5, 1.9, a, 0, 2.95, 0); f(1.4, .8, 1.4, b, .05, 4, 0, .4); f(.8, .7, .8, b, .75, 2.8, .6, .2); }
-    else if (kind === 'bloom') {
-      const [a, b, c] = tone || pick([PEACH, PURPLE]); trunk(.3, 2.2, '#8f7360'); q.box(.16 * s, 1 * s, .16 * s, '#8f7360', -.35 * s, 2 * s, .1 * s, { rz: .7, ink: .4 });
-      f(2, 1.3, 1.9, a, 0, 2.95, 0); f(1.5, .9, 1.4, b, .15, 3.95, 0, .4); f(1.1, .9, 1, b, -.85, 2.75, .55, .3); f(.9, .8, 1, c, .85, 2.7, -.5, -.2); f(.8, .5, .8, b, -.1, 4.55, .1, .2);
-      for (let i = 0; i < 8; i++) { const t = rnd(0, 6.28), r = rnd(.9, 2.3), u = x + sin(t) * r, v = z + cos(t) * r; if (onRoad(u, v, .5) || height(u, v) !== y) continue; g.box(.17, .03, .17, pick([a, b]), u, y + .02, v, { ink: 0, ry: t }); }
-    } else if (kind === 'poplar') { const [a, b] = tone || ['#a3c786', '#b4d496']; trunk(.34, 1.4, WOOD3); f(1.5, 2.6, 1.5, a, 0, 2.5, 0); f(1.25, 2.4, 1.25, b, .05, 4.8, 0, .3); f(.8, 1.5, .8, a, 0, 6.6, 0, .1); f(.4, .8, .4, b, 0, 7.6, 0); }
+    const y = height(x, z) - .06, q = g.group(x, y, z, rnd(0, PI * 2)); q.scale = s; const leaf = (w, h, c, a, b, e, pic = 'broad') => q.part('leaf', w, h, w * rnd(.9, 1.1), c, a, b, e, { sway: .035, ry: rnd(0, 6.28), rx: rnd(-.3, .3), leaf: pic });
+    const stem = (r, h) => G.phys.add({ kind: 'cyl', x, z, r: r * s, y0: y - 1, y1: y + h * s, ghost: true });
+    if (kind === 'oak' || kind === 'street' || kind === 'bloom') {
+      const O = { oak: [.27, 2.3, 7, 2.05, 2.15, 2.2], street: [.15, 2.2, 6, 1.1, 1.45, 1.6], bloom: [.16, 1.75, 6, 1.45, 1.4, 1.6] }[kind], [r, h, n, reach, sz, rise] = O, pal = tone || (kind === 'bloom' ? pick([PEACH, PURPLE]) : pick(LEAF)), pic = kind === 'bloom' ? 'blossom' : 'broad', bark = kind === 'bloom' ? '#8f7566' : '#94775c', bx = rnd(-.16, .16), bz = rnd(-.16, .16); stem(r * 1.3, h);
+      wood(q, 0, 0, 0, bx, h * .6, bz, r, bark, 'trunk'); wood(q, bx, h * .55, bz, bx * 1.6, h * 1.12, bz * .6, r * .8, bark); const cx = bx * 1.6, cy = h * 1.1, cz = bz * .6;
+      for (let i = 0; i < n; i++) { const a = i / n * PI * 2 + rnd(-.3, .3), l = reach * rnd(.75, 1.1), ex = cx + sin(a) * l, ey = cy + rise * rnd(.25, .75), ez = cz + cos(a) * l; wood(q, cx, cy - .25, cz, (cx + ex) / 2 + rnd(-.1, .1), (cy + ey) / 2 - .05, (cz + ez) / 2, r * .42, bark); wood(q, (cx + ex) / 2, (cy + ey) / 2 - .05, (cz + ez) / 2, ex, ey, ez, r * .26, bark); leaf(sz * rnd(.8, 1.1), sz * rnd(.62, .82), pick(pal), ex, ey + .15, ez, pic); const k2 = rnd(.5, .75); leaf(sz * k2, sz * k2 * .8, pick(pal), ex * 1.18 + rnd(-.35, .35), ey - rnd(.1, .5), ez * 1.18 + rnd(-.35, .35), pic); leaf(sz * .75, sz * .55, pick(pal), ex * .62 + rnd(-.4, .4), ey + rnd(.55, 1), ez * .62 + rnd(-.4, .4), pic); }
+      leaf(sz * 1.15, sz * .9, pal[1], cx, cy + rise * .95, cz, pic); leaf(sz * .8, sz * .66, pick(pal), cx + rnd(-.5, .5), cy + rise * 1.3, cz + rnd(-.5, .5), pic); leaf(sz * 1.05, sz * .7, pal[0], cx, cy + rise * .45, cz, pic);
+      if (kind === 'bloom') for (let i = 0; i < 12; i++) { const t = rnd(0, 6.28), d = rnd(.5, 2.4), u = x + sin(t) * d, v = z + cos(t) * d; if (onRoad(u, v, .5)) continue; g.sphere(.055, pick(pal), u, height(u, v) + .02, v, { mat: 'fabric' }).h = .02; }
+    } else if (kind === 'poplar') { const [a, b] = tone || ['#7d9c46', '#93ae56']; stem(.24, 1.6); wood(q, 0, 0, 0, 0, 4.6, 0, .19, '#a8957e', 'trunk'); for (let i = 0; i < 9; i++) { const t = i / 8, w = 1.75 * Math.sin((t * .74 + .2) * PI) ** .7 + .3; leaf(w, w * .95, mix2(a, b), rnd(-.18, .18), 1.35 + t * 6.2, rnd(-.18, .18)); if (i < 7) leaf(w * .7, w * .8, mix2(a, b), sin(i * 2.4) * w * .3, 1.8 + t * 6, cos(i * 2.4) * w * .3); } }
     else if (kind === 'pine') {
-      const [a, b] = tone || pick(PINE); trunk(.42, 1.5, '#8d6b4d'); const p = (w, h, c, b0, ry) => leaf.pyr(w * s, h * s, w * s, c, 0, (b0 + h / 2) * s, 0, { ink: 0, sway: sw, ry });
-      p(3.3, 2, a, 1, 0); p(2.75, 1.9, b, 2.15, .25); p(2.15, 1.8, a, 3.3, -.1); p(1.5, 1.8, b, 4.4, .2);
+      const [a, b] = tone || pick(PINE), top = 7.4, n = 11; stem(.3, 2); wood(q, 0, 0, 0, 0, top * .97, 0, .2, '#7d6350', 'trunk');
+      for (let i = 0; i < n; i++) { const t = i / (n - 1), w = 3.7 * (1 - t) ** .82 + .42; q.part('bough', w, 1.5 - t * .5, w, i % 2 ? b : a, rnd(-.05, .05), 1.35 + t * (top - 1.4), rnd(-.05, .05), { sway: .02, ry: i * 2.4 + rnd(0, 1), rx: rnd(-.05, .05), rz: rnd(-.05, .05) }); }
+      q.part('bough', .5, .9, .5, b, 0, top + .1, 0, { sway: .02 });
     } else if (kind === 'palm') {
-      const lean = rnd(.1, .24), n = 6; let px = 0, py = 0; for (let i = 0; i < n; i++) { const t = lean * (i / 2.4), h = .85 * s; px += sin(t) * h; py += cos(t) * h; q.box(.36 * s - i * .025, h + .06, .36 * s - i * .025, i % 2 ? '#bd9a70' : '#cba87e', px - sin(t) * h / 2, py - cos(t) * h / 2, 0, { rz: -t, ink: .5 }); }
-      G.phys.add({ kind: 'cyl', x, z, r: .28, y0: y - 1, y1: y + 3, ghost: true });
-      const c = q.group(px, py, 0); c.box(.5, .3, .5, '#a5875e', 0, 0, 0, { ink: .3 }); for (let i = 0; i < 7; i++) { const l = c.group(0, .1, 0, i / 7 * PI * 2 + .2), w = i % 2 ? '#9ccb8b' : '#8bbd7e'; l.box(.55, .07, 1.3, w, 0, .16, .7, { rx: -.22, ink: .2, sway: .1 }); l.box(.5, .07, 1.2, w, 0, .12, 1.82, { rx: .42, ink: .2, sway: .1 }); l.box(.3, .06, .7, w, 0, -.36, 2.55, { rx: .85, ink: 0, sway: .1 }); }
-      for (const [a, b] of [[.25, .1], [-.1, .28], [-.2, -.2]]) c.box(.24, .24, .24, '#9a7450', a, -.18, b, { ink: .4 });
+      const lean = rnd(.12, .3), n = 7, H = rnd(5.2, 7); let px = 0, py = 0; for (let i = 0; i < n; i++) { const t = lean * (1.5 - i / n * 1.3), l = H / n, nx = px + sin(t) * l, ny = py + cos(t) * l; wood(q, px, py, 0, nx, ny, 0, .19 - i * .011, i % 2 ? '#a08a70' : '#ad967b', i ? 'limb' : 'trunk'); px = nx; py = ny; }
+      G.phys.add({ kind: 'cyl', x, z, r: .28, y0: y - 1, y1: y + 3, ghost: true }); const c = q.group(px, py, 0), N = 15; for (let i = 0; i < N; i++) { const up = i % 3, a = i / N * PI * 2 * 1.02 + rnd(-.12, .12); c.part('frond', 1.15, [1.5, 1.2, 1.7][up] * rnd(.9, 1.1), [2.5, 2.7, 2.3][up] * rnd(.9, 1.1), pick(['#6f9a45', '#7fa84e', '#628c42']), 0, 0, 0, { ry: a, rx: [-.12, .28, -.52][up], sway: .06 }); }
+      for (let i = 0; i < 3; i++) c.part('frond', .8, 1.9, 1.9, '#8a7650', 0, -.12, 0, { ry: i * 2.1 + rnd(0, 1), rx: 1.15, sway: .03 }); for (const [a, b] of [[.17, .1], [-.1, .18], [-.14, -.14]]) c.sphere(.13, '#7b5a3a', a, -.2, b, { mat: 'bark' });
     }
-    if (leaf.parts.length) { const [r, a, b] = { oak: [1.75, 2, 5.7], street: [1.1, 2.1, 4.4], bloom: [1.25, 2.1, 4.8], poplar: [.85, 1.1, 8], pine: [1.25, .9, 5.6] }[kind]; crowns.push({ g: leaf, x, z, y: y + (a + b) / 2 * s, r: r * s, y0: y + a * s, y1: y + b * s, k: 1, runs: null }); }
     return q;
   }
-  /* the crowns are baked like everything else, but each one remembers where in the buffers it
-     went, so a tree that gets between the camera and the player can fold itself away */
-  function bake(t) {
-    if (t.runs) return; const near = [], ci = Math.floor(t.x / 32), cj = Math.floor(t.z / 32), all = () => { const l = []; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const c = S.chunks.get((ci + i) + ',' + (cj + j)); if (c) for (const k in c.bufs) l.push([c, c.bufs[k]]); } return l; };
-    for (const [, b] of all()) near.push([b, b.n]); S.addStatic(t.g); t.g = null; t.runs = [];
-    for (const [c, b] of all()) { const o = near.find((q) => q[0] === b), from = o ? o[1] : 0; if (b.n > from) t.runs.push({ c, b, i: from * 20, o: b.a.slice(from * 20, b.n * 20) }); }
-  }
-  function fold(t) { for (const { c, b, i, o } of t.runs) { for (let p = 0; p < o.length; p += 20) for (let r = 0; r < 3; r++) { const q = p + r * 4, m = r === 0 ? t.x : r === 1 ? t.y : t.z; b.a[i + q] = o[q] * t.k; b.a[i + q + 1] = o[q + 1] * t.k; b.a[i + q + 2] = o[q + 2] * t.k; b.a[i + q + 3] = m + (o[q + 3] - m) * t.k; } c.dirty = true; } }
-  G.on('late', (dt) => {
-    const [cx, cy, cz] = G.E.cam.pos, [tx, ty, tz] = G.E.cam.target, dx = cx - tx, dz = cz - tz, l = dx * dx + dz * dz || 1e-6, L = Math.sqrt(l);
-    for (const t of crowns) {
-      let hide = false; if (Math.abs(t.x - tx) < L + 4 && Math.abs(t.z - tz) < L + 4) { const f = Math.max(0, Math.min(1, ((t.x - tx) * dx + (t.z - tz) * dz) / l)), d = hyp(t.x - tx - dx * f, t.z - tz - dz * f), w = Math.sqrt(Math.max(0, t.r * t.r - d * d)) / L, y0 = ty + (cy - ty) * Math.max(0, f - w), y1 = ty + (cy - ty) * Math.min(1, f + w); hide = d < t.r + .25 + f * .7 && Math.max(y0, y1) > t.y0 - .4 && Math.min(y0, y1) < t.y1 + .3; }
-      const to = hide ? .001 : 1; if (t.k === to) continue; t.k = G.time < 1.5 ? to : Math.abs(t.k - to) < .02 ? to : t.k + (to - t.k) * (1 - Math.exp(-(hide ? 14 : 6) * dt)); fold(t);
-    }
-  });
-  function bush(g, x, z, s, berry) { const y = height(x, z), q = g.group(x, y, z, rnd(0, 6)), [a, b] = pick(LEAF), o = { ink: .12, sway: .04 }; q.box(1.2 * s, .8 * s, 1.1 * s, a, 0, .36 * s, 0, o); q.box(.8 * s, .6 * s, .8 * s, b, .55 * s, .28 * s, .25 * s, { ...o, ry: .3 }); q.box(.7 * s, .5 * s, .7 * s, b, -.2 * s, .85 * s, 0, { ...o, ry: .4 }); if (berry) for (let i = 0; i < 6; i++) q.box(.12, .12, .12, berry, rnd(-.6, .6) * s, rnd(.4, .8) * s, .57 * s, { ink: 0, sway: .04 }); }
-  function rock(g, x, z, s, y = height(x, z)) { const q = g.group(x, y, z, rnd(0, 6)), c = pick(STONE); q.box(1.3 * s, .9 * s, 1.1 * s, c, 0, .32 * s, 0, { rz: rnd(-.14, .14), rx: rnd(-.12, .12), ink: .45 }); q.box(.8 * s, .55 * s, .75 * s, pick(STONE), .7 * s, .16 * s, .35 * s, { ry: .6, rz: .12, ink: .45 }); if (R() < .5) q.box(.7 * s, .08, .6 * s, '#a9c992', -.1 * s, .78 * s, 0, { ink: 0 }); if (s > .55) G.phys.add({ kind: 'cyl', x, z, r: .72 * s, y0: y - 1, y1: y + .74 * s }); }
-  function tuft(g, x, z, c) { const y = height(x, z), a = rnd(0, 6), h = rnd(.28, .55); g.box(.09, h, .09, c, x, y + h / 2 - .02, z, { ink: 0, sway: .05, ry: a, rz: .12 }); g.box(.08, h * .7, .08, c, x + .14, y + h * .35 - .02, z + .06, { ink: 0, sway: .04, ry: a, rz: -.3 }); g.box(.08, h * .6, .08, c, x - .12, y + h * .3 - .02, z - .05, { ink: 0, sway: .04, ry: a, rx: .3 }); }
-  function flower(g, x, z, c) { const y = height(x, z), h = rnd(.22, .42); g.box(.04, h, .04, '#8fb87e', x, y + h / 2, z, { ink: 0, sway: .04 }); g.box(.17, .11, .17, c, x, y + h, z, { ink: 0, sway: .04, ry: rnd(0, 1.5) }); g.box(.07, .13, .07, c === '#F7DD72' ? '#f6f1e6' : '#F7DD72', x, y + h + .01, z, { ink: 0, sway: .04 }); }
-  function mushroom(g, x, z, s, c) { const q = g.group(x, height(x, z), z, rnd(0, 6)); q.box(.16 * s, .34 * s, .16 * s, '#f1e8d6', 0, .16 * s, 0, { ink: .4 }); q.box(.5 * s, .2 * s, .5 * s, c, 0, .4 * s, 0, { ink: .5 }); q.box(.32 * s, .1 * s, .32 * s, c, 0, .53 * s, 0, { ink: .4 }); q.box(.1 * s, .04, .1 * s, CREAM, .12 * s, .51 * s, .17 * s, { ink: 0 }); q.box(.08 * s, .04, .08 * s, CREAM, -.17 * s, .51 * s, -.1 * s, { ink: 0 }); }
+  function bush(g, x, z, s, berry) { const y = height(x, z), q = g.group(x, y, z, rnd(0, 6)), pal = pick(LEAF), n = 3; for (let i = 0; i < n; i++) q.part('leaf', rnd(1.1, 1.5) * s, rnd(.9, 1.15) * s, rnd(1.1, 1.5) * s, pick(pal), sin(i * 2.1) * .42 * s, .34 * s, cos(i * 2.1) * .42 * s, { sway: .02, ry: rnd(0, 6) }); if (berry) q.part('leaf', 1.15 * s, .95 * s, 1.15 * s, berry, .1 * s, .5 * s, .1 * s, { sway: .02, leaf: 'blossom', ry: rnd(0, 6) }); }
+  function rock(g, x, z, s, y = height(x, z)) { const q = g.group(x, y, z, rnd(0, 6)), o = () => ({ mat: 'rock', rx: rnd(-.3, .3), rz: rnd(-.3, .3), ry: rnd(0, 6) }), sh = () => 'rock' + (R() * 3 | 0); q.part(sh(), 1.5 * s, 1.05 * s, 1.3 * s, pick(STONE), 0, .26 * s, 0, o()); if (R() < .7) q.part(sh(), .8 * s, .62 * s, .75 * s, pick(STONE), .72 * s, .12 * s, .35 * s, o()); if (R() < .5) q.part(sh(), .4 * s, .34 * s, .42 * s, pick(STONE), -.6 * s, .08 * s, .5 * s, o()); if (s > .55) G.phys.add({ kind: 'cyl', x, z, r: .72 * s, y0: y - 1, y1: y + .74 * s }); }
+  function tuft(g, x, z, c) { const s = rnd(.55, 1.05); g.part('tuft', s, s * .95, s, c, x, height(x, z) + s * .42, z, { sway: .05, ry: rnd(0, 3) }); }
+  function flower(g, x, z, c) { const s = rnd(.42, .68); g.part('tuft', s, s, s, c, x, height(x, z) + s * .44, z, { sway: .035, ry: rnd(0, 3), leaf: 'flower' }); }
+  function mushroom(g, x, z, s, c) { const q = g.group(x, height(x, z), z, rnd(0, 6)); q.cyl(.07 * s, .34 * s, '#f1e8d6', 0, .15 * s, 0, { mat: 'skin' }); const cap = q.sphere(.25 * s, c, 0, .36 * s, 0, { mat: 'skin' }); cap.h = .3 * s; for (let i = 0; i < 5; i++) q.sphere(.035 * s, CREAM, sin(i * 1.3) * .15 * s, .465 * s, cos(i * 1.3) * .15 * s, { mat: 'flat' }); }
 
   // ---- where wild things may grow
   function free(x, z, pad, road = 2) {
-    const h = height(x, z); if (h < GROUND || h > 5 && !(z < -78)) return null; if (onRoad(x, z, road + pad * .5)) return null; const p = inPlace(x, z, .6 + pad); if (p && p !== 'cove' && p !== 'forest') return null;
+    const h = height(x, z); if (h < 1.85 || h > 9.5) return null; if (onRoad(x, z, road + pad * .5)) return null; const p = inPlace(x, z, .6 + pad); if (p && p !== 'cove' && p !== 'forest') return null;
     if (Math.min(Math.abs(x), Math.abs(z)) < 9 && Math.max(Math.abs(x), Math.abs(z)) < 25) return null; if (p) for (const [a, b, r] of keep) if (hyp(x - a, z - b) < r + pad) return null; if (onTrail(x, z, pad * .6)) return null;
-    for (const [a, b] of [[pad, 0], [-pad, 0], [0, pad], [0, -pad]]) if (height(x + a, z + b) !== h) return null; if (Math.abs(x) < 6 + pad && z < -64 && z > -80) return null; return p || 'wild';
+    for (const [a, b] of [[pad, 0], [-pad, 0], [0, pad], [0, -pad]]) if (Math.abs(height(x + a, z + b) - h) > .34 * Math.max(.6, pad)) return null; if (Math.abs(x) < 6 + pad && z < -64 && z > -80) return null; return p || 'wild';
   }
   function wild() {
     const g = new G.Group(), taken = [], clear = (x, z, r) => { for (const t of taken) if ((t[0] - x) ** 2 + (t[1] - z) ** 2 < (r + t[2]) ** 2) return false; return true; };
     for (let k = 0; k < 4; k++) for (const e of [-1, 1]) for (const d of [27.5, 31, 35.5, 39.5, 43.5, 46.5, 50.5]) { const a = k * HP; taken.push([sin(a) * d + cos(a) * e * 6, cos(a) * d - sin(a) * e * 6, 1.6]); }
     const shore = (x, z) => 118 - Math.pow(Math.pow(Math.abs(x), 3.2) + Math.pow(Math.abs(z), 3.2), 1 / 3.2);
     // trees gather in groves: a slow noise says how thick, another says which kind
-    for (let i = 0, n = 0; i < 5200 && n < 330; i++) {
+    for (let i = 0, n = 0; i < 7000 && n < (G.low ? 210 : 390); i++) {
       const x = rnd(-116, 116), z = rnd(-116, 116), where = free(x, z, 1.1); if (!where) continue; const s = shore(x, z), wood = noise(x * .045 + 20, z * .045 + 40), kindN = noise(x * .03 + 70, z * .03 + 15); let kind, r = 1.7;
       if (where === 'forest') { kind = R() < .84 ? 'pine' : 'oak'; r = 1.45; } else if (s < 13) { if (x > 40 && z < -40) kind = 'pine'; else if (R() < .55) kind = 'palm'; else continue; r = 2; }
       else { if (wood < .4 && R() < .8) continue; kind = kindN < .3 ? 'pine' : kindN < .46 ? 'poplar' : kindN < .8 ? 'oak' : 'bloom'; if (R() < .12) kind = 'bloom'; if (z < -40 && x > 30 && R() < .7) kind = 'pine'; if (where === 'cove' && kind === 'pine') kind = 'oak'; }
       if (kind === 'oak' && onRoad(x, z, 2.6)) kind = 'street'; if (!clear(x, z, r) || onTrail(x, z, 2.2)) continue; taken.push([x, z, r]); n++; tree(g, x, z, kind, rnd(.82, 1.22) * (kind === 'pine' && where === 'forest' ? rnd(1, 1.25) : 1));
     }
-    for (let i = 0, n = 0; i < 2600 && n < 150; i++) { const x = rnd(-114, 114), z = rnd(-114, 114); if (!free(x, z, .7, 1) || !clear(x, z, .2)) continue; taken.push([x, z, .7]); n++; bush(g, x, z, rnd(.7, 1.25), R() < .3 ? pick(['#F6BD78', '#e7a08f', '#CDB6EC']) : null); }
-    for (let i = 0, n = 0; i < 1500 && n < 62; i++) { const x = rnd(-116, 116), z = rnd(-116, 116); if (!free(x, z, .6, 1.4) || !clear(x, z, .2)) continue; taken.push([x, z, .8]); n++; rock(g, x, z, rnd(.35, 1.15)); }
+    for (let i = 0, n = 0; i < 3400 && n < 210; i++) { const x = rnd(-114, 114), z = rnd(-114, 114); if (!free(x, z, .7, 1) || !clear(x, z, .2)) continue; taken.push([x, z, .7]); n++; bush(g, x, z, rnd(.7, 1.25), R() < .3 ? pick(['#F6BD78', '#e7a08f', '#CDB6EC']) : null); }
+    for (let i = 0, n = 0; i < 1900 && n < 95; i++) { const x = rnd(-116, 116), z = rnd(-116, 116); if (!free(x, z, .6, 1.4) || !clear(x, z, .2)) continue; taken.push([x, z, .8]); n++; rock(g, x, z, rnd(.35, 1.15)); }
     for (let i = 0, n = 0; i < 2600 && n < 120; i++) {                    // flowers come in patches of one colour
       const x = rnd(-112, 112), z = rnd(-112, 112); if (!free(x, z, .2, .7) || noise(x * .06, z * .06 + 50) < .42) continue; n++; const c = pick(['#F7DD72', '#fbf6ea', '#F6BD78', '#CDB6EC', '#9CCDE8', '#fbf6ea']), m = 4 + Math.floor(R() * 7);
       for (let k = 0; k < m; k++) { const a = rnd(0, 6.28), r = rnd(.2, 1.5), u = x + sin(a) * r, v = z + cos(a) * r; if (free(u, v, .1, .5)) flower(g, u, v, c); }
     }
-    for (let i = 0, n = 0; i < 4200 && n < 620; i++) { const x = rnd(-114, 114), z = rnd(-114, 114); if (!free(x, z, .15, .5)) continue; n++; tuft(g, x, z, pick(['#97bd84', '#a3c98f', '#8db27c', '#b9d398'])); }
+    for (let i = 0, n = 0; i < 5200 && n < 760; i++) { const x = rnd(-114, 114), z = rnd(-114, 114); if (!free(x, z, .15, .5)) continue; n++; tuft(g, x, z, pick(['#7f9f4e', '#8fae58', '#6f9048', '#a9ad5e'])); }
+    // crags where the land is steep, so a cliff has a face
+    for (let i = 0, n = 0; i < 9000 && n < 170; i++) { const x = rnd(-112, 112), z = rnd(-112, 112), h = height(x, z); if (h < 2.6 || onRoad(x, z, 1.4)) continue; const gx = height(x + 1, z) - height(x - 1, z), gz = height(x, z + 1) - height(x, z - 1), st = hyp(gx, gz) / 2; if (st < .55 || hyp(x + 76, z + 76) < 5) continue; n++; const s = rnd(.8, 2.3) * (st > 1 ? 1.15 : .85); g.part('rock' + (R() * 3 | 0), 1.5 * s, 1.15 * s, 1.5 * s, pick(STONE), x, h - .12 * s, z, { mat: 'rock', ry: rnd(0, 6), rx: rnd(-.4, .4), rz: rnd(-.4, .4) }); }
     // the beach: rocks, reeds, driftwood, a few shells
     for (let i = 0, n = 0; i < 5000 && n < 210; i++) {
-      const x = rnd(-128, 128), z = rnd(-128, 128), h = height(x, z); if (h >= GROUND || h < -2 || onRoad(x, z, 3) || Math.abs(z) < 26 && x < -98 || hyp(x + 89.5, z - 88.5) < 4.5) continue; const p = inPlace(x, z, 1); if (p && p !== 'cove' && p !== 'forest') continue; const t = R();
-      if (h < 0) { if (t < .22) { n++; rock(g, x, z, rnd(.9, 2.1), h); } else if (t < .5 && h > -.8) { n++; for (let k = 0; k < 5; k++) { const u = x + rnd(-.8, .8), v = z + rnd(-.8, .8), l = rnd(1, 1.9); g.box(.07, l, .07, '#a9b87e', u, h + l / 2, v, { ink: 0, sway: .07, rz: rnd(-.1, .1) }); if (k % 2) g.box(.13, .34, .13, WOOD3, u, h + l, v, { ink: 0, sway: .07 }); } } }
-      else { n++; if (t < .16) { const q = g.group(x, h, z, rnd(0, 6)); q.box(rnd(1.6, 2.8), .24, .26, '#cbb594', 0, .1, 0, { ink: .5, rz: .04 }); q.box(.7, .15, .15, '#bfa884', .5, .3, .1, { ink: .4, rz: .7 }); q.box(.5, .13, .13, '#cbb594', -.5, .2, -.2, { ink: .4, ry: .9 }); }
-        else if (t < .36) rock(g, x, z, rnd(.3, .8)); else if (t < .62) tuft(g, x, z, '#c3c48d'); else { const c = pick(['#f2c9b0', '#fbf3e4', '#e4d3f1', '#F6BD78']); g.box(.2, .07, .16, c, x, h + .03, z, { ink: .2, ry: t * 20 }); g.box(.1, .1, .1, c, x + .04, h + .06, z, { ink: 0, ry: t * 9 }); } }
+      const x = rnd(-128, 128), z = rnd(-128, 128), h = height(x, z); if (h >= 1.8 || h < -2 || onRoad(x, z, 3) || Math.abs(z) < 26 && x < -98 || hyp(x + 89.5, z - 88.5) < 4.5) continue; const p = inPlace(x, z, 1); if (p && p !== 'cove' && p !== 'forest') continue; const t = R();
+      if (h < 0) { if (t < .22) { n++; rock(g, x, z, rnd(.9, 2.1), h); } else if (t < .5 && h > -.8) { n++; for (let k = 0; k < 4; k++) { const u = x + rnd(-.8, .8), v = z + rnd(-.8, .8), l = rnd(1.5, 2.3); g.part('tuft', l * .8, l, l * .8, '#8f9c58', u, h + l * .46, v, { sway: .07, ry: rnd(0, 3), leaf: 'reed' }); } } }
+      else { n++; if (t < .16) { const q = g.group(x, h, z, rnd(0, 6)); q.part('limb', .3, rnd(1.6, 2.8), .3, '#cbb594', 0, .1, 0, { mat: 'bark', rz: HP - .06 }); q.part('limb', .15, .8, .15, '#bfa884', .5, .3, .1, { mat: 'bark', rz: -.8 }); q.part('limb', .12, .6, .12, '#cbb594', -.5, .2, -.2, { mat: 'bark', rz: .9 }); }
+        else if (t < .36) rock(g, x, z, rnd(.3, .8)); else if (t < .62) tuft(g, x, z, '#c3c48d'); else { const c = pick(['#f2c9b0', '#fbf3e4', '#e4d3f1', '#e8b48a']); g.part('rock' + (t * 30 % 3 | 0), .2, .08, .16, c, x, h + .03, z, { ry: t * 20, mat: 'skin' }); } }
     }
     put(g);
   }
@@ -271,7 +213,7 @@ export default function install(G) {
   function forest() {
     const g = new G.Group(); trail(g, TRAILS[2]); trail(g, TRAILS[3]);
     for (let i = 0, n = 0; i < 900 && n < 46; i++) { const x = rnd(55, 97), z = rnd(-97, -55); if (free(x, z, .3) !== 'forest') continue; n++; const c = pick(['#e7a08f', '#F6BD78', '#e7a08f', '#CDB6EC']); mushroom(g, x, z, rnd(.7, 1.3), c); if (R() < .6) mushroom(g, x + .4, z + .2, rnd(.4, .7), c); }
-    for (let i = 0, n = 0; i < 900 && n < 60; i++) { const x = rnd(55, 97), z = rnd(-97, -55); if (free(x, z, .2) !== 'forest') continue; n++; const y = height(x, z), a = rnd(0, 6); for (let k = 0; k < 5; k++) g.box(.13, .05, .8, pick(['#8fb58a', '#9dc296']), x + sin(a + k * 1.256) * .3, y + .26, z + cos(a + k * 1.256) * .3, { ink: 0, ry: a + k * 1.256, rx: -.35, sway: .03 }); }
+    for (let i = 0, n = 0; i < 900 && n < 60; i++) { const x = rnd(55, 97), z = rnd(-97, -55); if (free(x, z, .2) !== 'forest') continue; n++; const y = height(x, z), a = rnd(0, 6), l = rnd(.55, .9); for (let k = 0; k < 7; k++) g.part('frond', .34, .5, l, pick(['#5f8a48', '#6e9a50']), x, y + .06, z, { ry: a + k * .9, rx: -.35, sway: .03 }); }
     { const x = 61, z = -88, y = height(x, z), q = g.group(x, y, z, .7); q.box(.9, .9, 5.4, '#a07a56', 0, .42, 0); q.box(.7, .12, 5.2, '#a9c992', .02, .9, 0, { ink: 0 }); for (const e of [-1, 1]) { q.box(.74, .74, .04, '#e0c096', 0, .42, e * 2.71); q.box(.36, .36, .05, WOOD, 0, .42, e * 2.72); } q.box(.24, .9, .24, '#a07a56', .3, 1.1, 1, { rz: -.6 }); q.box(.5, .12, .4, '#F6BD78', .55, .5, -1, { ink: .5 }); q.box(.4, .12, .34, '#f8cc9a', .5, .68, -.7, { ink: .5 }); q.box(1.1, .8, 1.1, '#a07a56', 0, .3, 4); q.box(.86, .05, .86, '#e0c096', 0, .72, 4); G.phys.add({ x, z, hw: .45, hd: 2.7, yaw: .7, y0: 0, y1: y + .9, ghost: true }); G.phys.add({ kind: 'cyl', x: x + sin(.7) * 4, z: z + cos(.7) * 4, r: .55, y0: 0, y1: y + .7, ghost: true }); }
     // the lookout. stairs up the south side, a roof, a telescope pointed at nothing much
     const X = 87, Z = -86, Y = height(X, Z), H = 3.2, q = g.group(X, Y, Z);
@@ -289,15 +231,14 @@ export default function install(G) {
 
   // ---- out at sea
   function islet(g, x, z, s, kind) {
-    const solid = Math.max(Math.abs(x), Math.abs(z)) < 158, q = g.group(x, 0, z, rnd(0, 1.5)), c = pick(STONE); q.box(5.4 * s, 1.6, 4.4 * s, SAND[0], 0, -.45, 0, { ink: 0 }); q.box(3.2 * s, 1.5, 5.6 * s, SAND[2], .6 * s, -.55, 0, { ink: 0 }); q.box(3.7 * s, 1.8 * s + 1, 3 * s, c, 0, .9 * s - .5, 0, { ink: .3, solid }); q.box(3.76 * s, .3, 3.06 * s, '#b2d09a', 0, 1.8 * s + .15, 0, { ink: 0 }); q.box(2 * s, 1.1 * s, 1.7 * s, pick(STONE), 1.6 * s, .4 * s, 1.3 * s, { ry: .5, ink: .3, solid });
-    if (kind === 'rock') { q.box(1.5 * s, 2 * s, 1.3 * s, pick(STONE), -.4 * s, 2.6 * s, .1, { ry: .3, ink: .3 }); return; } const top = 1.8 * s + .3, n = Math.max(1, Math.round(s * 1.3));
-    for (let i = 0; i < n; i++) { const a = i * 2.4, r = n > 1 ? s : 0, u = sin(a) * r, v = cos(a) * r * .8, k = rnd(.8, 1.1); if (kind === 'pine') { q.box(.4 * k, 1.4 * k, .4 * k, WOOD3, u, top + .7 * k, v, { ink: .3 }); for (let j = 0; j < 3; j++) q.pyr((3.2 - j * .8) * k, 2 * k, (3.2 - j * .8) * k, PINE[i % 3][j % 2], u, top + (1.8 + j * 1.2) * k, v, { ink: 0 }); } else { q.box(.4, 2, .4, WOOD3, u, top + 1, v, { ink: .3 }); q.box(2.6 * k, 1.8 * k, 2.6 * k, '#9dc98b', u, top + 2.6, v, { ink: .1 }); q.box(1.8 * k, 1 * k, 1.8 * k, '#aed79b', u, top + 3.9, v, { ink: .1 }); } }
+    const q = g.group(x, 0, z, rnd(0, 1.5)), near = Math.max(Math.abs(x), Math.abs(z)) < 158, o = () => ({ mat: 'rock', ry: rnd(0, 6), rz: rnd(-.1, .1) }); q.part('rock' + (R() * 3 | 0), 7 * s, 4.2 * s, 6.2 * s, STONE[0], 0, -.1 * s, 0, o()); q.part('rock' + (R() * 3 | 0), 4 * s, 3.4 * s, 3.6 * s, STONE[1], 1.9 * s, -.2 * s, 1.5 * s, o()); q.part('rock' + (R() * 3 | 0), 3.4 * s, (kind === 'rock' ? 6.5 : 3) * s, 3 * s, STONE[3], -1.3 * s, .4 * s, -.8 * s, o()); q.sphere(3.6 * s, '#cdb98a', .4 * s, -.05, .3 * s, { mat: 'sand' }).h = .9 * s; if (near) G.phys.add({ kind: 'cyl', x, z, r: 2.9 * s, y0: -4, y1: 1.7 * s });
+    if (kind === 'rock') return; q.sphere(2 * s, '#5f7a3c', .1 * s, 1.72 * s, 0, { mat: 'turf' }).h = .7 * s; const n = Math.max(2, Math.round(s * 2)); for (let i = 0; i < n; i++) { const a = i * 2.4, r = s * .9, k = rnd(.55, .85); far(q, sin(a) * r, 1.85 * s, cos(a) * r, k, kind); }
   }
-  /* the far islands are only ever seen through the haze, so they are three terraces and some big trees */
+  function far(q, x, y, z, k, kind) { const t = q.group(x, y, z, rnd(0, 6)); t.scale = k; t.part('trunk', .4, 3, .4, '#7d6350', 0, 1.4, 0, { mat: 'bark' }); if (kind === 'pine') for (let i = 0; i < 6; i++) t.part('bough', 3.6 - i * .55, 1.7, 3.6 - i * .55, PINE[i % 3][i % 2], 0, 1.4 + i * 1, 0, { ry: i * 2 }); else for (let i = 0; i < 5; i++) t.part('leaf', 2.6, 2.1, 2.6, pick(pick(LEAF)), sin(i * 1.3) * 1.3, 3.4 + (i % 2) * .8, cos(i * 1.3) * 1.3, { ry: i }); }
+  /* the far islands are only ever seen through the haze: a few big crags and a wood on top */
   function isle(g, x, z, s, kind) {
-    const q = g.group(x, 0, z, rnd(0, 1.5)), step = [[7, 5.4, 1.1, 0, 0], [4.8, 3.9, 2, -.5, .2], [2.6, 2.3, 3.1, -1, -.1]]; q.box(8.6 * s, 1.4, 6 * s, SAND[0], 0, -.3, 0, { ink: 0 }); q.box(6 * s, 1.4, 7.4 * s, SAND[2], .5 * s, -.4, 0, { ink: 0 });
-    step.forEach(([w, d, h, u, v], i) => { q.box(w * s, h * s, d * s, STONE[i], u * s, h * s / 2, v * s, { ink: .3 }); q.box(w * s, .22 * s, d * s, i === 2 && kind === 'rock' ? SNOW : GRASS[i], u * s, h * s + .1 * s, v * s, { ink: 0 }); });
-    for (const [u, v, h] of [[2.7, 1.6, 1.2], [2.9, -1.4, 1.2], [1.3, 1.6, 2.1], [1.4, -1.1, 2.1], [-1.4, .4, 3.2], [-.5, -.5, 3.2], [-3.2, 2, 1.2], [.2, 2.2, 1.2]]) { if (kind === 'rock' && h > 2) continue; const k = s * rnd(.36, .5), a = u * s, b = v * s, y = h * s; q.box(.4 * k, 1.6 * k, .4 * k, WOOD3, a, y + .8 * k, b, { ink: 0 }); if (kind === 'pine') for (let j = 0; j < 3; j++) q.pyr((3.2 - j * .8) * k, 2 * k, (3.2 - j * .8) * k, PINE[j][j % 2], a, y + (1.9 + j * 1.2) * k, b, { ink: 0 }); else { q.box(2.6 * k, 1.9 * k, 2.6 * k, '#9dc98b', a, y + 2.4 * k, b, { ink: 0 }); q.box(1.7 * k, 1.1 * k, 1.7 * k, '#aed79b', a, y + 3.8 * k, b, { ink: 0 }); } }
+    const q = g.group(x, 0, z, rnd(0, 1.5)), o = () => ({ mat: 'rock', ry: rnd(0, 6) }); for (const [w, h, d, u, v, y] of [[11, 4.4, 9, 0, 0, -.3], [7, 6.4, 6, -1.6, .4, 0], [4.6, 9.6, 4.4, -2.2, -.3, 0], [5, 4.6, 4.6, 3, 1.4, 0]]) q.part('rock' + (R() * 3 | 0), w * s, h * s, d * s, pick(STONE), u * s, y * s, v * s, o()); q.sphere(5.6 * s, '#cdb98a', .6 * s, -.2, .5 * s, { mat: 'sand' }).h = 1.2 * s;
+    for (let i = 0; i < 26; i++) { const a = i * 2.4, r = Math.sqrt(i / 26) * 4.4, u = sin(a) * r, v = cos(a) * r * .8, h = Math.max(1.5, 3.4 - hyp(u + 1.4, v) * .5); if (kind === 'rock' && i % 3) continue; far(q, u * s, h * s, v * s, s * rnd(.16, .26), kind); }
   }
   function sea() {
     const g = new G.Group(); for (const [x, z, s, k] of [[139, -88, 1.7, 'pine'], [-140, -46, 1.3, 'rock'], [46, -143, 1.5, 'oak'], [-52, 146, 1.6, 'oak'], [144, 62, 1.4, 'rock'], [-146, 104, 2, 'pine'], [30, 149, 1.1, 'rock'], [-128, -132, 1.8, 'pine'], [120, 128, 1.5, 'oak'], [-24, -148, 1.1, 'rock'], [214, -170, 5, 'pine'], [-236, 52, 5.5, 'oak'], [-64, -238, 6, 'pine'], [96, -250, 4, 'rock'], [250, 116, 5, 'oak'], [60, 246, 5, 'pine'], [-190, 206, 5, 'oak']]) (s > 3 ? isle : islet)(g, x, z, s > 3 ? s * .62 : s, k); put(g);
@@ -305,12 +246,6 @@ export default function install(G) {
       const b = new G.Group(x, 0, z); b.scale = s; b.box(1.9, .9, 5, hull, 0, .35, -.4); b.box(1.96, .16, 5.06, CREAM, 0, .8, -.4); b.wedge(1.9, 1.9, .9, hull, 0, .35, 2.55, { rx: HP }); b.box(1.1, .6, 1.4, CREAM, 0, 1.1, -1.4); b.box(.16, 7.4, .16, WOOD2, 0, 4.4, .5); b.wedge(.08, 6, 3, sail, 0, 4.7, -1.15, { ry: PI }); b.wedge(.08, 4.6, 2, sail, 0, 3.9, 1.75); b.box(.1, .1, 3.2, WOOD2, 0, 1.6, -1.1); b.box(.06, .4, .8, '#F6BD78', 0, 8.2, .1); S.add(b); return { b, r: hyp(x, z), a: Math.atan2(x, z), v: v * .16, i };
     });
     G.on('update', () => { for (const o of boats) { const a = o.a + G.time * o.v, b = o.b; b.at(sin(a) * o.r, sin(G.time * .8 + o.i * 2) * .14, cos(a) * o.r, a + Math.sign(o.v) * HP); b.rz = sin(G.time * .7 + o.i) * .05; } });
-  }
-  function clouds() {
-    const list = []; for (const [x, y, z, s] of [[-70, 52, -120, 1.5], [24, 60, -150, 1.8], [104, 50, -96, 1.2], [-128, 58, -20, 1.4], [70, 63, 30, 1], [-40, 55, 88, 1.3], [128, 56, 96, 1.6], [-8, 48, -196, 1.3], [-150, 62, -170, 2], [-120, 47, -285, 1.7], [36, 52, -320, 2.2], [150, 46, -270, 1.6]]) {
-      const g = new G.Group(x, y, z, rnd(-.2, .2)); g.scale = s; const o = { ink: 0, e: .16 }, a = '#fbf9f3', b = '#f1efe9'; g.box(14, 2.4, 7, b, 0, 0, 0, o); g.box(9, 3.6, 5.6, a, -1.2, 1.8, .2, o); g.box(5.4, 3.4, 4.4, a, 1.6, 3.2, -.3, o); g.box(6, 2, 5, a, 6.6, .9, .8, o); g.box(4.6, 1.7, 4.2, b, -7.6, .3, -.6, o); S.add(g); list.push({ g, v: rnd(.5, .95) });
-    }
-    G.on('update', (dt) => { for (const c of list) { c.g.x += c.v * dt; if (c.g.x > 190) c.g.x -= 380; } });
   }
 }
 

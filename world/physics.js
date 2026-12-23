@@ -65,7 +65,7 @@ export function createPhysics(height) {
   function fromMatrix(shape, m, p) {
     const sx = Math.hypot(m[0], m[1], m[2]), sy = Math.hypot(m[4], m[5], m[6]), sz = Math.hypot(m[8], m[9], m[10]);
     const hy = (Math.abs(m[1]) + Math.abs(m[5]) + Math.abs(m[9])) / 2, x = m[12], y = m[13], z = m[14], yaw = Math.atan2(m[8], m[10]), extra = typeof p.solid === 'object' ? p.solid : {};
-    if (shape === 'cyl' || shape === 'cone' || shape === 'sphere') add({ kind: 'cyl', x, z, r: Math.max(sx, sz) / 2, y0: y - hy, y1: y + hy, ...extra });
+    if (/^(cyl|cone|sphere|rock|trunk|limb|tyre)/.test(shape)) add({ kind: 'cyl', x, z, r: Math.max(sx, sz) / 2, y0: y - hy, y1: y + hy, ...extra });
     else add({ kind: shape === 'wedge' ? 'ramp' : 'box', x, z, hw: sx / 2, hd: sz / 2, yaw, y0: y - hy, y1: y + hy, ...extra });
   }
   return { add, near, groundAt, pushOut, move, ray, fromMatrix, topAt, over, height };

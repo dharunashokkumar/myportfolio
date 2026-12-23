@@ -5,6 +5,10 @@ changelog · dharun.dev
                          drawings, a layout of its own for every page,
                          and an ink that changes every time you
                          refresh. /colophon
+2026-12-23  site        box world has new light: real grass, a sea,
+                         clouds and weather-worn walls, a proper
+                         opening, and the mouse turns the camera on
+                         its own. /world/
 2026-12-23  site        added box world: the same portfolio as a small
                          open-world game. every project is a building
                          you can walk up to, and there are seven silly

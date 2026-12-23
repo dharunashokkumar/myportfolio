@@ -16,12 +16,21 @@ export default function createInput(G, canvas) {
   });
   addEventListener('keyup', (e) => { const n = names[e.code]; if (n) held.delete(n); });
   addEventListener('blur', () => held.clear());
-  canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' || !drag) { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* synthetic event */ } } if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); });
-  canvas.addEventListener('pointermove', (e) => { if (document.pointerLockElement === canvas) { mx += e.movementX; my += e.movementY; return; } if (!drag || drag.id !== e.pointerId) return; const k = e.pointerType === 'touch' ? 1.5 : 1; mx += (e.clientX - drag.x) * k; my += (e.clientY - drag.y) * k; drag.x = e.clientX; drag.y = e.clientY; });
+  /* the mouse is the camera, no button to hold: the pointer is locked while you walk and let go
+     whenever a card opens. where locking isn't allowed, moving the mouse still turns the view. */
+  const free = () => G.touch || !G.playing || G.paused || (G.ui && G.ui.isOpen()) || (G.takeover && !G.takeover.look), locked = () => document.pointerLockElement === canvas; let mine = false, wait = 0, over = false, again = false; 
+  function lock(force) { if (force) I.hold = true; if ((free() && !force) || locked() || !canvas.requestPointerLock || performance.now() < wait) return; try { const r = canvas.requestPointerLock({ unadjustedMovement: true }); if (r && r.catch) r.catch(() => { const q = canvas.requestPointerLock(); if (q && q.catch) q.catch(() => { wait = performance.now() + 900; }); }); } catch (e) { wait = performance.now() + 900; } }
+  I.lock = lock; I.unlock = () => { if (locked()) { mine = true; document.exitPointerLock(); } };
+  document.addEventListener('pointerlockchange', () => { if (locked()) { mine = again = false; return; } if (mine || (G.playing && free())) again = true; wait = performance.now() + 250; if (!mine && G.playing && !free()) hit.add('back'); mine = false; });      // escape lets the mouse go and opens the menu, like any other game
+  I.keep = () => { if (G.playing) I.hold = false; if (locked() && free() && !I.hold) I.unlock(); else if (again && !free()) { again = false; wait = 0; lock(); } };      // a closed card gives the mouse back to the camera
+  canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') lock(); if (!drag && e.pointerType !== 'mouse') { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* synthetic event */ } } if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { if (locked() || (!free() && e.target === canvas)) { const k = locked() ? .62 : .8, c = (v) => Math.max(-160, Math.min(160, v)); mx += c(e.movementX) * k; my += c(e.movementY) * k; over = !locked(); px = e.clientX; py = e.clientY; } return; } if (!drag || drag.id !== e.pointerId) return; mx += (e.clientX - drag.x) * 1.5; my += (e.clientY - drag.y) * 1.5; drag.x = e.clientX; drag.y = e.clientY; });
+  document.addEventListener('mouseleave', () => { over = false; }); let px = 0, py = 0;
   const up = (e) => { if (drag && drag.id === e.pointerId) drag = null; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('wheel', (e) => { e.preventDefault(); wheel += Math.sign(e.deltaY); }, { passive: false }); canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   let L = { x: 0, y: 0, zoom: 0 };
   I.begin = () => {
+    I.keep(); if (over && !locked() && !free()) { const W = innerWidth, H = innerHeight, m = 46; if (px < m) mx -= 7; else if (px > W - m) mx += 7; if (py < 10) my -= 3; else if (py > H - 10) my += 3; }      // unlocked: resting on the edge of the window keeps turning
     const g = navigator.getGamepads && [...navigator.getGamepads()].find(Boolean); const now = new Set(); pad.x = pad.y = pad.lx = pad.ly = 0;
     if (g) { const dz = (v) => Math.abs(v || 0) < .16 ? 0 : v; pad.x = dz(g.axes[0]); pad.y = -dz(g.axes[1]); pad.lx = dz(g.axes[2]); pad.ly = dz(g.axes[3]); const b = (i, n) => { if (g.buttons[i] && g.buttons[i].pressed) now.add(n); }; b(0, 'jump'); b(2, 'use'); b(1, 'back'); b(3, 'horn'); b(5, 'run'); b(7, 'run'); b(4, 'alt'); b(8, 'map'); b(9, 'back'); b(12, 'up'); b(13, 'down_'); b(14, 'left'); b(15, 'right'); for (const n of now) if (!pad.was.has(n)) hit.add(n); }
     pad.held = now; pad.was = now; L = { x: mx * .0042 + pad.lx * .045, y: my * .0036 + pad.ly * .032, zoom: wheel }; mx = my = wheel = 0;

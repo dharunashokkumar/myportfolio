@@ -3,6 +3,7 @@
    while a card is open its keys are caught here, before input.js can see them. */
 import { clamp, damp, rng, angDiff } from './engine.js';
 import { CELL, HALF, cells, cell, height, RING, SPOKES, PLACES, placeAt } from './terrain.js';
+import makeIntro from './intro.js';
 
 const NS = 'http://www.w3.org/2000/svg', HOME = 'dharun.dev', PI2 = Math.PI * 2;
 
@@ -52,7 +53,7 @@ export default function install(G) {
   const E = G.E, I = G.input, root = document.getElementById('ui'), html = document.documentElement, boot = document.getElementById('boot-text');
   const cls = (n, on) => { if (html.classList.contains(n) !== !!on) html.classList.toggle(n, !!on); };
   const sfx = (n, o) => { if (G.audio) G.audio.play(n, o); };
-  let touch = G.touch; cls('touch', touch); cls('dim', html.dataset.theme === 'dark' && (G.hour > 19 || G.hour < 6));
+  let touch = G.touch; cls('touch', touch); cls('dim', true);
   addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !touch) { touch = G.touch = true; cls('touch', true); } }, true);
   if (boot) boot.remove();
 
@@ -96,7 +97,7 @@ export default function install(G) {
   const focusables = (n) => [...n.querySelectorAll('a[href],button:not([disabled]),input,[tabindex="0"]')].filter((x) => x.offsetParent !== null);
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return; const a = document.activeElement;
-    if (title && !modal) { e.stopImmediatePropagation(); if (/^(Enter|Space|KeyE)$/.test(e.code) && !(a && a.tagName === 'A' && e.code === 'Enter')) { e.preventDefault(); if (!e.repeat) start(); } return; }
+    if (title && !modal) { e.stopImmediatePropagation(); if (e.repeat || title.over || /^(Tab|Shift|Control|Alt|Meta|F\d|Audio|Volume|Print|Caps)/.test(e.code) || e.ctrlKey || e.metaKey || e.altKey || (a && a.tagName === 'A' && e.code === 'Enter')) return; e.preventDefault(); if (title.poke()) start(); return; }
     if (shooting && !modal) { photoKey(e); return; }
     if (!modal) return; const m = modal, field = a && a.tagName === 'INPUT'; e.stopImmediatePropagation();
     if (e.code === 'Tab') { const f = focusables(m.node); if (!f.length) { e.preventDefault(); return; } const i = f.indexOf(a); if (e.shiftKey ? i <= 0 : i === f.length - 1 || i < 0) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } return; }
@@ -315,10 +316,10 @@ export default function install(G) {
   }
 
   // ---- menu ---------------------------------------------------------------------------------------------------
-  const KEYS = [[['w', 'a', 's', 'd'], 'walk, arrows too'], [['shift'], 'run'], [['space'], 'jump'], [['e'], 'read, talk, drive'], [['drag', 'wheel'], 'look, zoom'], [['m'], 'map'], [['p'], 'photo'], [['q'], 'wave, or worse'], [['c'], 'change hat'], [['h'], 'horn'], [['t'], 'skip some hours'], [['n'], 'sound'], [['esc'], 'this, or leave a game']];
+  const KEYS = [[['w', 'a', 's', 'd'], 'walk, arrows too'], [['shift'], 'run'], [['space'], 'jump'], [['e'], 'read, talk, drive'], [['mouse', 'wheel'], 'look, zoom. no button to hold'], [['m'], 'map'], [['p'], 'photo'], [['q'], 'wave, or worse'], [['c'], 'change hat'], [['h'], 'horn'], [['t'], 'skip some hours'], [['n'], 'sound'], [['esc'], 'this, or leave a game']];
   const TKEYS = [['left thumb', 'walk'], ['drag anywhere else', 'look around'], ['use', 'read, talk, drive'], ['up arrow', 'jump'], ['double arrow', 'run, it stays on'], ['the little map', 'opens the big one']];
   const hats = () => { const T = G.hats; return T ? arr(T.list).map((q) => typeof q === 'string' ? { id: q, name: q, got: true } : { id: q.id ?? q.name, name: q.name || q.label || q.id, got: !(q.locked === true || q.got === false || q.owned === false || q.unlocked === false || (typeof T.has === 'function' && !T.has(q.id ?? q.name))), hint: q.hint || q.how || '' }) : []; };
-  let gfxNow = G.save.get('gfx', G.low ? 'low' : 'high'); function gfx(v) { gfxNow = v; G.save.set('gfx', v); E.ratio = v === 'low' ? .6 : G.low ? .75 : 1; }
+  const T0 = E.tier; let gfxNow = G.save.get('gfx', G.low ? 'low' : 'high'); function gfx(v) { gfxNow = v; G.save.set('gfx', v); E.tier = v === 'low' ? 'low' : T0; E.ratio = v === 'low' ? .7 : G.low ? .75 : 1; }
   function openMenu() {
     if (title || G.takeover || G.games.active) return; if (shooting) photo(false); const end = () => done(), pressed = (b, v) => b.setAttribute('aria-pressed', String(!!v));
     const out = h('output', null), range = h('input', { type: 'range', min: 0, max: 23.75, step: .25, 'aria-label': 'time of day' }), clock = h('button.chip', { 'aria-pressed': String(!!G.clock) }, 'let time pass'), say = () => { out.textContent = hourText(G.hour); range.setAttribute('aria-valuetext', hourText(G.hour)); }; range.value = G.hour; say();
@@ -362,35 +363,19 @@ export default function install(G) {
   }
 
   // ---- title ---------------------------------------------------------------------------------------------------------
-  let title = null, leaving = false; const NAMES = { player: 'folding a head', island: 'raising the island', places: 'putting up buildings', village: 'waking the neighbours', vehicles: 'parking the cars', life: 'letting the birds out', 'games-world': 'setting up the games', 'games-arcade': 'plugging in the arcade' };
-  function makeTitle() {
-    const go = h('button.start', { disabled: true, onclick: () => start() }, 'start walking'), say = h('p.loadsay', { role: 'status' }, 'unpacking'), fill = h('span.lb-fill'), box = h('div.loadbox', { 'aria-hidden': 'true' }, h('span.flap.l'), h('span.flap.r'), h('span.lb', null, fill)), k = (...x) => x.map((q) => h('kbd', null, q));
-    const legend = touch ? h('p.legend', null, 'left thumb walks, drag to look, buttons do the rest.') : h('ul.legend', null, h('li', null, ...k('w', 'a', 's', 'd'), 'walk'), h('li', null, ...k('space'), 'jump'), h('li', null, ...k('e'), 'use'), h('li', null, ...k('m'), 'map'));
-    const node = h('section.title.card', { 'aria-label': 'box world' }, h('p.kick', null, 'dharun ashokkumar'), h('p.logo', { role: 'heading', 'aria-level': '1' }, 'box world'), h('p.lede', null, 'the same portfolio, except you can walk around in it.'), h('div.go-row', null, go, h('div.loading', null, box, say)), legend, h('p.alt', null, h('a', { href: '/' }, 'or read the normal site', h('span', { 'aria-hidden': 'true' }, ' →'))));
-    root.append(node); hud.inert = true; pad.inert = true; cls('titled', true); title = { node, go, say, fill, n: 0, t: 0, shot: 0 };
-  }
-  /* slow drifts over the island. t: looked at, d: distance, a: yaw from and to, p: pitch */
-  const SHOTS = [{ t: [0, 4.5, -4], d: 25, a: [.55, .95], p: [.24, .3], n: -.75 }, { t: [0, 2, -10], d: 118, a: [-.5, -.2], p: [.5, .46] }, { t: [84, 4, 2], d: 34, a: [-2.1, -1.7], p: [.28, .24] }, { t: [0, 7, -88], d: 40, a: [-.45, -.1], p: [.22, .3] }, { t: [-86, 3, 2], d: 40, a: [1.9, 2.3], p: [.2, .26] }, { t: [2, 4, 88], d: 36, a: [2.5, 2.9], p: [.26, .2] }];
-  function drift(cam, dt) {
-    const T = title, LEN = 13; if (!T) return; if (num(G.holdTitle)) T.shot = G.holdTitle; else if (!G.reduced) T.t += dt; if (T.t > LEN) { T.t = 0; T.shot = (T.shot + 1) % SHOTS.length; T.cut = false; fade.classList.remove('on'); } else if (T.t > LEN - .32 && !T.cut) { T.cut = true; fade.classList.add('on'); }
-    const s = SHOTS[T.shot], k = G.reduced ? .5 : T.t / LEN, wide = innerWidth / innerHeight > 1.15, a = (wide ? 0 : s.n || 0) + s.a[0] + (s.a[1] - s.a[0]) * k, p = s.p[0] + (s.p[1] - s.p[0]) * k, d = s.d, cp = Math.cos(p), sh = wide ? d * .26 : 0, tx = s.t[0] - Math.cos(a) * sh, tz = s.t[2] + Math.sin(a) * sh, ty = s.t[1];   // the card sits on the left (or the bottom), so the subject moves the other way
-    cam.pos[0] = tx + Math.sin(a) * cp * d; cam.pos[2] = tz + Math.cos(a) * cp * d; cam.pos[1] = Math.max(1, ty + Math.sin(p) * d, height(cam.pos[0], cam.pos[2]) + 1); cam.target[0] = tx; cam.target[1] = ty - (wide ? 0 : d * .17); cam.target[2] = tz; cam.fov = wide ? 46 : 60; cam.roll = 0;
-  }
+  /* the opening itself lives in intro.js; this is where it hands over to the game */
+  let title = null, leaving = false; title = makeIntro(G, { h, root, touch, onStart: () => start() }); hud.inert = true; pad.inert = true; cls('titled', true);
   function start() {
-    const T = title; if (!T || T.go.disabled) return; title = null; T.node.classList.add('bye'); T.node.inert = true; setTimeout(() => T.node.remove(), 450); fade.classList.remove('on'); hud.inert = false; pad.inert = false; cls('titled', false); if (document.activeElement) document.activeElement.blur(); sfx('open');
-    const C = G.cam, cam = E.cam, P = G.player; try { const s = JSON.parse(sessionStorage.getItem('boxworld.at') || 'null'); if (s && !G.q.has('x') && Date.now() - s.t < 36e5) P.teleport(s.x, s.z, s.yaw, s.y); } catch (e) { /* start in the middle */ }
-    const from = [...cam.pos], to = [...cam.target], f0 = cam.fov; let t = 0; C.override = null; C.snap = true;
-    if (!G.reduced && Math.hypot(from[0] - P.x, from[2] - P.z) < 60) {           // glide down behind the player, or just cut when it's far
-      const glide = (c, dt) => { t += dt / 1.5; const k = t >= 1 ? 1 : t * t * (3 - 2 * t); if (P.speed < .2) P.yaw += angDiff(P.yaw, C.yaw) * k; const cp = Math.cos(C.pitch), q = [P.x, P.y + C.eye, P.z], e = [q[0] - Math.sin(C.yaw) * cp * C.want, q[1] + Math.sin(C.pitch) * C.want, q[2] - Math.cos(C.yaw) * cp * C.want]; for (let i = 0; i < 3; i++) { c.pos[i] = from[i] + (e[i] - from[i]) * k; c.target[i] = to[i] + (q[i] - to[i]) * k; } c.fov = f0 + (55 - f0) * k; if (t >= 1 && C.override === glide) { C.override = null; C.snap = true; } }; C.override = glide;
-    }
-    G.start();
+    const T = title; if (!T || T.over) return; if (document.activeElement) document.activeElement.blur(); if (!touch && I.lock) I.lock(true); const C = G.cam, P = G.player;
+    try { const s = JSON.parse(sessionStorage.getItem('boxworld.at') || 'null'); if (s && !G.q.has('x') && Date.now() - s.t < 36e5) P.teleport(s.x, s.z, s.yaw, s.y); else P.yaw = C.yaw; } catch (e) { /* start in the middle */ }
+    T.leave(P, C, () => { title = null; hud.inert = false; pad.inert = false; cls('titled', false); G.start(); lastPlace = ''; });
   }
-  makeTitle();
-  G.on('loading', (m) => { if (!title) return; title.n++; title.fill.style.transform = `scaleY(${Math.min(1, title.n / 9)})`; title.say.textContent = NAMES[m] || 'unpacking'; });
+  addEventListener('pointerdown', (e) => { if (!title || title.over || e.target.closest('a, button')) return; if (title.poke()) start(); });
+  G.on('loading', (m) => { if (title) title.loading(m); }); G.on('light', (v) => { if (title) title.light(v); });
   G.on('ready', () => {
-    if (gfxNow === 'low') gfx('low'); paintSound(); island(640, html.classList.contains('dim'));
-    if (G.q.has('skip')) { title.node.remove(); title = null; hud.inert = false; pad.inert = false; cls('titled', false); return; }
-    title.fill.style.transform = 'scaleY(1)'; title.say.textContent = ''; title.go.disabled = false; title.node.classList.add('loaded'); title.go.focus({ preventScroll: true }); G.cam.override = drift; G.player.yaw = .7;     // facing the reader, like the picture on the home page
+    if (gfxNow === 'low') gfx('low'); paintSound(); island(640, true);
+    if (G.q.has('skip')) { title.node.remove(); if (window.Stars) window.Stars.stop(); title.tick = () => {}; const F = E.fx; title.leave = null; title = null; hud.inert = false; pad.inert = false; cls('titled', false); G.stopIntro = true; F.gain = [1, 1, 1]; return; }
+    G.cam.override = title.drift; title.ready();
   });
   /* remember the spot, so coming back from a page doesn't mean starting over */
   addEventListener('pagehide', () => { const P = G.player; if (leaving || !G.playing || !P) return; const s = P.vehicle || !P.grounded ? P.safe : P; try { sessionStorage.setItem('boxworld.at', JSON.stringify({ x: s.x, y: s.y, z: s.z, yaw: P.yaw, t: Date.now() })); } catch (e) { /* fine */ } });
@@ -420,11 +405,11 @@ export default function install(G) {
 
   G.on('ui', (dt) => {
     frame++; while (tapped.length) I.press(tapped.pop(), false); const P = G.player; if (!P) return; const game = !!G.games.active, take = !!G.takeover;
-    if (G.env) cls('dim', G.env.night > (html.classList.contains('dim') ? .42 : .55));
-    if (gfxNow === 'low' && E.ratio > .62) E.ratio = .6;      // main.js raises the resolution when there is time to spare; "light" means light
+    
+    if (gfxNow === 'low' && E.ratio > .72) E.ratio = .7;      // main.js raises the resolution when there is time to spare; "light" means light
     if (I.eat('mute')) sound();
     if (modal) modalPad();
-    else if (title) { if (!title.go.disabled && (I.eat('jump') || I.eat('use') || I.eat('back'))) start(); }
+    else if (title) { if (!title.over && (I.eat('jump') || I.eat('use') || I.eat('back')) && title.poke()) start(); }
     else if (shooting) { if (I.eat('back')) photo(false); idleT += dt; if (idleT > 2.6 && !bar.querySelector(':focus-visible')) cls('idle', true); return; }
     else if (G.playing) {
       if (!game && !take) { if (frame > quietEsc && I.eat('back')) openMenu(); else if (I.eat('map')) openMap(); else if (I.eat('photo')) photo(true); }

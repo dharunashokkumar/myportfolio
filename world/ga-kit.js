@@ -99,7 +99,7 @@ export function defineGame(G, d) {
     },
     stop() {
       state = 'off'; for (const f of off.splice(0)) f(); if (game && game.leave) game.leave(); W.hide(); kit.fx.clear(); for (const k in stats) delete stats[k];
-      G.takeover = null; G.ui.buttons(); G.ui.big(''); G.audio.engine(null); G.audio.music('island'); G.E.cam.roll = 0; G.E.cam.near = .1; G.E.cam.far = 700; G.cam.snap = true;
+      G.takeover = null; G.ui.buttons(); G.ui.big(''); G.audio.engine(null); G.audio.music('island'); G.E.cam.roll = 0; G.E.cam.near = .1; G.E.cam.far = 1500; G.cam.snap = true;
       if (kit.from) { G.ui.prompt(kit.from); kit.from = null; }                                       // main.js only sends the prompt again when the spot changes
     }
   });

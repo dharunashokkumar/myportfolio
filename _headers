@@ -80,6 +80,10 @@
 /js/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# box world sounds. a changed clip gets a new filename.
+/world/snd/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
 /img/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
