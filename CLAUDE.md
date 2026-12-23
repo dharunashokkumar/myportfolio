@@ -68,7 +68,7 @@ This is a **Claude Design** handoff bundle for the older, light site. It still h
 
 ## Design system rules (enforced summary)
 
-- **One dark sheet, one light ink, one coloured ink at a time.** Use the tokens in `css/ink.css` (`--accent`, `--ink`, `--sheet`, `--line` …), never a raw colour. No second accent, no gradients, shadows or tints beyond the token mixes. Text on the accent is dark.
+- **One dark sheet, one light ink, one coloured ink at a time.** The ink strip, nav, hero, page and footer are all the same black (`--sheet`, also the black inside the drawings). Never give a section or card its own shade: separate big parts with a thin light `--rule`, small ones with `--line`. Use the tokens in `css/ink.css` (`--accent`, `--ink`, `--sheet`, `--line` …), never a raw colour. No second accent, no gradients, shadows or tints beyond the token mixes. Text on the accent is dark.
 - **Drawings are ink-stamp collages**, not marker sketches: worn flat shapes, a silhouette that flips where it crosses the colour, and a thin textbook diagram.
 - **No emoji** in rendered copy. Use Unicode arrows (`→`, `↗`, `↑`, `▼`/`▲`) and the inline SVGs in `design-system/project/ui_kits/portfolio/Icons.jsx`.
 - **Animation: almost none.** Hover colour changes, the box world button, and demos the reader starts. No shimmer, parallax or scroll-driven effects.

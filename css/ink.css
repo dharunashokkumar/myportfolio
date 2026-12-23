@@ -4,8 +4,8 @@
 :root {
   --cobalt: #4C7DFF; --ember: #FF5B35; --moss: #8FBF4D; --lagoon: #25B8A4; --rose: #FF6F91; --violet: #9A7BFF; --marigold: #F5B52E;
   --accent: var(--cobalt);
-  --sheet: #111214; --bg: #17181B; --fg: #E8E7E3; --on: #111214;
-  --soft: #A9A9A7; --line: #303236; --fill: #202226;
+  --sheet: #111214; --bg: var(--sheet); --fg: #E8E7E3; --on: #111214;
+  --soft: #A9A9A7; --line: #3A3C40; --rule: #BDBCB8; --fill: #202226;
   --serif: Merriweather, Georgia, serif; --mono: ui-monospace, Menlo, Consolas, monospace;
   color-scheme: dark;
 }
@@ -45,7 +45,7 @@ mark, .highlight { background: var(--accent); color: var(--on); padding: .08em .
 img.ink { background: var(--accent); }
 
 /* the ink test strip above the page: registration marks, and one dot for each ink */
-.proof { background: var(--sheet); border-bottom: 1px solid var(--line); color: var(--soft); font-size: .74rem; line-height: 1; }
+.proof { color: var(--soft); font-size: .74rem; line-height: 1; }
 .proof .wrap { display: flex; align-items: center; gap: .9rem; height: 38px; }
 .reg { flex: none; width: 15px; height: 15px; border: 1px solid currentColor; border-radius: 50%; position: relative; }
 .reg::before, .reg::after { content: ""; position: absolute; background: currentColor; }
@@ -65,7 +65,7 @@ img.ink { background: var(--accent); }
 
 /* header */
 .top .wrap { display: flex; align-items: center; gap: 1.7rem; min-height: 76px; }
-.top { border-bottom: 1px solid var(--line); }
+.top { border-bottom: 1px solid var(--rule); }
 .brand { font-weight: 900; font-size: 1.22rem; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; margin: 0; }
 .top nav { margin-left: auto; }
 .top nav ul { display: flex; gap: 1.5rem; font-size: .88rem; color: var(--soft); }
@@ -103,7 +103,7 @@ img.ink { background: var(--accent); }
 @keyframes bw-pop { 0%, 16%, 60%, 100% { transform: translateY(12px) scale(.2); opacity: 0; } 28%, 46% { transform: translateY(-3px) scale(1); opacity: 1; } }
 
 /* footer, the terminal and the riddle */
-.foot { border-top: 1px solid var(--line); padding: 1.8rem 0 2.6rem; font-size: .84rem; color: var(--soft); }
+.foot { border-top: 1px solid var(--rule); padding: 1.8rem 0 2.6rem; font-size: .84rem; color: var(--soft); }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
 .foot a:hover { color: var(--fg); } .foot .end { margin-left: auto; }
 .shell { position: fixed; inset: auto 0 0; z-index: 90; display: flex; flex-direction: column; max-height: 55vh; background: var(--sheet); border-top: 2px solid var(--accent); }

@@ -49,7 +49,7 @@ pre.plain { background: var(--sheet); border: 1px solid var(--line); }
 .demo-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; } .demo label { display: block; font-size: .84rem; color: var(--soft); margin-bottom: .25rem; } .demo-controls > label { width: 100%; margin: 0; } .demo-controls > select { width: 100%; }
 .demo :is(input, select) { width: 100%; background: var(--bg); } .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .8rem; width: 100%; }
 .demo-steps { list-style: decimal; padding-left: 1.4rem; } .demo-steps li { padding-left: .5rem; } .demo-steps li::marker { color: var(--accent); font-weight: 900; } .demo-steps .step-name { font-weight: 700; } .demo-steps li:focus { outline: 0; } .demo-steps .is-current .step-name { color: var(--accent); }
-.demo pre { margin-top: .5rem; padding: .7rem .9rem; background: var(--bg); overflow-x: auto; font-size: .78rem; line-height: 1.6; white-space: pre-wrap; }
+.demo pre { border: 1px solid var(--line); margin-top: .5rem; padding: .7rem .9rem; background: var(--bg); overflow-x: auto; font-size: .78rem; line-height: 1.6; white-space: pre-wrap; }
 .demo-status { min-height: 1.5em; font-size: .88rem; color: var(--soft); } .demo-total { border-left: 4px solid var(--accent); padding-left: 1rem; } .demo-stage > * + * { margin-top: .7rem; } .demo-stage ol { list-style: decimal; padding-left: 1.4rem; } .demo-stage :is(th, td):last-child { text-align: right; }
 .demo .struck :is(td, th) { text-decoration: line-through; color: #77787a; } .demo tr.total :is(td, th) { border-top: 1px solid var(--fg); font-weight: 900; }
 
@@ -70,7 +70,7 @@ pre.plain { background: var(--sheet); border: 1px solid var(--line); }
 @media (max-width: 1239px) { .read { display: block; } .read .toc { display: none; } .read > .text { max-width: 680px; margin-inline: auto; } }
 
 /* a project: the drawing stays pinned like a poster while the write-up scrolls past it. every second one is mirrored */
-.case { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); border-bottom: 1px solid var(--line); }
+.case { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); border-bottom: 1px solid var(--rule); }
 .poster { background: var(--sheet); border-right: 1px solid var(--line); min-width: 0; }
 .case.flip { grid-template-columns: minmax(0, 57fr) minmax(0, 43fr); } .case.flip .poster { order: 2; border-right: 0; border-left: 1px solid var(--line); }
 .poster .pin { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; scrollbar-width: none; }
