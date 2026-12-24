@@ -7,7 +7,7 @@ import createInput from './input.js';
 import { foot, mask } from './land.js';
 import './shapes-cars.js'; import './shapes-build.js'; import './shapes-village.js'; import './shapes-people.js';
 
-const MODULES = ['audio', 'ui', 'player', 'island', 'places', 'village', 'vehicles', 'life', 'games-world', 'games-arcade'];
+const MODULES = ['audio', 'ui', 'player', 'island', 'places', 'dslabs', 'indiaapi', 'workshops', 'workshops-west', 'library', 'harbour', 'vehicles', 'life', 'nav', 'games-world', 'games-arcade'];
 const q = new URLSearchParams(location.search), canvas = document.getElementById('view');
 const touch = matchMedia('(pointer: coarse)').matches, low = q.has('low') || (touch && (navigator.hardwareConcurrency || 4) <= 4);
 const E = createEngine(canvas, { low, touch, tier: q.get('tier'), ratio: low ? .75 : 1, keep: q.has('shot') });
@@ -59,9 +59,16 @@ async function boot() {
     G.input.end();
   };
   const draw = (dt) => { const T = G.takeover, away = !T && G.cam && G.cam.override && !G.cam.near, f = T ? T.focus || E.cam.target : away ? E.cam.target : [G.player.x, G.player.y, G.player.z]; E.fx.look = away; if (Math.abs(envH - G.hour) > .01) { env = daylight(G.hour); envH = G.hour; } G.env = env; E.render(T ? T.scene : scene, env, f, dt); };
-  let cur = null; function interact() {
-    const P = G.player; let b = null, bd = 1e9; if (!G.paused && G.playing && P.control && !P.vehicle && !G.games.active) for (const i of G.interacts) { if (i.off || (i.when && !i.when())) continue; const d = Math.hypot(i.x - P.x, i.z - P.z); if (d < i.r && Math.abs(i.y - P.y) < 3 && d < bd) { b = i; bd = d; } }
-    if (b !== cur) { cur = b; G.ui.prompt(b ? b.label : null); } if (cur && G.input.pressed('use')) { const c = cur; G.audio.play('click'); c.use(c); }
+  /* what 'e' would do. of everything in reach the thing you look at wins, and it keeps winning until another is clearly
+     better, so the label never flickers. a wall counts: a spot belongs to the room it is in. G.nearby is what the hud marks */
+  let cur = null, scan = 0; G.nearby = []; function interact() {
+    const P = G.player, on = !G.paused && G.playing && P.control && !P.vehicle && !G.games.active; let b = null, bd = 1e9; const fx = Math.sin(G.cam.yaw), fz = Math.cos(G.cam.yaw), room = G.inside, list = --scan < 0 ? (scan = 8, []) : null;
+    if (on) for (const i of G.interacts) {
+      const dx = i.x - P.x, dz = i.z - P.z, d = Math.hypot(dx, dz); if (d > 10 || Math.abs(i.y - P.y) > 3 || i.off || (i.b ? i.b !== room : room && !room.holds(i.x, i.z)) || (i.when && !i.when())) continue; if (list) list.push([d, i]); if (d >= i.r) continue;
+      const lx = i.dot ? i.dot[0] - P.x : dx, lz = i.dot ? i.dot[2] - P.z : dz, l = Math.hypot(lx, lz) || 1, s = d / i.r + (1 - (lx * fx + lz * fz) / l) * .45 - (i === cur ? .18 : 0); if (s < bd) { b = i; bd = s; }
+    }
+    if (list) G.nearby = list.sort((a, c) => a[0] - c[0]).slice(0, 7).map((q) => q[1]); if (!on && G.nearby.length) G.nearby = [];
+    G.focus = b; if (b !== cur) { cur = b; G.ui.prompt(b ? b.label : null); } if (cur && G.input.pressed('use')) { const c = cur; G.audio.play('click'); c.use(c); }
   }
   G.step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) step(dt); draw(dt); };       // for tests: run n frames by hand
   G.start = () => { if (G.playing) return; G.playing = true; G.emit('start'); };

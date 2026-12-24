@@ -252,7 +252,7 @@ export default function install(G) {
 
   // ---- lost packets --------------------------------------------------------------------------------
   /* [x, z, where to look for a better spot]. 'roof': the highest thing you can really climb to there */
-  const HIDE = [[0, -19], [37, 1.5], [-1.5, 45], [-47, -1.5], [43.6, -43.6], [-43.6, 43.6], [38, -38], [30, -14, 'roof', 'dslabs'], [-30, -14, 'roof', 'indiaapi'], [-37, 37, 'roof', 'library'], [36, 36, 'roof', 'workshops'], [15, -104, 'roof', 'homelab'], [-16, -104], [-76, -76, 'roof', 'mountain'], [-60, -72], [89, -89], [62, -92], [105, 17, 'roof', 'arcade'], [14, 104, 'roof', 'home'], [-104, 2, 'jetty'], [-90, 90], [94, 62, 'roof', 'alley'], [-6, 113], [111, -34]];
+  const HIDE = [[0, -19], [37, 1.5], [-1.5, 45], [-47, -1.5], [43.6, -43.6], [-43.6, 43.6], [38, -38], [30, -14, 'room', 'dslabs'], [-30, -14, 'room', 'indiaapi'], [-37, 37, 'room', 'library'], [36, 36, 'room', 'logsutra'], [15, -104, 'room', 'homelab'], [-16, -104], [-76, -76, 'roof', 'mountain'], [-60, -72], [89, -89], [62, -92], [105, 17, 'roof', 'arcade'], [14, 104, 'room', 'home'], [-104, 2, 'jetty'], [-90, 90], [94, 62, 'roof', 'alley'], [-6, 113], [111, -34]];
   const saved = G.save.get('packets', []), got = new Set(Array.isArray(saved) ? saved.filter((i) => i >= 0 && i < HIDE.length) : []);
   const packets = G.packets = { total: HIDE.length, get got() { return got.size; }, positions: HIDE.map(([x, z], id) => ({ id, x, y: 3, z, got: got.has(id) })) };
   const nearestPacket = () => { let b = null, bd = 1e9; for (const q of packets.positions) if (!q.got) { const d = dist(q); if (d < bd) { bd = d; b = q; } } return b; };
@@ -265,6 +265,8 @@ export default function install(G) {
     const nearest = (x, z) => { let b = -1, bd = 1e9; for (let j = -14; j <= 14; j++) for (let i = -14; i <= 14; i++) { const c = at(x + i, z + j), d = i * i + j * j; if (d < bd && ok(c) && flat(c) >= 2) { bd = d; b = c; } } return b; };
     packets.positions.forEach((p, k) => {
       const [x, z, how, place] = HIDE[k]; let c = -1;
+      // in the far corner of a room, wherever there is floor to stand on
+      const b = how === 'room' && G.town && G.town.all.find((q) => q.id === place); if (b) { const R = b.room; let f = null; for (const [u, v] of [[1, 0], [-1, 0], [1, .5], [-1, .5], [1, 1], [-1, 1]]) { const w = b.world(u > 0 ? R.x1 - .75 : R.x0 + .75, R.z0 + .8 + v * (R.z1 - R.z0 - 1.6)); let ok = true; phys.near(w.x, w.z, .6, (o) => { if (!o.sensor && o.y1 > b.floorY + .4 && o.y0 < b.floorY + 1.6 && phys.over(o, w.x, w.z, .5)) ok = false; }); if (ok) { f = w; break; } } if (f) { p.x = f.x; p.z = f.z; p.y = b.floorY; return; } }
       if (how === 'roof') { const g = terrain.PLACES[place]; let best = (g.y || 2) + 1.4; for (let j = -g.hd; j <= g.hd; j++) for (let i = -g.hw; i <= g.hw; i++) { const e = at(g.x + i, g.z + j); if (!ok(e) || flat(e) < 2) continue; const v = h[e] - (Math.abs(i) + Math.abs(j)) * .002; if (v > best) { best = v; c = e; } } }
       if (how === 'jetty') { let best = 0; for (let j = -24; j <= 24; j++) for (let i = -123; i <= -80; i++) { const e = at(i, j); if (ok(e) && sea(i, j) && h[e] > .2 && h[e] < 4 && -i > best) { best = -i; c = e; } } }
       if (c < 0) c = nearest(x, z); if (c < 0) { p.y = top(x, z); return; } p.x = c % N - O; p.z = Math.floor(c / N) - O; p.y = h[c]; if (p.x === Math.round(x) && p.z === Math.round(z)) { p.x = x; p.z = z; } used.push(c);
@@ -332,16 +334,20 @@ export default function install(G) {
   const vehicles = () => { const v = G.vehicles && (G.vehicles.list || G.vehicles.all); return Array.isArray(v) ? v.filter((c) => c && Number.isFinite(c.x)) : []; };
   const inside = (k, pad = 0) => { const p = terrain.PLACES[k]; return Math.abs(P.x - p.x) < p.hw + pad && Math.abs(P.z - p.z) < p.hd + pad; };
   const letterbox = () => mark3('letterbox', 'contact', 'harbour') || terrain.PLACES.harbour;
+  /* a tour, in the order that makes sense on foot. at() is where the route goes, ok() is when it is done */
+  const isIn = (...ids) => !!G.inside && ids.includes(G.inside.id), seen = () => G.save.get('seen', []), SHOPS = ['open-clearing-engine', 'indie-market-analyst', 'alt-data-platform', 'rler', 'vmmanager', 'logsutra'], shops = () => { const s = seen(); return SHOPS.filter((id) => s.includes(id)).length; }, to = (...ids) => mark3(...ids) || terrain.PLACES[ids[ids.length - 1]];
   const QUEST = [
-    { id: 'plaza', text: () => 'look around the plaza', at: () => terrain.PLACES.plaza, ok: () => walked > 14, bye: 'that was the plaza. it goes on like that' },
-    { id: 'labs', text: () => "visit d's labs, north east of the plaza", at: () => mark3('dslabs', 'ds-labs') || terrain.PLACES.dslabs, ok: () => inside('dslabs', -1) || dist(mark3('dslabs', 'ds-labs') || terrain.PLACES.dslabs) < 5, bye: "you found d's labs. go in, it's open" },
-    { id: 'packets', text: () => 'find 3 lost packets (' + Math.min(3, got.size) + ' of 3)', at: () => nearestPacket() || terrain.PLACES.plaza, ok: () => got.size >= 3, bye: 'three packets found. the other 21 are less obvious' },
-    { id: 'game', text: () => 'play any game', at: () => near((G.games.list || []).filter((g) => Number.isFinite(g.x)), terrain.PLACES.arcade), ok: () => false, bye: 'you played a game. that counts as research' },
-    { id: 'drive', text: () => 'drive something', at: () => near(vehicles(), terrain.PLACES.workshops), ok: () => !!car(), bye: 'you are driving. nobody asked for a licence' },
-    { id: 'homelab', text: () => 'climb to the homelab, north', at: () => mark3('homelab') || terrain.PLACES.homelab, ok: () => inside('homelab', -1) && P.y > 5, bye: 'the homelab. all of this runs up here' },
-    { id: 'hello', text: () => 'say hello at the harbour letterbox, west', at: letterbox, ok: () => dist(letterbox()) < 5, bye: 'hello said. that was the whole list' }
+    { id: 'labs', text: () => "go inside d's labs", at: () => to('dslabs'), ok: () => isIn('dslabs'), won: "d's labs", bye: 'my main project. ask at the desk to start one' },
+    { id: 'api', text: () => 'visit india api, next door', at: () => to('indiaapi'), ok: () => isIn('indiaapi'), won: 'india api', bye: 'free data, kept in very small drawers' },
+    { id: 'drive', text: () => 'borrow something with wheels', at: () => near(vehicles().filter((v) => !v.spec || !v.spec.boat), terrain.PLACES.workshops), ok: () => !!car(), won: 'a vehicle', bye: 'nobody asked for a licence. e gets you out again' },
+    { id: 'shops', text: () => 'look into 3 workshops (' + Math.min(3, shops()) + ' of 3)', at: () => { const s = seen(); return near((G.landmarks || []).filter((l) => SHOPS.includes(l.id) && !s.includes(l.id)), terrain.PLACES.workshops); }, ok: () => shops() >= 3, won: 'the workshops', bye: 'one building per project. the others stay open' },
+    { id: 'read', text: () => 'find something to read in the library', at: () => to('library'), ok: () => isIn('library'), won: 'the library', bye: 'short shelves, honest books' },
+    { id: 'homelab', text: () => 'go up to the homelab, north', at: () => to('homelab'), ok: () => isIn('homelab') || (!mark3('homelab')?.b && inside('homelab', -1) && P.y > 5), won: 'the homelab', bye: 'all of this runs up here' },
+    { id: 'game', text: () => 'play any game', at: () => near((G.games.list || []).filter((g) => Number.isFinite(g.x)), terrain.PLACES.arcade), ok: () => false, won: 'a game', bye: 'that counts as research' },
+    { id: 'hello', text: () => 'say hello at the post office, west', at: letterbox, ok: () => isIn('contact') || (!letterbox().b && dist(letterbox()) < 5), won: 'hello', bye: 'the letterbox works. so does the email' },
+    { id: 'packets', text: () => 'find 3 lost packets (' + Math.min(3, got.size) + ' of 3)', at: () => nearestPacket() || terrain.PLACES.plaza, ok: () => got.size >= 3, won: 'three packets', bye: 'that was the whole tour. the other 21 are less obvious' }
   ];
-  const finish = (id) => { if (done[id]) return; const cur = QUEST.find((q) => !done[q.id]); done[id] = true; G.save.set('quest', { ...done }); if (cur && cur.id === id) { setTimeout(() => { G.ui.toast(cur.bye, { ms: 3800 }); G.audio.play('win', { v: .6 }); burst(P.x, P.y + 2.4, P.z, 16, PASTEL, { up: 3 }); }, id === 'packets' ? 1200 : 200); if (!P.vehicle && P.grounded && id !== 'hello') emote('cheer', 1.3); } aim(); };
+  const finish = (id) => { if (done[id]) return; const cur = QUEST.find((q) => !done[q.id]); done[id] = true; G.save.set('quest', { ...done }); if (cur && cur.id === id) { setTimeout(() => { G.ui.passed(cur.won, cur.bye); G.audio.play('win', { v: .6 }); burst(P.x, P.y + 2.4, P.z, 16, PASTEL, { up: 3 }); }, id === 'packets' ? 1200 : id === 'game' ? 400 : 1500); if (!P.vehicle && P.grounded && id !== 'hello' && !G.inside) emote('cheer', 1.3); } aim(); };
   G.quest = { text: '', x: 0, z: 0 };
   function aim() { const q = QUEST.find((s) => !done[s.id]), was = G.quest.text; if (!q) G.quest = { text: 'wander as you like', x: undefined, z: undefined, done: true, n: QUEST.length, of: QUEST.length }; else { const a = q.at(); G.quest = { id: q.id, text: q.text(), x: a.x, z: a.z, n: QUEST.indexOf(q), of: QUEST.length }; } if (G.quest.text !== was) G.emit('quest', G.quest); }
   G.on('gamestop', () => finish('game')); G.on('collect', aim); G.on('ready', aim); let qt = 0;

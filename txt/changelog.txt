@@ -1,6 +1,10 @@
 changelog · dharun.dev
 ======================
 
+2026-12-23  site        rebuilt the buildings in box world: every
+                         project has a door that opens and a room with
+                         something to do, and arrows on the ground take
+                         you there. /world/
 2026-12-23  site        laid the site out again with the same drawings:
                          the links stay at the top as you scroll, long
                          pages mark where you are, and every page ends

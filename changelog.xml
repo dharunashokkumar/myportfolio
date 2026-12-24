@@ -5,12 +5,21 @@
   <link href="https://dharun.dev/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://dharun.dev/changelog" rel="alternate" type="text/html"/>
   <id>https://dharun.dev/changelog</id>
-  <updated>2026-12-23T15:00:00+00:00</updated>
+  <updated>2026-12-23T18:00:00+00:00</updated>
   <icon>https://dharun.dev/favicon/favicon.png</icon>
   <author>
     <name>Dharun Ashokkumar</name>
     <uri>https://dharun.dev</uri>
   </author>
+
+  <entry>
+    <title>site: rebuilt the buildings in box world: every project has a door that opens and a room with something to do, and arrows on the ground take you there.</title>
+    <link href="https://dharun.dev/world/" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-23-45</id>
+    <updated>2026-12-23T18:00:00+00:00</updated>
+    <summary>rebuilt the buildings in box world: every project has a door that opens and a room with something to do, and arrows on the ground take you there.</summary>
+    <category term="site"/>
+  </entry>
 
   <entry>
     <title>site: laid the site out again with the same drawings: the links stay at the top as you scroll, long pages mark where you are, and every page ends with the whole site as a list.</title>
