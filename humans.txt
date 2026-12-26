@@ -6,14 +6,14 @@
 
 /* THANKS */
   the stacey cms, whose default stylesheet this one grew out of.
-  sorkin type, for merriweather.
+  alexey kryukov, for old standard. sorkin type, for merriweather, which box world still uses.
   everyone whose pull request review taught me something.
 
 /* SITE */
-  last update: 2026/12/01
+  last update: 2026/12/26
   language: english
   standards: html, css, a little javascript. no framework, no build step.
-  typeface: merriweather, self-hosted.
+  typeface: old standard, self-hosted.
   analytics: umami, self-hosted. no cookies.
   how it's made: https://dharun.dev/colophon
   as plain text: curl -L dharun.dev

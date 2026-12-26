@@ -4,226 +4,229 @@
 
   <url>
     <loc>https://dharun.dev/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/wide.webp</image:loc></image:image>
-    <image:image><image:loc>https://dharun.dev/img/ink/split.webp</image:loc></image:image>
-    <image:image><image:loc>https://dharun.dev/img/ink/labs.webp</image:loc></image:image>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/print/box.webp</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/about</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/led.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/print/wires.webp</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/now</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/sunflower.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/clock.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/labs.webp</image:loc></image:image>
-    <image:image><image:loc>https://dharun.dev/img/ink/cans.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/labs.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/india.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/logs.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/scale.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/vm.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/alt.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/call.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/drop.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/maze.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/market.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/phone.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/books.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/ds-labs</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/labs.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/labs.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/homelab</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/tower.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/print/cat.webp</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/science</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/crane.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/fold.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://dharun.dev/stats</loc>
-    <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/web.webp</image:loc></image:image>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/pen/bars.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/explainers</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/tunnel.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/burrow.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/explainers/home-server-public-service</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/tunnel.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/burrow.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/radio.webp</image:loc></image:image>
-    <image:image><image:loc>https://dharun.dev/img/ink/home.webp</image:loc></image:image>
-    <image:image><image:loc>https://dharun.dev/img/ink/suitcase.webp</image:loc></image:image>
-    <image:image><image:loc>https://dharun.dev/img/ink/scale.webp</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/ham-radio-licence-india</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/radio.webp</image:loc></image:image>
-    <image:image><image:loc>https://dharun.dev/img/ink/ham-days.webp</image:loc></image:image>
-    <image:image><image:loc>https://dharun.dev/img/ink/ham-scores.webp</image:loc></image:image>
-    <image:image><image:loc>https://dharun.dev/img/ink/ham-station.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/mast.svg</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/print/ham-days.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/print/ham-scores.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/print/ham-station.webp</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/home-server</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/server.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/lfx-mumbai-2026</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/suitcase.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/suitcase.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/clearing-engine</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/scale.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/scale.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/backtest-costs</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/apples.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/receipt.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/rust-slower</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/tortoise.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/tortoise.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/building-in-public</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/greenhouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/half.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/reflections/vmmanager-in-c</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/quill.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/braces.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/changelog</loc>
-    <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/moult.webp</image:loc></image:image>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/pen/stack.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/uses</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/tools.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/desk.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/colophon</loc>
-    <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/letter.webp</image:loc></image:image>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://dharun.dev/img/pen/letter.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/resume</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/split.webp</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/opensource</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/graft.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/branch.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/contact</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/post.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/env.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/india-api</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/api.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/india.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/termcall</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/cans.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/call.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/dropbin</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/bucket.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/drop.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/open-clearing-engine</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/scale.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/scale.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/indie-market-analyst</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/owl.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/market.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/alt-data-platform-india</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/strata.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/alt.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/vmmanager</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/dolls.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/vm.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/aisoul</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/sprout.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/phone.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/logsutra</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/logs.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/logs.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/rler</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/maze.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/maze.svg</image:loc></image:image>
   </url>
 
   <url>
     <loc>https://dharun.dev/projects/cs-archive</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://dharun.dev/img/ink/books.webp</image:loc></image:image>
+    <image:image><image:loc>https://dharun.dev/img/pen/books.svg</image:loc></image:image>
   </url>
 
 </urlset>

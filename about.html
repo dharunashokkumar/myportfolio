@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>from arduino to infrastructure · dharun ashokkumar</title>
@@ -12,19 +11,16 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://dharun.dev/about">
 
-    <meta name="theme-color" content="#111214">
+    <meta name="theme-color" content="#ffffff">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <link rel="preload" href="fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/type.css?v=1">
-    <link rel="stylesheet" href="css/ink.css?v=3">
-    <link rel="stylesheet" href="css/read.css?v=3">
-    <link rel="stylesheet" href="css/pages.css?v=5">
-    <link rel="stylesheet" href="css/parts.css?v=3">
+    <link rel="preload" href="fonts/old-standard-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/book.css?v=1">
+    <link rel="stylesheet" href="css/parts.css?v=4">
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Dharun" />
@@ -100,10 +96,9 @@
   </head>
 <body>
 <a class="skip" href="#content">skip to content</a>
-<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
-<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about" aria-current="page">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
-<main id="content"><header class="wires"><div class="say"><p class="eyebrow">a little background</p><h1>i started with wires.<br>then i wanted to understand the whole system.</h1><p>i'm dharun, a computer science student in india. i build software, work with linux, and write about the parts that took me a while to understand.</p></div><img class="ink" src="img/ink/led.webp" alt="a glowing led whose legs become circuit traces, and a moth flying towards it" width="1500" height="1000" fetchpriority="high" decoding="async"></header>
-<section class="log wrap"><h2 id="log">git log</h2>
+<header class="head"><p><a class="name" href="https://dharun.dev">dharun ashokkumar</a></p><nav class="site-nav" aria-label="main"><a href="/">home</a><a href="/projects">projects</a><a href="/reflections">reflections</a><a href="/resume">resume</a><a href="/about" aria-current="page">about</a><a href="/contact">contact</a><a href="/world/">box world</a></nav></header>
+<main id="content"><header class="wires"><div class="say"><p class="eyebrow">a little background</p><h1>i started with wires.<br>then i wanted to understand the whole system.</h1><p>i'm dharun, a computer science student in india. i build software, work with linux, and write about the parts that took me a while to understand.</p></div><img class="print" src="img/print/wires.webp" alt="a glowing led whose legs become circuit traces, and a moth flying towards it" width="1100" height="733" fetchpriority="high" decoding="async"></header>
+<section class="log"><h2 id="log">git log</h2>
         <p>everything below happened, and every date is on this site somewhere. only the hashes are made up. open a commit to read more.</p>
         <div data-gitlog></div>
 <div class="src text" data-gitlog-src><section><h2 id="early-life">from arduino to infrastructure</h2>
@@ -118,15 +113,15 @@
         <p>i share source code and notes on <a href="https://github.com/dharunashokkumar">github</a>. you can follow the repositories and merged pull requests on my <a href="/opensource">open-source page</a>.</p>
         <p>some projects are unfinished, and some are archived. i want the work to be inspectable at either stage. <a href="/reflections/building-in-public">i've written about why that matters to me</a>.</p></section><section><h2 id="lfx-trip">a trip out of the terminal</h2>
         <p>i'm an open-source contributor. in june 2026, lfx funded my travel to the linux foundation's open source summit in mumbai. i wrote about the experience in <a href="/reflections/lfx-mumbai-2026">my mumbai reflection</a>.</p></section></div></section>
-<div class="trio wrap"><section class="text"><h2 id="technical-profile">the tools i reach for</h2>
+<div class="trio"><section class="text"><h2 id="technical-profile">the tools i reach for</h2>
         <p>rust, go, and c for systems and tooling. python for data and market work. fastapi, postgresql, and redis for backends. linux, proxmox, docker, and lxc for the infrastructure underneath, with terraform, cloudflare, traefik, and caddy around it. raspberry pi when the project needs to leave the screen.</p>
         <p>the choice depends on the question. <a href="/reflections/vmmanager-in-c">sometimes i choose the longer route</a> because the point is to learn what the abstraction hides.</p></section><section class="text"><h2 id="external-links">let's build something</h2>
         <p>i'm open to internships, freelance projects, and open-source collaboration. i'm based in india and work across time zones.</p>
         <p><a href="/contact">get in touch →</a> · <a href="/resume">resume</a> · <a href="https://linkedin.com/in/dharunashokkumar">linkedin</a></p></section><figure><img loading="lazy" src="img/main.webp" alt="watercolor figure with a cardboard box on their head" width="1024" height="1024"><figcaption>still figuring things out. usually by building them.</figcaption></figure></div></main>
-<footer class="foot" id="footer"><nav class="wrap index" aria-label="the whole site"><div><b>work</b><ul><li><a href="/projects">projects</a></li><li><a href="/projects/ds-labs">d's labs</a></li><li><a href="/projects/india-api">india api</a></li><li><a href="/opensource">open source</a></li><li><a href="/resume">resume</a></li></ul></div><div><b>writing</b><ul><li><a href="/reflections">reflections</a></li><li><a href="/explainers">explainers</a></li><li><a href="/now">now</a></li><li><a href="/changelog">changelog</a></li></ul></div><div><b>the server</b><ul><li><a href="/homelab">homelab</a></li><li><a href="/stats">stats</a></li><li><a href="/science">science</a></li><li><a href="/uses">uses</a></li></ul></div><div><b>the rest</b><ul><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li><li><a href="/galley">galley</a></li><li><a href="/world/">box world</a></li><li><a href="/colophon">colophon</a></li></ul></div></nav><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+<footer class="foot" id="footer"><svg class="box" viewBox="0 0 92 92" aria-hidden="true"><path d="M20 38H68V86H20ZM68 38L84 28V74L68 86"/><g class="lid l1"><path d="M20 38L6 24"/></g><g class="lid l2"><path d="M68 38L82 50"/></g><path d="M20 38L36 28H84"/><path class="e" d="M36 56v8M50 56v8"/></svg><nav class="index" aria-label="the whole site"><div><b>work</b><ul><li><a href="/projects">projects</a></li><li><a href="/projects/ds-labs">d's labs</a></li><li><a href="/projects/india-api">india api</a></li><li><a href="/opensource">open source</a></li><li><a href="/resume">resume</a></li></ul></div><div><b>writing</b><ul><li><a href="/reflections">reflections</a></li><li><a href="/explainers">explainers</a></li><li><a href="/now">now</a></li><li><a href="/changelog">changelog</a></li></ul></div><div><b>the server</b><ul><li><a href="/homelab">homelab</a></li><li><a href="/stats">stats</a></li><li><a href="/science">science</a></li><li><a href="/uses">uses</a></li></ul></div><div><b>the rest</b><ul><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li><li><a href="/galley">galley</a></li><li><a href="/world/">box world</a></li><li><a href="/colophon">colophon</a></li></ul></div></nav><div class="line"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
 <script src="js/sk.js?v=2" defer></script>
-<script src="js/gitlog.js?v=4" defer></script>
+<script src="js/gitlog.js?v=5" defer></script>
 <script src="js/shell.js" defer></script>
-<script src="js/ink.js?v=2" defer></script>
+<script src="js/page.js?v=1" defer></script>
 </body>
 </html>

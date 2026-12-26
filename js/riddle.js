@@ -1,4 +1,4 @@
-/* The lock in the corner. It is a toy, not security: the answer's hash is right here,
+/* The locked door. It is a toy, not security: the answer's hash is right here,
    the vault page only checks sessionStorage, and anyone reading this can walk in.
    The answer is a word printed on this site, in the home server reflection.
    Rotate it by replacing ANSWER_SHA256 with the SHA-256 hex of a new lowercase answer. */

@@ -1,15 +1,14 @@
-// marker-chart: charts drawn by hand-ish pen, live, in the same two inks as the drawings in
-// img/ink: the light ink for lines and one coloured ink for the shapes. the colours are css
-// variables, so a chart follows the ink dots without being drawn again.
+// marker-chart: charts drawn by a hand-ish pen, live, like the drawings in img/pen: black for
+// the lines and grey for the shapes. the colours are css variables from css/book.css.
 //
 // every chart is drawn at the element's real pixel width (and redrawn when that width
 // changes), so a 2.5 stroke is 2.5 pixels and labels are plain readable text. the wobble
 // is seeded per chart, so a reload draws the same lines. text goes in with textContent.
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
-  var INK = 'var(--fg)', GRID = '#3a3c41', A = 'var(--accent)', S = 'var(--sheet)';
-  // [shape, shade]. one coloured ink, so a second line in a chart is told apart by being plain
-  var PAL = { blue: [A, S], peach: [A, S], yellow: [A, S], green: [A, S], purple: [A, S], grey: [A, S], plain: ['#55575c', S] };
+  var INK = 'var(--fg)', GRID = '#dedede', A = 'var(--shade)', S = 'var(--sheet)';
+  // [shape, shade]. there is one grey, so a second line in a chart is told apart by being plain
+  var PAL = { blue: [A, S], peach: [A, S], yellow: [A, S], green: [A, S], purple: [A, S], grey: [A, S], plain: ['#efefef', S] };
   var SHADE = [0.62, 0.78]; // light from the upper left; colour spills lower right
 
   // ---------- seeded wobble ----------

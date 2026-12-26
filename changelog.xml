@@ -5,12 +5,21 @@
   <link href="https://dharun.dev/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://dharun.dev/changelog" rel="alternate" type="text/html"/>
   <id>https://dharun.dev/changelog</id>
-  <updated>2026-12-23T18:00:00+00:00</updated>
+  <updated>2026-12-26T12:00:00+00:00</updated>
   <icon>https://dharun.dev/favicon/favicon.png</icon>
   <author>
     <name>Dharun Ashokkumar</name>
     <uri>https://dharun.dev</uri>
   </author>
+
+  <entry>
+    <title>site: set the whole site again like a small old book: white paper, one typeface, a pen drawing for each project, and three prints in red.</title>
+    <link href="https://dharun.dev/colophon" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-26-45</id>
+    <updated>2026-12-26T12:00:00+00:00</updated>
+    <summary>set the whole site again like a small old book: white paper, one typeface, a pen drawing for each project, and three prints in red.</summary>
+    <category term="site"/>
+  </entry>
 
   <entry>
     <title>site: rebuilt the buildings in box world: every project has a door that opens and a room with something to do, and arrows on the ground take you there.</title>

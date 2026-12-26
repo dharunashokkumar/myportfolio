@@ -1,6 +1,10 @@
 changelog · dharun.dev
 ======================
 
+2026-12-26  site        set the whole site again like a small old book:
+                         white paper, one typeface, a pen drawing for
+                         each project, and three prints in red.
+                         /colophon
 2026-12-23  site        rebuilt the buildings in box world: every
                          project has a door that opens and a room with
                          something to do, and arrows on the ground take

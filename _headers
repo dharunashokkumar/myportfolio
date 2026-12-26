@@ -36,7 +36,7 @@
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
 
-# Fonts are immutable: the filenames pin a specific Merriweather cut (v33) and the
+# Fonts are immutable: the filenames pin one cut of Old Standard (and Merriweather, for box world), and the
 # files are never edited in place — a new cut would land under a new name. A year of
 # cache with no revalidation is safe and keeps repeat visits off the network entirely.
 /fonts/*
@@ -92,9 +92,8 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
 # 103 Early Hints: Cloudflare turns these Link headers into early hints, so the
-# browser starts on the font and the two shared stylesheets while the HTML is
+# browser starts on the font and the shared stylesheet while the HTML is
 # still in flight. Same order and same ?v= as the <link> tags.
 /*
-  Link: </fonts/merriweather-latin-normal.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
-  Link: </css/type.css?v=1>; rel=preload; as=style
-  Link: </css/ink.css?v=3>; rel=preload; as=style
+  Link: </fonts/old-standard-latin-normal.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+  Link: </css/book.css?v=1>; rel=preload; as=style

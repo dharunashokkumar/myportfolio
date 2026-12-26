@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8">
     <script defer fetchpriority="low" src="https://stats.dharun.dev/script.js" data-website-id="a07fc9bd-d4ac-432f-90f6-6250e475eff6" data-domains="dharun.dev" data-exclude-search="true"></script>
-    <script>(function(){var k=["cobalt","ember","moss","lagoon","rose","violet","marigold"],n=k[0];try{var s=sessionStorage.getItem("ink"),e=performance.getEntriesByType("navigation")[0];if(k.indexOf(s)<0||e&&e.type==="reload"){var l=s||localStorage.getItem("ink");do{n=k[Math.random()*7|0]}while(n===l);sessionStorage.setItem("ink",n);localStorage.setItem("ink",n)}else n=s}catch(x){}document.documentElement.setAttribute("data-ink",n)})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>dropbin: file sharing with a four-digit pin · dharun ashokkumar</title>
@@ -15,14 +14,12 @@
     <link rel="alternate" type="application/atom+xml" title="dharun ashokkumar — changelog" href="https://dharun.dev/changelog.xml">
     <link rel="alternate" type="text/plain" title="llms.txt — profile for language models" href="https://dharun.dev/llms.txt">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="theme-color" content="#111214">
+    <meta name="theme-color" content="#ffffff">
 
     <link rel="icon" href="/favicon/favicon.png">
     <link rel="apple-touch-icon" href="/favicon/favicon.png" type="image/png" />
-    <link rel="preload" href="../fonts/merriweather-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../css/type.css?v=1">
-    <link rel="stylesheet" href="../css/ink.css?v=3">
-    <link rel="stylesheet" href="../css/read.css?v=3">
+    <link rel="preload" href="../fonts/old-standard-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/book.css?v=1">
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
@@ -146,10 +143,9 @@
   </head>
 <body>
 <a class="skip" href="#content">skip to content</a>
-<div class="proof"><div class="wrap"><i class="reg" aria-hidden="true"></i><div class="inks" role="group" aria-label="change the ink" data-inks></div><span class="tint" aria-hidden="true"><i style="--p:100%"></i><i style="--p:80%"></i><i style="--p:60%"></i><i style="--p:40%"></i><i style="--p:20%"></i></span><span class="name"><span>today's ink: </span><b data-ink-name></b></span><i class="reg b far" aria-hidden="true"></i></div></div>
-<header class="top"><div class="wrap"><p class="brand"><a href="https://dharun.dev">dharun ashokkumar</a></p><nav aria-label="main"><ul><li><a href="/">home</a></li><li><a href="/projects" aria-current="true">projects</a></li><li><a href="/reflections">reflections</a></li><li><a href="/resume">resume</a></li><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li></ul></nav><a class="bw" href="/world/" title="box world: this site as a small open-world game"><svg class="rim" viewBox="0 0 156 44" aria-hidden="true"><rect x="1" y="1" width="154" height="42" rx="21"/></svg><svg class="box" viewBox="0 0 34 38" aria-hidden="true"><g class="all"><path class="in" d="M3 11 17 4 31 11 17 18Z"/><path class="t" d="M17 1 19 7 25 8 20 12 21 18 17 15 13 18 14 12 9 8 15 7Z"/><path class="l" d="M3 11 17 18V35L3 28Z"/><path class="r" d="M31 11 17 18V35L31 28Z"/><path class="f fl" d="M3 11 17 4V11L10 14.5Z"/><path class="f fr" d="M31 11 17 4V11L24 14.5Z"/></g></svg>box world<svg class="orb o1" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z"/></g></svg><svg class="orb o2" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 0 15 10H11L16 16H9.5V16H6.5V16H0L5 10H1Z"/></g></svg><svg class="orb o3" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 5C4 4 6 5 8 9 10 5 12 4 16 5 13 6 10 8 8 13 6 8 3 6 0 5Z"/></g></svg><svg class="orb o4" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M8 1 15 4.5V12L8 15.5 1 12V4.5ZM8 1 8 8"/></g></svg><svg class="orb o5" viewBox="0 0 16 16" aria-hidden="true"><g><path d="M0 8 8 1 16 8H14V15H9.5V10H6.5V15H2V8Z"/></g></svg></a></div></header>
-<main id="content"><article class="case flip">
-<header class="poster"><div class="pin"><img class="ink" src="../img/ink/bucket.webp" alt="a fish diving into a bucket, beside a four-digit dial" width="1500" height="1000" fetchpriority="high" decoding="async"><div class="say"><p class="crumb"><a href="/projects">← projects</a><a href="/projects/rler" title="next: rler">08 / 12 →</a></p><p class="kicker">javascript · cloudflare workers · r2</p><h1>dropbin</h1><p class="tagline">upload a file, get a 4-digit pin. one worker, one bucket, and nothing that lists what's inside.</p><div class="btns"><a class="pill" href="https://github.com/dharunashokkumar/dropbin" target="_blank" rel="noopener">view source on github</a><a class="pill line" href="https://www.npmjs.com/package/dropbin" target="_blank" rel="noopener">the package on npm ↗</a><a class="pill line" href="https://github.com/dharunashokkumar/dropbin/releases" target="_blank" rel="noopener">releases ↗</a></div><p class="tags"><span>javascript</span><span>cloudflare workers</span><span>r2</span><span>serverless</span><span>cli</span><span>zero dependencies</span><span>hmac share links</span><span>mit</span></p><nav class="toc" aria-label="on this page"><details><summary>on this page</summary><ol><li><a href="#what-it-is">what it is</a></li><li><a href="#how-it-fits-together">how it fits together</a></li><li><a href="#the-pin-flow">the pin flow</a></li><li><a href="#setup">setup · deploy your own</a></li><li><a href="#setup-install-the-client">setup · install the client</a></li><li><a href="#the-db-command">the db command</a></li><li><a href="#nothing-to-install">nothing to install</a></li><li><a href="#the-api">the api</a></li><li><a href="#share-links">share links</a></li></ol></details></nav></div></div></header>
+<header class="head"><p><a class="name" href="https://dharun.dev">dharun ashokkumar</a></p><nav class="site-nav" aria-label="main"><a href="/">home</a><a href="/projects" aria-current="page">projects</a><a href="/reflections">reflections</a><a href="/resume">resume</a><a href="/about">about</a><a href="/contact">contact</a><a href="/world/">box world</a></nav></header>
+<main id="content"><article class="case">
+<header class="poster"><div class="pin"><img class="pen" src="../img/pen/drop.svg" alt="a box shut with a four digit lock" width="300" height="210"><div class="say"><p class="crumb"><a href="/projects">← projects</a><a href="/projects/rler" title="next: rler">08 / 12 →</a></p><p class="kicker">javascript · cloudflare workers · r2</p><h1>dropbin</h1><p class="tagline">upload a file, get a 4-digit pin. one worker, one bucket, and nothing that lists what's inside.</p><div class="btns"><a class="pill" href="https://github.com/dharunashokkumar/dropbin" target="_blank" rel="noopener">view source on github</a><a class="pill line" href="https://www.npmjs.com/package/dropbin" target="_blank" rel="noopener">the package on npm ↗</a><a class="pill line" href="https://github.com/dharunashokkumar/dropbin/releases" target="_blank" rel="noopener">releases ↗</a></div><p class="tags"><span>javascript</span><span>cloudflare workers</span><span>r2</span><span>serverless</span><span>cli</span><span>zero dependencies</span><span>hmac share links</span><span>mit</span></p><nav class="toc" aria-label="on this page"><details><summary>on this page</summary><ol><li><a href="#what-it-is">what it is</a></li><li><a href="#how-it-fits-together">how it fits together</a></li><li><a href="#the-pin-flow">the pin flow</a></li><li><a href="#setup">setup · deploy your own</a></li><li><a href="#setup-install-the-client">setup · install the client</a></li><li><a href="#the-db-command">the db command</a></li><li><a href="#nothing-to-install">nothing to install</a></li><li><a href="#the-api">the api</a></li><li><a href="#share-links">share links</a></li></ol></details></nav></div></div></header>
 <div class="text"><h2 id="what-it-is">what it is</h2>
         <p>there are two things you can do — <strong>upload</strong> and <strong>download</strong> — and the whole tool is built around only those two. uploading gets you a <strong>pin</strong>; anyone with the pin <em>and</em> the password can take the thing back out, in a browser or in a terminal. nothing lists what is stored, anywhere. the only number either front end reports is how much room is left.</p>
         <p>a pin holds exactly one thing. upload a file and the pin holds that file. upload a folder and it's zipped on your machine first, so the pin holds one zip — and downloading gives you that zip straight back.</p>
@@ -174,30 +170,30 @@
           <svg viewBox="0 0 600 300" role="img" aria-labelledby="arch1-title arch1-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="arch1-title">dropbin architecture</title>
             <desc id="arch1-desc">four clients — a browser, the db command, the served shell client, and plain curl — all speak to one cloudflare worker, which reads and writes one r2 bucket.</desc>
-            <g font-family="Merriweather, Georgia, serif" font-size="11" fill="var(--fg)">
-              <text x="20" y="24" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">CLIENTS</text>
-              <rect x="20" y="36" width="130" height="34" fill="#26282c" stroke="#66686d"/>
+            <g font-family="Old Standard TT, Times New Roman, serif" font-size="11" fill="#111">
+              <text x="20" y="24" font-size="9.5" letter-spacing="1.6" fill="#555">CLIENTS</text>
+              <rect x="20" y="36" width="130" height="34" fill="#fff" stroke="#111"/>
               <text x="34" y="57">browser · web ui</text>
-              <rect x="20" y="82" width="130" height="34" fill="#26282c" stroke="#66686d"/>
+              <rect x="20" y="82" width="130" height="34" fill="#fff" stroke="#111"/>
               <text x="34" y="103">db · node client</text>
-              <rect x="20" y="128" width="130" height="34" fill="#26282c" stroke="#66686d"/>
+              <rect x="20" y="128" width="130" height="34" fill="#fff" stroke="#111"/>
               <text x="34" y="149">drop · shell client</text>
-              <rect x="20" y="174" width="130" height="34" fill="#26282c" stroke="#66686d"/>
+              <rect x="20" y="174" width="130" height="34" fill="#fff" stroke="#111"/>
               <text x="34" y="195">plain curl</text>
 
-              <path d="M150 53 H210" stroke="#8d8e90" fill="none"/>
-              <path d="M150 99 H210" stroke="#8d8e90" fill="none"/>
-              <path d="M150 145 H210" stroke="#8d8e90" fill="none"/>
-              <path d="M150 191 H210" stroke="#8d8e90" fill="none"/>
-              <path d="M204 49 l6 4 -6 4z" fill="#a9a9a7"/>
-              <path d="M204 95 l6 4 -6 4z" fill="#a9a9a7"/>
-              <path d="M204 141 l6 4 -6 4z" fill="#a9a9a7"/>
-              <path d="M204 187 l6 4 -6 4z" fill="#a9a9a7"/>
+              <path d="M150 53 H210" stroke="#111" fill="none"/>
+              <path d="M150 99 H210" stroke="#111" fill="none"/>
+              <path d="M150 145 H210" stroke="#111" fill="none"/>
+              <path d="M150 191 H210" stroke="#111" fill="none"/>
+              <path d="M204 49 l6 4 -6 4z" fill="#555"/>
+              <path d="M204 95 l6 4 -6 4z" fill="#555"/>
+              <path d="M204 141 l6 4 -6 4z" fill="#555"/>
+              <path d="M204 187 l6 4 -6 4z" fill="#555"/>
 
-              <text x="212" y="24" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">EDGE</text>
-              <rect x="212" y="36" width="176" height="172" fill="none" stroke="var(--accent)"/>
-              <text x="228" y="60" font-size="12" font-weight="bold" fill="var(--fg)">cloudflare worker</text>
-              <line x1="212" y1="72" x2="388" y2="72" stroke="#303236"/>
+              <text x="212" y="24" font-size="9.5" letter-spacing="1.6" fill="#555">EDGE</text>
+              <rect x="212" y="36" width="176" height="172" fill="none" stroke="#111"/>
+              <text x="228" y="60" font-size="12" font-weight="bold" fill="#111">cloudflare worker</text>
+              <line x1="212" y1="72" x2="388" y2="72" stroke="#c4c4c4"/>
               <text x="228" y="92">password gate</text>
               <text x="228" y="112">pin allocation</text>
               <text x="228" y="132">the two web dialogs</text>
@@ -205,18 +201,18 @@
               <text x="228" y="172">/install.sh · .ps1</text>
               <text x="228" y="192">hmac share links</text>
 
-              <path d="M388 122 H452" stroke="#8d8e90" fill="none"/>
-              <path d="M446 118 l6 4 -6 4z" fill="#a9a9a7"/>
-              <text x="396" y="114" font-size="9.5" fill="#a9a9a7">get / put</text>
+              <path d="M388 122 H452" stroke="#111" fill="none"/>
+              <path d="M446 118 l6 4 -6 4z" fill="#555"/>
+              <text x="396" y="114" font-size="9.5" fill="#555">get / put</text>
 
-              <text x="454" y="24" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">STORAGE</text>
-              <rect x="454" y="90" width="126" height="64" fill="#26282c" stroke="var(--accent)"/>
-              <text x="470" y="118" font-size="12" font-weight="bold" fill="var(--fg)">r2 bucket</text>
-              <text x="470" y="138" font-size="10" fill="#bdbdba">one object per pin</text>
+              <text x="454" y="24" font-size="9.5" letter-spacing="1.6" fill="#555">STORAGE</text>
+              <rect x="454" y="90" width="126" height="64" fill="#fff" stroke="#111"/>
+              <text x="470" y="118" font-size="12" font-weight="bold" fill="#111">r2 bucket</text>
+              <text x="470" y="138" font-size="10" fill="#555">one object per pin</text>
 
-              <line x1="20" y1="240" x2="580" y2="240" stroke="#303236"/>
-              <text x="20" y="262" font-size="10" fill="#bdbdba">no database · no listing endpoint · the meter is the only number reported</text>
-              <text x="20" y="280" font-size="10" fill="#bdbdba">folders are zipped by the client, never by the worker — cpu stays free</text>
+              <line x1="20" y1="240" x2="580" y2="240" stroke="#c4c4c4"/>
+              <text x="20" y="262" font-size="10" fill="#555">no database · no listing endpoint · the meter is the only number reported</text>
+              <text x="20" y="280" font-size="10" fill="#555">folders are zipped by the client, never by the worker — cpu stays free</text>
             </g>
           </svg>
           <figcaption>everything the tool does happens in one worker; r2 is the only state.</figcaption>
@@ -231,36 +227,36 @@
           <svg viewBox="0 0 600 210" role="img" aria-labelledby="arch2-title arch2-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="arch2-title">upload and download flow</title>
             <desc id="arch2-desc">upload sends a file or a locally zipped folder, the worker finds a free pin and stores one object; download presents a pin and password, the worker reports what the pin holds and streams the bytes back.</desc>
-            <g font-family="Merriweather, Georgia, serif" font-size="10.5" fill="var(--fg)">
-              <text x="20" y="22" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">UPLOAD</text>
-              <rect x="20" y="34" width="112" height="30" fill="#26282c" stroke="#66686d"/>
+            <g font-family="Old Standard TT, Times New Roman, serif" font-size="10.5" fill="#111">
+              <text x="20" y="22" font-size="9.5" letter-spacing="1.6" fill="#555">UPLOAD</text>
+              <rect x="20" y="34" width="112" height="30" fill="#fff" stroke="#111"/>
               <text x="32" y="53">file or folder</text>
-              <path d="M132 49 H176" stroke="#8d8e90" fill="none"/><path d="M170 45 l6 4 -6 4z" fill="#a9a9a7"/>
-              <rect x="176" y="34" width="112" height="30" fill="#26282c" stroke="#66686d"/>
+              <path d="M132 49 H176" stroke="#111" fill="none"/><path d="M170 45 l6 4 -6 4z" fill="#555"/>
+              <rect x="176" y="34" width="112" height="30" fill="#fff" stroke="#111"/>
               <text x="188" y="53">zipped locally</text>
-              <path d="M288 49 H332" stroke="#8d8e90" fill="none"/><path d="M326 45 l6 4 -6 4z" fill="#a9a9a7"/>
-              <rect x="332" y="34" width="112" height="30" fill="none" stroke="var(--accent)"/>
+              <path d="M288 49 H332" stroke="#111" fill="none"/><path d="M326 45 l6 4 -6 4z" fill="#555"/>
+              <rect x="332" y="34" width="112" height="30" fill="none" stroke="#111"/>
               <text x="344" y="53">free pin found</text>
-              <path d="M444 49 H488" stroke="#8d8e90" fill="none"/><path d="M482 45 l6 4 -6 4z" fill="#a9a9a7"/>
-              <rect x="488" y="34" width="92" height="30" fill="#26282c" stroke="var(--accent)"/>
-              <text x="500" y="53" font-weight="bold" fill="var(--fg)">pin 4821</text>
+              <path d="M444 49 H488" stroke="#111" fill="none"/><path d="M482 45 l6 4 -6 4z" fill="#555"/>
+              <rect x="488" y="34" width="92" height="30" fill="#fff" stroke="#111"/>
+              <text x="500" y="53" font-weight="bold" fill="#111">pin 4821</text>
 
-              <line x1="20" y1="96" x2="580" y2="96" stroke="#303236"/>
+              <line x1="20" y1="96" x2="580" y2="96" stroke="#c4c4c4"/>
 
-              <text x="20" y="126" font-size="9.5" letter-spacing="1.6" fill="#a9a9a7">DOWNLOAD</text>
-              <rect x="20" y="138" width="112" height="30" fill="#26282c" stroke="#66686d"/>
+              <text x="20" y="126" font-size="9.5" letter-spacing="1.6" fill="#555">DOWNLOAD</text>
+              <rect x="20" y="138" width="112" height="30" fill="#fff" stroke="#111"/>
               <text x="32" y="157">pin + password</text>
-              <path d="M132 153 H176" stroke="#8d8e90" fill="none"/><path d="M170 149 l6 4 -6 4z" fill="#a9a9a7"/>
-              <rect x="176" y="138" width="112" height="30" fill="none" stroke="var(--accent)"/>
+              <path d="M132 153 H176" stroke="#111" fill="none"/><path d="M170 149 l6 4 -6 4z" fill="#555"/>
+              <rect x="176" y="138" width="112" height="30" fill="none" stroke="#111"/>
               <text x="188" y="157">worker checks</text>
-              <path d="M288 153 H332" stroke="#8d8e90" fill="none"/><path d="M326 149 l6 4 -6 4z" fill="#a9a9a7"/>
-              <rect x="332" y="138" width="112" height="30" fill="#26282c" stroke="#66686d"/>
+              <path d="M288 153 H332" stroke="#111" fill="none"/><path d="M326 149 l6 4 -6 4z" fill="#555"/>
+              <rect x="332" y="138" width="112" height="30" fill="#fff" stroke="#111"/>
               <text x="344" y="157">name, size, date</text>
-              <path d="M444 153 H488" stroke="#8d8e90" fill="none"/><path d="M482 149 l6 4 -6 4z" fill="#a9a9a7"/>
-              <rect x="488" y="138" width="92" height="30" fill="#26282c" stroke="var(--accent)"/>
-              <text x="500" y="157" font-weight="bold" fill="var(--fg)">bytes back</text>
+              <path d="M444 153 H488" stroke="#111" fill="none"/><path d="M482 149 l6 4 -6 4z" fill="#555"/>
+              <rect x="488" y="138" width="92" height="30" fill="#fff" stroke="#111"/>
+              <text x="500" y="157" font-weight="bold" fill="#111">bytes back</text>
 
-              <text x="20" y="196" font-size="10" fill="#bdbdba">a download never overwrites — a second copy becomes holiday.png.1</text>
+              <text x="20" y="196" font-size="10" fill="#555">a download never overwrites — a second copy becomes holiday.png.1</text>
             </g>
           </svg>
           <figcaption>two paths, and the tool deliberately has no third one.</figcaption>
@@ -410,9 +406,9 @@ curl -X DELETE "https://dropbin.dharun.dev/4821?p=$PASS"        <span class="cmt
         
 
         
-        <p class="built">built by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/projects">all projects</a></p></div></article><nav class="next wrap" aria-label="related"><h2>read next</h2><ul><li><img class="ink" src="../img/ink/cans-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/projects/termcall">termcall, video calls in the terminal</a></li><li><img class="ink" src="../img/ink/tower-sm.webp" alt="" width="520" height="347" loading="lazy" decoding="async"><a href="/homelab">the machine at home</a></li><li><img class="ink" src="../img/ink/split-sm.webp" alt="" width="520" height="464" loading="lazy" decoding="async"><a href="/projects">all projects</a></li></ul></nav></main>
-<footer class="foot" id="footer"><nav class="wrap index" aria-label="the whole site"><div><b>work</b><ul><li><a href="/projects">projects</a></li><li><a href="/projects/ds-labs">d's labs</a></li><li><a href="/projects/india-api">india api</a></li><li><a href="/opensource">open source</a></li><li><a href="/resume">resume</a></li></ul></div><div><b>writing</b><ul><li><a href="/reflections">reflections</a></li><li><a href="/explainers">explainers</a></li><li><a href="/now">now</a></li><li><a href="/changelog">changelog</a></li></ul></div><div><b>the server</b><ul><li><a href="/homelab">homelab</a></li><li><a href="/stats">stats</a></li><li><a href="/science">science</a></li><li><a href="/uses">uses</a></li></ul></div><div><b>the rest</b><ul><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li><li><a href="/galley">galley</a></li><li><a href="/world/">box world</a></li><li><a href="/colophon">colophon</a></li></ul></div></nav><div class="wrap"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a class="end" href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
+        <p class="built">built by <a href="https://dharun.dev">dharun ashokkumar</a> · <a href="/projects">all projects</a></p></div></article><nav class="next" aria-label="related"><h2>read next</h2><ul><li><a href="/projects/termcall">termcall, video calls in the terminal</a></li><li><a href="/homelab">the machine at home</a></li><li><a href="/projects">all projects</a></li></ul></nav></main>
+<footer class="foot" id="footer"><svg class="box" viewBox="0 0 92 92" aria-hidden="true"><path d="M20 38H68V86H20ZM68 38L84 28V74L68 86"/><g class="lid l1"><path d="M20 38L6 24"/></g><g class="lid l2"><path d="M68 38L82 50"/></g><path d="M20 38L36 28H84"/><path class="e" d="M36 56v8M50 56v8"/></svg><nav class="index" aria-label="the whole site"><div><b>work</b><ul><li><a href="/projects">projects</a></li><li><a href="/projects/ds-labs">d's labs</a></li><li><a href="/projects/india-api">india api</a></li><li><a href="/opensource">open source</a></li><li><a href="/resume">resume</a></li></ul></div><div><b>writing</b><ul><li><a href="/reflections">reflections</a></li><li><a href="/explainers">explainers</a></li><li><a href="/now">now</a></li><li><a href="/changelog">changelog</a></li></ul></div><div><b>the server</b><ul><li><a href="/homelab">homelab</a></li><li><a href="/stats">stats</a></li><li><a href="/science">science</a></li><li><a href="/uses">uses</a></li></ul></div><div><b>the rest</b><ul><li><a href="/about">about</a></li><li><a href="/contact">contact</a></li><li><a href="/galley">galley</a></li><li><a href="/world/">box world</a></li><li><a href="/colophon">colophon</a></li></ul></div></nav><div class="line"><a href="/txt/" data-shell-open>terminal</a><code>curl -L dharun.dev</code><a href="/colophon">colophon</a><a href="/changelog">changelog</a><a href="/feed.xml">feed</a><a href="https://github.com/dharunashokkumar" rel="me">github ↗</a><a href="https://www.linkedin.com/in/dharunashokkumar/" rel="me">linkedin ↗</a></div></footer>
 <script src="../js/shell.js" defer></script>
-<script src="../js/ink.js?v=2" defer></script>
+<script src="../js/page.js?v=1" defer></script>
 </body>
 </html>
