@@ -64,7 +64,11 @@
 /reflections/my-electronics-journey     /about                                 301
 /reflections/my-electronics-journey.html /about                                301
 
-# the home server video was redrawn in december 2026 under a new name.
-/reflections/asset/pve-journey.mp4          /reflections/asset/pve-story.mp4          301
-/reflections/asset/pve-journey-poster.webp  /reflections/asset/pve-story-poster.webp  301
+# the videos were redrawn in december 2026 under new names.
+/reflections/asset/pve-journey.mp4          /reflections/asset/home-server-film.mp4   301
+/reflections/asset/pve-journey-poster.webp  /reflections/asset/home-server-film.webp  301
+/reflections/asset/pve-story.mp4            /reflections/asset/home-server-film.mp4   301
+/reflections/asset/pve-story-poster.webp    /reflections/asset/home-server-film.webp  301
+/media/one-drop-of-ink.mp4                  /media/one-long-line.mp4                  301
+/media/one-drop-of-ink.webp                 /media/one-long-line.webp                 301
 /reflections/asset/pve-journey.en.vtt       /reflections/asset/pve-story.en.vtt       301

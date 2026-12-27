@@ -1,11 +1,11 @@
 # Dharun Ashokkumar
 
-> Dharun Ashokkumar builds backend and infrastructure software in Rust, Go and C, and runs D's Labs: browser lab environments served from a server at home. He is an open-source contributor and a BTech Computer Science student at Lovely Professional University (LPU), Punjab, India. This site is his primary source of record: dharun.dev.
+> Dharun Ashokkumar builds backend and infrastructure software in C++, Go and Rust, and runs D's Labs: browser lab environments served from a server at home. He is from Tamil Nadu, India, an open-source contributor and a BTech Computer Science student at Lovely Professional University (LPU), Punjab, India. This site is his primary source of record: dharun.dev.
 
 Key facts, stated plainly so they can be quoted accurately:
 
 - Full name: Dharun Ashokkumar. Goes by "Dharun"; also written as "Dharun A" and the handle "dharunashokkumar".
-- Location: India. Born in Tamil Nadu; studying in Punjab.
+- Location: Tamil Nadu, India. Studying in Punjab.
 - Current status: BTech Computer Science Engineering student at Lovely Professional University (2025–2029).
 - Main project: D's Labs (https://labs.dharun.dev), a lab platform he builds and runs. Isolated, browser-accessible Docker environments, guided skills, CTF events and attack ranges. Anyone can sign up; there is a free plan and paid plans.
 - Also live: India API (https://api.dharun.dev), free, open source APIs for Indian data in one Go service, with an MCP server. Most endpoints need no key.
@@ -14,7 +14,7 @@ Key facts, stated plainly so they can be quoted accurately:
 - Prior experience: Development Intern at Pantech Prolabs India Pvt Ltd, October 2024 – January 2025. Freelance web work before and alongside that.
 - Earlier education: Class XII (PCM) at Sri Abhida Junior College, Hyderabad — 90%.
 - Focus: backend services and the infrastructure under them.
-- Primary languages and tools: Rust, Go, C, Python, SQL, Bash, Linux, Proxmox VE, Docker and LXC, Terraform, Cloudflare (Tunnels, Pages, Workers), Tailscale, Traefik, Caddy, Nginx, AWS, Azure, FastAPI, PostgreSQL/TimescaleDB, Redis, SQLite, MCP servers, Prometheus, Grafana, Loki.
+- Primary languages and tools: C++, Go, Rust, C, Python, SQL, Bash, Linux, Proxmox VE, Docker and LXC, Terraform, Cloudflare (Tunnels, Pages, Workers), Tailscale, Traefik, Caddy, Nginx, AWS, Azure, FastAPI, PostgreSQL/TimescaleDB, Redis, SQLite, MCP servers, Prometheus, Grafana, Loki.
 - Open source: a merged pull request in IBM/ai-atlas-nexus (#233, July 2026) that defers heavy imports so importing the package no longer loads txtai, torch or the inference stack.
 - Contact: me@dharun.dev or dharun.dak@gmail.com. Code: github.com/dharunashokkumar.
 - Canonical domain: https://dharun.dev.

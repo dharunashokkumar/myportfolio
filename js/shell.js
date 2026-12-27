@@ -4,7 +4,7 @@
    The page list is hand-kept in /txt/index.json. */
 (() => {
   'use strict';
-  console.log("dharun ashokkumar builds systems software in rust, go and c, and runs d's labs: browser lab environments served from a server at home.\nthe source is the documentation. press ` for a terminal.");
+  console.log("dharun ashokkumar builds systems software in c++, go and rust, and runs d's labs: browser lab environments served from a server at home.\nthe source is the documentation. press ` for a terminal.");
   const PROMPT = 'guest@dharun.dev:~$';
   let index = null;
   let panel, out, input;

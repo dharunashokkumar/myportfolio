@@ -1,6 +1,11 @@
 changelog · dharun.dev
 ======================
 
+2026-12-27  site        two new films, each drawn with one pen: one
+                         long line on the home page, and the home
+                         server story redrawn from start to finish.
+                         the coloured pictures are gone; the whole
+                         site is black on white. /#film
 2026-12-26  site        set the whole site again like a small old book:
                          white paper, one typeface, a pen drawing for
                          each project, and three prints in red.

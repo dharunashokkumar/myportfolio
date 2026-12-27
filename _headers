@@ -96,4 +96,4 @@
 # still in flight. Same order and same ?v= as the <link> tags.
 /*
   Link: </fonts/old-standard-latin-normal.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
-  Link: </css/book.css?v=1>; rel=preload; as=style
+  Link: </css/book.css?v=2>; rel=preload; as=style

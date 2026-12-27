@@ -1,6 +1,5 @@
 /* book.css: the whole site, set like a small old book. one typeface, black on white, and thin pen lines.
-   the only colour is the red in three prints (home, about, homelab). css/parts.css adds the charts and
-   the things a script draws. */
+   there is no colour in it. css/parts.css adds the charts and the things a script draws. */
 @font-face { font-family: "Old Standard TT"; font-weight: 400; font-display: swap; src: url(../fonts/old-standard-latin-normal.woff2) format("woff2"); }
 @font-face { font-family: "Old Standard TT"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/old-standard-latin-italic.woff2) format("woff2"); }
 :root {
@@ -41,7 +40,7 @@ input[type=range] { width: 100%; padding: 0; border: 0; accent-color: var(--ink)
 .site-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5em; font-style: italic; } .site-nav a { padding: 7px 0; text-decoration: none; }
 .site-nav a:is(:hover, [aria-current]) { text-decoration: underline; text-decoration-thickness: 1px; }
 main { display: block; max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 56px 24px 0; }
-main > header, .poster, .post-head, .split-head, .board header { text-align: center; } :is(.split-head, .board header) p { margin: .7em 0 0; } :is(.split-head, .board header) .pen { margin: 1.6em auto 1.2em; } main > header .print { margin: 0 auto 1.6em; } main > header .pen { margin: 1.6em auto 1.2em; }
+main > header, .poster, .post-head, .split-head, .board header { text-align: center; } :is(.split-head, .board header) p { margin: .7em 0 0; } :is(.split-head, .board header) .pen { margin: 1.6em auto 1.2em; } main > header .pen { margin: 1.6em auto 1.2em; }
 main > header p { margin: .8em 0 0; } main > header p + p { margin-top: .7em; }
 .page-meta, .small-note, .kicker, .by, .when, .org, .tags, .lang, .dek, .eyebrow, .dateline, .demo-status, .cite-as, figcaption, .quiet { color: var(--soft); font-style: italic; }
 :is(.page-meta, .small-note, .dek, .cite-as, figcaption) em { font-style: normal; }
@@ -58,7 +57,6 @@ main > header p { margin: .8em 0 0; } main > header p + p { margin-top: .7em; }
 
 /* the contents page */
 .contents { padding-top: 40px; } .contents section { padding-bottom: 110px; text-align: center; } .contents h2 { margin-bottom: 1em; }
-.frontis { max-width: 520px; margin: 0 auto 90px; text-align: center; } .frontis figcaption { margin-top: .9em; }
 .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: flex; flex-wrap: wrap; align-items: baseline; text-align: left; }
 .rows a { max-width: calc(100% - 6.2em); padding: .24em 0; text-decoration: none; } .rows i { flex: 1; min-width: 1.4em; height: .3em; margin: 0 .55em; background: radial-gradient(circle, #111 .8px, transparent 1.2px) 0 50%/9px 4px repeat-x; }
 .rows small { flex-basis: 100%; margin: -.2em 0 .75em; font-size: 19px; font-style: italic; color: var(--soft); }
@@ -112,7 +110,7 @@ pre { overflow-x: auto; margin: .5em 0; padding: .2em 0 .2em 1em; border-left: 1
 
 /* the resume */
 .cv > section, .cv-top + .cv { margin-top: 70px; } .cv-top .say > p { text-align: left; } .cv h2 { margin-bottom: .8em; text-align: center; } .cv h3 { font-size: 1em; }
-.lpu-inline-logo { width: .95em; height: .95em; margin-right: .2em; object-fit: contain; vertical-align: -.1em; filter: grayscale(1); }
+.lpu-inline-logo { filter: grayscale(1); width: .95em; height: .95em; margin-right: .2em; object-fit: contain; vertical-align: -.1em; filter: grayscale(1); }
 :is(.skills, .jobs, .works, .years) > div { padding: .75em 0; border-top: 1px solid var(--line); } .skills > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; } .skills h3 { font-style: italic; } :is(.run, .jobs p, .works p, .years p) { margin: 0; } .jobs ul { margin: .4em 0 0; padding-left: 1.1em; } :is(.run, .tags) span:not(:last-child)::after { content: ", "; }
 .years > div { display: grid; grid-template-columns: 5rem 1fr; } .years b { grid-row: 1/3; font-style: italic; } .years p { grid-column: 2; } .vision { font-size: 26px; line-height: 1.45; text-align: center; text-wrap: balance; } .paper-bar { display: none; } .cv-doc { width: 100%; height: 80vh; border: 1px solid var(--line); } .cv summary { padding: .5em; text-align: center; cursor: pointer; } .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.3em; }
 

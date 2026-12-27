@@ -5,12 +5,21 @@
   <link href="https://dharun.dev/changelog.xml" rel="self" type="application/atom+xml"/>
   <link href="https://dharun.dev/changelog" rel="alternate" type="text/html"/>
   <id>https://dharun.dev/changelog</id>
-  <updated>2026-12-26T12:00:00+00:00</updated>
+  <updated>2026-12-27T12:00:00+00:00</updated>
   <icon>https://dharun.dev/favicon/favicon.png</icon>
   <author>
     <name>Dharun Ashokkumar</name>
     <uri>https://dharun.dev</uri>
   </author>
+
+  <entry>
+    <title>site: two new films, each drawn with one pen: one long line on the home page, and the home server story redrawn from start to finish. the coloured pictures are gone; the whole site is black on white.</title>
+    <link href="https://dharun.dev/#film" rel="alternate" type="text/html"/>
+    <id>https://dharun.dev/changelog#2026-12-27-46</id>
+    <updated>2026-12-27T12:00:00+00:00</updated>
+    <summary>two new films, each drawn with one pen: one long line on the home page, and the home server story redrawn from start to finish. the coloured pictures are gone; the whole site is black on white.</summary>
+    <category term="site"/>
+  </entry>
 
   <entry>
     <title>site: set the whole site again like a small old book: white paper, one typeface, a pen drawing for each project, and three prints in red.</title>
